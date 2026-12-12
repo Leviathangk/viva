@@ -359,12 +359,17 @@ test('every page opts out of Cloudflare email obfuscation around its body', () =
 });
 
 test('the versioned main site keeps a preview on every component page', () => {
-  // The main copy is built from a cached catalog of the current commit; a
-  // stale entry pairs the current hand-written pages with an old catalog and
-  // leaves them without a window. A plain local build has no version copies.
-  if (!existsSync(new URL('versions/main/', output))) return;
+  // The main copy pairs the catalog of its own commit with the current
+  // hand-written pages. A catalog kept from an earlier commit has no overview
+  // for them, and every page then renders without a window. A plain local
+  // build has no version copies.
+  const main = new URL('versions/main/', output);
+  if (!existsSync(main)) return;
   for (const locale of ['zh', 'en']) {
-    for (const id of ['button', 'item', 'table', 'command']) {
+    const pages = readdirSync(new URL(`${locale}/ui/`, main), { withFileTypes: true })
+      .filter(entry => entry.isDirectory()).map(entry => entry.name);
+    assert.ok(pages.length > 0, `the versioned main site has no ${locale} component pages`);
+    for (const id of pages) {
       const html = readPage(`versions/main/${locale}/ui/${id}/`);
       assert.ok(html.includes('class="example-demo"'), `${locale}/${id} shows no preview window in the versioned main site`);
     }

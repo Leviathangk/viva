@@ -9,7 +9,7 @@ set -euo pipefail
 #   tools/build-website-versions
 #   VIVA_SKIP_ROOT=1 VIVA_ONLY=main tools/build-website-versions
 #
-# Generated docs for a revision are cached in website/.version-cache/docs.
+# Generated docs for a release tag are cached in website/.version-cache/docs.
 
 repo_root=$(git rev-parse --show-toplevel)
 website="$repo_root/website"
@@ -64,18 +64,16 @@ PY
 
 docs_data_for() {
   local ref=$1
-  # Key the cache by the commit, not the name: "main" moves, and a stale
-  # catalog paired with the current hand-written pages leaves every component
-  # page without its preview window.
-  local rev
-  rev=$(git -C "$repo_root" rev-parse "${ref}^{commit}")
-  local cache="$cache_dir/docs/$ref-$rev"
-  if [[ -d "$cache" ]]; then
+  # A release tag never moves, so its generated docs are reused by name.
+  # "main" moves with every push: an entry kept from an earlier commit pairs
+  # a stale catalog with the current hand-written pages, which then have no
+  # overview to preview, so main is generated from its own commit every time
+  # and never cached.
+  local cache="$cache_dir/docs/$ref"
+  if [[ "$ref" != "main" && -d "$cache" ]]; then
     printf '%s\n' "$cache"
     return
   fi
-  # Drop the legacy name-only entry from earlier builds.
-  rm -rf "$cache_dir/docs/$ref"
   local source="$work_dir/src-$ref"
   mkdir -p "$source"
   git -C "$repo_root" archive "$ref" | tar -x -C "$source"
@@ -84,6 +82,10 @@ docs_data_for() {
     cd "$source"
     go run ./tools/docs -out "$source/build/version-docs" >/dev/null
   )
+  if [[ "$ref" == "main" ]]; then
+    printf '%s\n' "$source/build/version-docs"
+    return
+  fi
   mkdir -p "$cache_dir/docs"
   rm -rf "$cache"
   cp -a "$source/build/version-docs" "$cache"
