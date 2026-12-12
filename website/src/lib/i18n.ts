@@ -444,6 +444,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     vertical: ['Vertical content', 'Scrolling updates the caller offset.'],
     'both-axes': ['Two-axis content', 'Horizontal and vertical offsets and corners.'],
   } },
+  'field': { summary: 'A structured field: label, description, error and a slot for the caller control.', examples: {
+    overview: ['Overview', 'The vertical, responsive and invalid field behind one toggle row.'],
+    default: ['Vertical field', 'The field returns the slot; the page fills it.'],
+    orientations: ['Responsive orientation', 'Label above in a narrow column, beside when wide.'],
+    invalid: ['Error states', 'Invalid, required and the error message agree.'],
+  } },
+  'form': { summary: 'Field layout and explicit control semantics without a registry.', examples: {
+    overview: ['Overview', 'Account, message and invalid form fields behind one toggle row.'],
+    default: ['Account fields', 'The layout and the page control.'],
+    message: ['Help message', 'A neutral note under the field.'],
+    invalid: ['Validation error', 'The error replaces the message and marks the control.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

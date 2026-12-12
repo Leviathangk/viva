@@ -14,6 +14,7 @@ var formComponent = Component{
 		return editableField{ID: formInput, Initial: formInitial(exampleID)}, true
 	},
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "账户字段、帮助消息与验证错误切换查看。", Height: 320},
 		{ID: "default", Title: "账户字段", Description: "生产 FormFieldLayout 与生产 Input 组合。", Snippet: `username := tree.ID(page, "username")
 field := components.PaintFormField(canvas, theme, bounds, components.FormFieldSnapshot{
     Label:       "Username",
@@ -107,19 +108,62 @@ func formInitial(exampleID string) string {
 	return "gopher"
 }
 
+var formMode = tree.Sub(tree.Feature("form"), tree.Name("mode"))
+
+var formModes = [3]string{"default", "message", "invalid"}
+
+func formModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(formModes) {
+		return formModes[0]
+	}
+	return formModes[index]
+}
+
+func (state *State) paintFormControls() {
+	labels := [3][2]string{{"账户字段", "Account"}, {"帮助消息", "Message"}, {"验证错误", "Invalid"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range formModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(formMode.At(index), label)
+			if formModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintForm(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	initial := formInitial(state.exampleID)
+	if state.exampleID == "overview" {
+		state.paintFormMode(canvas, theme, size, formModeAt(state.values[1]), true)
+		return
+	}
+	state.paintFormMode(canvas, theme, size, state.exampleID, false)
+}
+
+func (state *State) paintFormMode(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, mode string, withControls bool) {
+	initial := formInitial(mode)
 	state.drawPage(canvas, theme, size, 560, state.Text("Form · 显式字段状态", "Form · Explicit field state"), func() {
+		if withControls {
+			state.paintFormControls()
+			mode = formModeAt(state.values[1])
+			initial = formInitial(mode)
+		}
 		field := ui.State[ui.Field]("username")
 		form := ui.State[ui.FormFieldState]("field")
 		state.bindPageField(field, initial)
 		form.Description = "This name is visible to collaborators."
 		form.Required = true
 		form.For = formInput
-		if state.exampleID == "message" {
+		if mode == "message" {
 			form.Message = "Username is available."
 		}
-		if state.exampleID == "invalid" {
+		if mode == "invalid" {
 			field.Invalid = utf8.RuneCountInString(field.Text()) < 3
 			form.Invalid = field.Invalid
 			form.Error = ""
