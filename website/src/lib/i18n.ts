@@ -248,6 +248,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     loading: ['Loading', "Loading replaces the icon with a spinner and keeps the button's width and hit area."],
     disabled: ['Disabled', 'A disabled button keeps its label and accessibility semantics, is skipped by Tab and cannot activate.'],
   } },
+  marker: { summary: 'Marker', examples: {
+    default: ['Default', 'The usual icon and label marker.'],
+    variants: ['Variants', 'Separator and border forms.'],
+    progress: ['Progress', 'The spinner marks work in progress.'],
+    overview: ['Overview', 'Metadata, the three forms and the progress marker in one window.'],
+  } },
+  markdown: { summary: 'Markdown', examples: {
+    answer: ['Answer', 'Headings, lists, quotes and links.'],
+    blocks: ['Blocks', 'Fenced code and a table.'],
+    unclosed: ['Unclosed', 'An unfinished stream keeps its markers.'],
+    overview: ['Overview', 'The answer, the blocks and the unfinished stream in one window.'],
+  } },
   kbd: { summary: 'Keycaps and shortcut combinations that measure their own content.', examples: {
     overview: ['Overview', 'The shortcut and the common keys in one window.'],
     default: ['Shortcut', 'A production KbdGroup joins the keys of one platform shortcut.'],

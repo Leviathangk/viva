@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/marker"
 )
 
@@ -36,6 +37,7 @@ phase = (phase + 1) % 8
 components.MarkerProgress(canvas, theme, bounds, components.MarkerDefault, phase, "Thinking")`, PageSnippet: `m.marker.Reset().Progress(m.phase).Label("Thinking")
 m.marker.View("Thinking")`, PageSnippetZh: `m.marker.Reset().Progress(m.phase).Label("Thinking")
 m.marker.View("Thinking")`},
+		{ID: "overview", Title: "总览", Description: "元数据、三种形式与进行中在一个窗口里。", Height: 360},
 	},
 }
 
@@ -73,6 +75,10 @@ var (
 )
 
 func (state *State) paintMarker(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintMarkerOverview(canvas, theme, size)
+		return
+	}
 	state.drawPage(canvas, theme, size, 560, state.Text("Marker · 内容分组", "Marker · Content grouping"), func() {
 		switch state.exampleID {
 		case "default":
@@ -84,5 +90,26 @@ func (state *State) paintMarker(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 			markerVariants[1].Reset().Separator().Label("October 2026").View("October 2026")
 			markerVariants[2].Reset().Border().Icon(markerClockIcon).Label("Release channel").View("Release channel")
 		}
+	})
+}
+
+// paintMarkerOverview draws the usual metadata marker, the separator and border
+// forms, and the progress marker in one window.
+func (state *State) paintMarkerOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Marker · 内容分组", "Marker · Content grouping"), func() {
+		section(state.Text("元数据", "Metadata"))
+		markerDemo.Reset().Icon(markerClockIcon).Label(state.Text("2 分钟前更新", "Updated 2 minutes ago")).
+			View(state.Text("2 分钟前更新", "Updated 2 minutes ago"))
+
+		section(state.Text("三种形式", "Three forms"))
+		markerVariants[0].Reset().Icon(markerCheckIcon).Label("Default").View("Default")
+		markerVariants[1].Reset().Separator().Label(state.Text("2026 年 10 月", "October 2026")).View(state.Text("2026 年 10 月", "October 2026"))
+		markerVariants[2].Reset().Border().Icon(markerClockIcon).Label(state.Text("发布通道", "Release channel")).View(state.Text("发布通道", "Release channel"))
+
+		section(state.Text("进行中", "In progress"))
+		markerDemo.Reset().Progress(2).Label(state.Text("思考中", "Thinking")).View(state.Text("思考中", "Thinking"))
 	})
 }

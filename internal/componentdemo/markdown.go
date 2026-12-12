@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/markdown"
 )
 
@@ -86,12 +87,14 @@ view.Paint(canvas, components.MarkdownPaint{
 				"m.partialView.Source = partial\n" +
 				"m.partialView.Style = markdown.Style{Size: ui.PageTheme().Metrics.FontSizeM}\n" +
 				"markdown.View(\"正在到达的回答\", &m.partialView).FillWidth().Height(420)"},
+		{ID: "overview", Title: "总览", Description: "回答、代码块与表格、未闭合标记在一个窗口里。", Height: 900},
 	},
 }
 
 // markdownScratch is what the example keeps between paints.
 type markdownScratch struct {
-	view markdown.State
+	view  markdown.State
+	views [3]markdown.State
 }
 
 const markdownAnswerZh = "## 重启 nginx\n" +
@@ -129,6 +132,10 @@ const markdownUnclosedEnglish = "A **bold phrase that is still arriving, and `a 
 	"```go\nfmt.Println(\"the fence is not closed yet"
 
 func (state *State) paintMarkdown(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintMarkdownOverview(canvas, theme, size)
+		return
+	}
 	source := state.Text(markdownAnswerZh, markdownAnswerEnglish)
 	switch state.exampleID {
 	case "blocks":
@@ -142,5 +149,31 @@ func (state *State) paintMarkdown(canvas *gfx.Canvas, theme gfx.Theme, size gfx.
 	label := state.Text("Markdown 文档", "Markdown document")
 	state.drawPage(canvas, theme, size, 560, state.Text("Markdown · 排版", "Markdown · Typesetting"), func() {
 		markdown.View(label, view).FillWidth().Height(max(size.Height-100, 120))
+	})
+}
+
+// paintMarkdownOverview draws the three documents in one window: the answer with
+// its lists and inline code, the fenced blocks and table, and the unfinished
+// stream that keeps its markers literal.
+func (state *State) paintMarkdownOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	sources := [3]string{
+		state.Text(markdownAnswerZh, markdownAnswerEnglish),
+		state.Text(markdownBlocksZh, markdownBlocksEnglish),
+		state.Text(markdownUnclosedZh, markdownUnclosedEnglish),
+	}
+	labels := [3]string{
+		state.Text("回答", "Answer"),
+		state.Text("代码块与表格", "Blocks and table"),
+		state.Text("尚未写完", "Still arriving"),
+	}
+	view := state.markdown
+	state.drawPage(canvas, theme, size, 560, state.Text("Markdown · 排版", "Markdown · Typesetting"), func() {
+		for index := range sources {
+			ui.Text(labels[index]).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+			block := &view.views[index]
+			block.Source = sources[index]
+			block.Style = markdown.Style{Size: theme.Metrics.FontSizeM, LineHeight: 20, CodeInset: 28}
+			markdown.View(labels[index], block).FillWidth().Height(240)
+		}
 	})
 }
