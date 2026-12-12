@@ -456,6 +456,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     message: ['Help message', 'A neutral note under the field.'],
     invalid: ['Validation error', 'The error replaces the message and marks the control.'],
   } },
+  'alert-dialog': { summary: 'A modal warning that needs an explicit confirm or cancel.', examples: {
+    overview: ['Overview', 'The delete confirmation and the media dialog behind one toggle row.'],
+    default: ['Delete confirmation', 'Both actions belong to the caller.'],
+    media: ['Media dialog', 'A small dialog with a media area.'],
+  } },
+  'sheet': { summary: 'A modal panel that enters from a desktop edge with focus trapping.', examples: {
+    overview: ['Overview', 'The right and the bottom panel behind one toggle row.'],
+    right: ['Right panel', 'Opens from the right with the standard close.'],
+    bottom: ['Bottom panel', 'The same API on the bottom edge.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

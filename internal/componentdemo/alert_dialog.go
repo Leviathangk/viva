@@ -70,6 +70,7 @@ dialog.End()`, PageSnippet: `ui.Dialog(ui.DialogSpec{
         m.alertOpen = false
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "删除确认与带媒体的小尺寸警告切换查看。", Height: 360},
 	},
 }
 
@@ -83,9 +84,51 @@ var (
 
 func initializeAlertDialog(state *State) { state.alertOpen = true }
 
+var alertDialogMode = tree.Sub(tree.Feature("alert-dialog"), tree.Name("mode"))
+
+var alertDialogModes = [2]string{"default", "media"}
+
+func alertDialogModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(alertDialogModes) {
+		return alertDialogModes[0]
+	}
+	return alertDialogModes[index]
+}
+
+func (state *State) paintAlertDialogControls() {
+	labels := [2][2]string{{"删除确认", "Delete"}, {"带媒体", "Media"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range alertDialogModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(alertDialogMode.At(index), label)
+			if alertDialogModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintAlertDialog(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintAlertDialogMode(canvas, theme, size, alertDialogModeAt(state.values[1]), true)
+		return
+	}
+	state.paintAlertDialogMode(canvas, theme, size, state.exampleID, false)
+}
+
+func (state *State) paintAlertDialogMode(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, mode string, withControls bool) {
 	if !state.alertOpen {
 		state.drawPage(canvas, theme, size, 320, state.Text("操作已取消", "Action canceled"), func() {
+			if withControls {
+				state.paintAlertDialogControls()
+				mode = alertDialogModeAt(state.values[1])
+			}
 			label := state.Text("再次打开警告", "Reopen alert")
 			if ui.Button(label).Hit(alertDialogOpen, label).Clicked() {
 				state.alertOpen = true
@@ -94,7 +137,7 @@ func (state *State) paintAlertDialog(canvas *gfx.Canvas, theme gfx.Theme, size g
 		return
 	}
 	state.drawPage(canvas, theme, size, 320, state.Text("Alert Dialog · 确认", "Alert Dialog · Confirmation"), func() {
-		if state.exampleID == "media" {
+		if mode == "media" {
 			dialog := ui.Dialog(ui.DialogSpec{
 				Title:       state.Text("替换头像？", "Replace avatar?"),
 				Description: state.Text("当前头像将立即被新的本地图片替换。", "The current avatar is replaced immediately with the new local image."),
@@ -121,8 +164,6 @@ func (state *State) paintAlertDialog(canvas *gfx.Canvas, theme gfx.Theme, size g
 	})
 }
 
-// declareAlertBody and declareAlertFooter are the media Dialog's parts, made
-// once: a Dialog in a scope keeps them for a later paint.
 func (state *State) declareAlertBody() {
 	ui.Column().Size(64, 64).Center().Radius(32).Background(ui.PageTheme().Muted).Children(func() {
 		ui.Text("SK").Weight(gfx.WeightMedium)

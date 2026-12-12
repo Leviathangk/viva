@@ -91,6 +91,7 @@ ui.Drawer(&open, "项目设置", ui.DrawerSpec{
         open = false
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "右侧与底部面板切换查看。", Height: 320},
 	},
 }
 
@@ -100,8 +101,50 @@ var (
 	sheetSave    = tree.ID(sheetUI, "save")
 )
 
+var sheetMode = tree.Sub(tree.Feature("sheet"), tree.Name("mode"))
+
+var sheetModes = [2]string{"right", "bottom"}
+
+func sheetModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(sheetModes) {
+		return sheetModes[0]
+	}
+	return sheetModes[index]
+}
+
+func (state *State) paintSheetControls() {
+	labels := [2][2]string{{"右侧", "Right"}, {"底部", "Bottom"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range sheetModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(sheetMode.At(index), label)
+			if sheetModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintSheet(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintSheetMode(canvas, theme, size, sheetModeAt(state.values[1]), true)
+		return
+	}
+	state.paintSheetMode(canvas, theme, size, state.exampleID, false)
+}
+
+func (state *State) paintSheetMode(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, mode string, withControls bool) {
 	state.drawPage(canvas, theme, size, 560, "Project settings", func() {
+		if withControls {
+			state.paintSheetControls()
+			mode = sheetModeAt(state.values[1])
+		}
 		ui.Text(state.Text("留在当前视图编辑。", "Edit without leaving this view.")).FontSize(theme.Metrics.FontSizeS).Muted()
 		open := ui.State[bool]("open")
 		seeded := ui.State[bool]("seeded")
@@ -122,7 +165,7 @@ func (state *State) paintSheet(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 			Description: state.Text("保存前更改由调用方持有。", "Changes remain caller-owned until Save."),
 		}
 		title := state.Text("项目设置", "Project settings")
-		if state.exampleID == "bottom" {
+		if mode == "bottom" {
 			spec.Side, spec.Size = ui.DrawerBottom, 230
 			spec.Description = state.Text("同一 API，底部边缘。", "Same API, bottom edge.")
 		}
