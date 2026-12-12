@@ -28,7 +28,13 @@ const skills = defineCollection({
 // library's docs: the prose, the section order and the code belong to the page,
 // not to the demo source that the preview runs.
 const docs = defineCollection({
-  loader: glob({ pattern: '*/*.md', base: './content' }),
+  // A versioned build pairs a release's generated catalog with the current
+  // website shell, so the release pages must use that release's generated
+  // sections, not the hand-written pages of main. The flag matches no files.
+  loader: glob({
+    pattern: process.env.VIVA_RELEASE_DOCS === '1' ? '.release-only/*/*.md' : '*/*.md',
+    base: './content',
+  }),
   schema: z.object({ title: z.string(), description: z.string() }),
 });
 

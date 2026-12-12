@@ -109,7 +109,12 @@ for (const locale of ['zh', 'en']) {
     const html = readPage(`${locale}/`);
     assert.ok(html.includes(`<html lang="${lang(locale)}"`));
     for (const language of ['zh', 'en']) assert.ok(html.includes(`href="/${language}/"`));
-    for (const text of ['1,697,506', 'macOS', 'Windows', 'Linux']) assert.ok(html.includes(text), `missing ${text}`);
+    // The stripped size and the byte count live in home.ts; the page must show the
+    // value it declares instead of a number typed a second time here.
+    const strippedSizes = [...readFileSync(new URL('./src/lib/home.ts', import.meta.url), 'utf8').matchAll(/binary: \{ label: '[^']*', value: '([^']+)'/g)].map(match => match[1]);
+    assert.ok(strippedSizes.length > 0, 'the home page declares no stripped size');
+    assert.ok(strippedSizes.some(size => html.includes(`<dd>${size}</dd>`)), 'the stripped size is missing');
+    for (const text of ['macOS', 'Windows', 'Linux']) assert.ok(html.includes(text), `missing ${text}`);
     assert.ok(html.includes(`href="/${locale}/docs/getting-started/"`));
     // The count is derived from the catalog, so a hardcoded number or a missing
     // stat fails here instead of drifting.
@@ -348,7 +353,7 @@ test('every page opts out of Cloudflare email obfuscation around its body', () =
     }
   }
   // The version is the one the README names as current, so a release changes it in one place.
-  const current = /The current release is `(v\d+\.\d+\.\d+)`/.exec(readFileSync(new URL('../README.md', import.meta.url), 'utf8'))?.[1];
+  const current = /the current (?:release|one) is `(v\d+\.\d+\.\d+)`/i.exec(readFileSync(new URL('../README.md', import.meta.url), 'utf8'))?.[1];
   assert.ok(current, 'the README names no current release');
   assert.ok(readPage('en/docs/getting-started/').includes(`viva@${current}`), 'the install command lost its version');
 });

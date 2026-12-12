@@ -91,6 +91,7 @@ build_version() {
   (
     cd "$website"
     VIVA_DOCS_DATA="$data" \
+    VIVA_RELEASE_DOCS="$([[ "$ref" == "main" ]] && echo 0 || echo 1)" \
     PUBLIC_SITE_BASE="$base" \
     PUBLIC_SITE_VERSION="$label" \
     PUBLIC_SITE_VERSIONS="$versions_json" \
@@ -115,6 +116,7 @@ if [[ -n "$root_ref" ]]; then
   (
     cd "$website"
     VIVA_DOCS_DATA="$root_data" \
+    VIVA_RELEASE_DOCS=1 \
     PUBLIC_SITE_BASE=/ \
     PUBLIC_SITE_VERSION="$root_label" \
     PUBLIC_SITE_VERSIONS="$versions_json" \
