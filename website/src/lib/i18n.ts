@@ -307,6 +307,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     variants: ['Sizes and orientation', 'A small file beside a vertical image cover.'],
     actions: ['Actions and groups', 'Remove and retry actions, and a row of attachments.'],
   } },
+  tree: { summary: 'A compact tree whose flat rows, expansion and selection the application owns.', examples: {
+    overview: ['Overview', 'Expandable, selectable and disabled trees in one window.'],
+    default: ['Host directory', 'Group disclosure and leaf content use separate stable ids.'],
+    selection: ['Selection', 'Clicking a host row flips the caller current item.'],
+    disabled: ['Disabled branch', 'The hierarchy stays, but no group opens and no row is chosen.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
