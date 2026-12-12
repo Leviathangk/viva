@@ -59,12 +59,17 @@ ui.Text("Syncing workspace…").FontSize(theme.Metrics.FontSizeM).Weight(gfx.Wei
         })
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "加载状态、八个相位与尺寸约束在一个窗口里。", Height: 520},
 	},
 }
 
 // The demo paints the component, not ui.Spinner, because its point is the phase the
 // caller chooses; ui.Spinner turns by itself.
 func (state *State) paintSpinner(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintSpinnerOverview(canvas, theme, size)
+		return
+	}
 	var slots [8]ui.Box
 	state.drawPage(canvas, theme, size, 500, state.Text("Spinner · 显式帧", "Spinner · Explicit frames"), func() {
 		switch state.exampleID {
@@ -105,5 +110,46 @@ func (state *State) paintSpinner(canvas *gfx.Canvas, theme gfx.Theme, size gfx.S
 		}
 	default:
 		components.PaintSpinner(canvas, theme, slots[0].Rect(), 2)
+	}
+}
+
+// paintSpinnerOverview draws the loading row, every phase and the constrained
+// sizes in one window.
+func (state *State) paintSpinnerOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	var loading, phases [8]ui.Box
+	var sizes [3]ui.Box
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 500, state.Text("Spinner · 显式帧", "Spinner · Explicit frames"), func() {
+		section(state.Text("加载状态", "Loading"))
+		ui.Row().Gap(14).Items(ui.Center).Children(func() {
+			loading[0] = ui.Slot().Size(24, 24)
+			ui.Text(state.Text("正在同步工作区…", "Syncing workspace…")).FontSize(theme.Metrics.FontSizeM).Weight(gfx.WeightMedium)
+		})
+
+		section(state.Text("八个相位", "Phases"))
+		for row := range 2 {
+			ui.Row().Gap(24).Children(func() {
+				for column := range 4 {
+					phases[row*4+column] = ui.Slot().Size(32, 32)
+				}
+			})
+		}
+
+		section(state.Text("约束尺寸", "Sizes"))
+		ui.Row().Gap(40).Items(ui.Center).Children(func() {
+			sizes[0] = ui.Slot().Size(16, 16)
+			sizes[1] = ui.Slot().Size(32, 32)
+			sizes[2] = ui.Slot().Size(48, 48)
+		})
+	})
+	components.PaintSpinner(canvas, theme, loading[0].Rect(), 2)
+	for index := range phases {
+		components.PaintSpinner(canvas, theme, phases[index].Rect(), components.SpinnerPhase(index))
+	}
+	for index, slot := range sizes {
+		canvas.RoundedBorder(slot.Rect(), 5, 1, theme.Border, theme.Background)
+		components.PaintSpinner(canvas, theme, slot.Rect(), components.SpinnerPhase(index*2))
 	}
 }

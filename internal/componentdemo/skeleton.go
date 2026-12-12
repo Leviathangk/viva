@@ -89,6 +89,7 @@ m.line3.Reset().Text().Size(236, 20).Radius(5).Opacity(0.5)
 skeleton.View("50% 不透明", m.line3)
 m.line4.Reset().Text().Size(236, 20).Radius(5).Opacity(0.75)
 skeleton.View("75% 不透明", m.line4)`},
+		{ID: "overview", Title: "总览", Description: "内容占位、资料卡与不透明度在一个窗口里。", Height: 620},
 	},
 }
 
@@ -116,6 +117,10 @@ func skeletonDemoFor(state *State) *skeletonDemo {
 
 func (state *State) paintSkeleton(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := skeletonDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintSkeletonOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 520, state.Text("Skeleton · 加载占位", "Skeleton · Loading placeholder"), func() {
 		switch state.exampleID {
 		case "profile":
@@ -158,5 +163,56 @@ func (state *State) paintSkeleton(canvas *gfx.Canvas, theme gfx.Theme, size gfx.
 				skeleton.View(state.Text("正文行 3", "Body line 3"), &demo.line3)
 			})
 		}
+	})
+}
+
+// paintSkeletonOverview draws the text placeholder, the profile card and the
+// explicit opacity rows in one window.
+func (state *State) paintSkeletonOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *skeletonDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, state.Text("Skeleton · 加载占位", "Skeleton · Loading placeholder"), func() {
+		section(state.Text("内容占位", "Content"))
+		demo.title.Reset().Block().Size(236, 22).Opacity(1)
+		demo.line1.Reset().Text().Size(236, 14).Radius(4).Opacity(1)
+		demo.line2.Reset().Text().Size(193, 14).Radius(4).Opacity(1)
+		demo.line3.Reset().Text().Size(151, 14).Radius(4).Opacity(1)
+		skeleton.View(state.Text("标题行", "Title line"), &demo.title)
+		ui.Column().FillWidth().MaxWidth(236).Gap(12).Children(func() {
+			skeleton.View(state.Text("正文行 1", "Body line 1"), &demo.line1)
+			skeleton.View(state.Text("正文行 2", "Body line 2"), &demo.line2)
+			skeleton.View(state.Text("正文行 3", "Body line 3"), &demo.line3)
+		})
+
+		section(state.Text("资料卡", "Profile"))
+		demo.avatar.Reset().Circle().Size(56, 56).Opacity(1)
+		demo.name.Reset().Block().Size(172, 16).Opacity(1)
+		demo.handle.Reset().Text().Size(118, 12).Opacity(1)
+		demo.body.Reset().Block().Size(236, 92).Opacity(1)
+		ui.Row().Gap(16).Children(func() {
+			skeleton.View(state.Text("头像占位", "Avatar placeholder"), &demo.avatar)
+			ui.Column().Gap(10).Children(func() {
+				skeleton.View(state.Text("姓名占位", "Name placeholder"), &demo.name)
+				skeleton.View(state.Text("账号占位", "Handle placeholder"), &demo.handle)
+			})
+		})
+		skeleton.View(state.Text("正文占位", "Body placeholder"), &demo.body)
+
+		section(state.Text("显式不透明度", "Explicit opacity"))
+		for index, opacity := range [...]float32{1, 0.75, 0.5, 0.75} {
+			demo.opacity[index].Reset().Text().Size(236, 20).Radius(5).Opacity(opacity)
+		}
+		labels := [...]string{
+			state.Text("100% 不透明", "Line at 100%"),
+			state.Text("75% 不透明", "Line at 75%"),
+			state.Text("50% 不透明", "Line at 50%"),
+			state.Text("75% 不透明", "Line at 75%"),
+		}
+		ui.Column().Gap(22).Children(func() {
+			for index := range demo.opacity {
+				skeleton.View(labels[index], &demo.opacity[index])
+			}
+		})
 	})
 }

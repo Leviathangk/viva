@@ -337,6 +337,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     horizontal: ['Horizontal groups', 'A one-pixel rule between settings rows.'],
     vertical: ['Vertical groups', 'A rule between compact metrics.'],
   } },
+  'spinner': { summary: 'A light loading indicator whose phase the caller advances.', examples: {
+    overview: ['Overview', 'The loading row, all eight phases and the constrained sizes in one window.'],
+    default: ['Loading', 'One static phase beside the status text.'],
+    phases: ['Phases', 'All eight frames, chosen by the caller.'],
+    sizes: ['Sizes', 'The 16px glyph centred in 16, 32 and 48px bounds.'],
+  } },
+  'skeleton': { summary: 'A static loading placeholder with no timer behind it.', examples: {
+    overview: ['Overview', 'The content placeholder, the profile card and the opacity rows in one window.'],
+    default: ['Content placeholder', 'A title block and three body lines.'],
+    profile: ['Profile card', 'A circle avatar with name and handle lines.'],
+    opacity: ['Explicit opacity', 'Four lines at different static opacities.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
