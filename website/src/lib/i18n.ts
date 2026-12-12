@@ -536,6 +536,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     buttons: ['Buttons and loading','Reveal action and a spinner slot.'],
     states: ['Input states','Invalid and disabled snapshots.'],
   } },
+  'multi-select': { summary: 'A searchable multi-choice picker that can create entries and remove them one by one.', examples: {
+    overview: ['Overview', 'Select-and-create and the disabled form behind one toggle row.'],
+    default: ['Select and create', 'Choose options or type a new tag.'],
+    disabled: ['Disabled', 'Tags stay visible; editing is off.'],
+  } },
+  'tabs': { summary: 'Tab navigation whose selected index the caller keeps.', examples: {
+    overview: ['Overview', 'Segment, icons, line and vertical behind one toggle row.'],
+    icons: ['Icons', 'Icons and labels centre as one block.'],
+    default: ['Segmented tabs', 'Three stable ids drive the panel.'],
+    line: ['Line tabs', 'A transparent strip with a two-pixel indicator.'],
+    vertical: ['Vertical tabs', 'The strip stacks beside the content.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

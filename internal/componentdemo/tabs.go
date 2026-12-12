@@ -128,6 +128,7 @@ ui.Row().Gap(20).Children(func() {
         ui.Wrap("查看近期状态与关键摘要。")
     })
 })`},
+		{ID: "overview", Title: "总览", Description: "分段、图标、线形与纵向标签切换查看。", Height: 360},
 	},
 }
 
@@ -177,16 +178,58 @@ func (state *State) keyTabs(event gfx.KeyEvent) gfx.EventResult {
 	return gfx.EventResult{Focus: next, FocusVisible: true, Handled: true, Repaint: true}
 }
 
+var tabsMode = tree.Sub(tree.Feature("tabs"), tree.Name("mode"))
+
+var tabsModes = [4]string{"default", "icons", "line", "vertical"}
+
+func tabsModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(tabsModes) {
+		return tabsModes[0]
+	}
+	return tabsModes[index]
+}
+
+func (state *State) paintTabsControls() {
+	labels := [4][2]string{{"分段", "Segment"}, {"图标", "Icons"}, {"线形", "Line"}, {"纵向", "Vertical"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range tabsModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(tabsMode.At(index), label)
+			if tabsModeAt(state.values[2]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[2] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintTabs(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	if state.exampleID == "icons" {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = tabsModeAt(state.values[2])
+	}
+	if mode == "icons" {
 		state.drawPage(canvas, theme, size, 540, state.Text("Tabs · 图标标签", "Tabs · Icon labels"), func() {
+			if overview {
+				state.paintTabsControls()
+			}
 			ui.Tabs(&state.values[0], tabsChoices[:], state.tabLabel).TabIcons(tabIcon)
 			state.tabsPanel(theme, int(state.values[0]))
 		})
 		return
 	}
 	state.drawPage(canvas, theme, size, 540, state.Text("Tabs · 内容切换", "Tabs · Content switching"), func() {
-		if state.exampleID == "vertical" {
+		if overview {
+			state.paintTabsControls()
+			mode = tabsModeAt(state.values[2])
+		}
+		if mode == "vertical" {
 			ui.Row().Gap(20).Children(func() {
 				ui.Tabs(&state.values[0], tabsChoices[:], state.tabLabel).Line().Vertical().Self(ui.Start)
 				state.tabsPanel(theme, int(state.values[0])).Grow(1).Basis(0)
@@ -194,7 +237,7 @@ func (state *State) paintTabs(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size
 			return
 		}
 		strip := ui.Tabs(&state.values[0], tabsChoices[:], state.tabLabel)
-		if state.exampleID == "line" {
+		if mode == "line" {
 			strip.Line()
 		}
 		state.tabsPanel(theme, int(state.values[0]))

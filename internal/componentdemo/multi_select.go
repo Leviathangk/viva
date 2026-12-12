@@ -83,11 +83,51 @@ picker.View(multiselect.Spec{
     Label: "标签", Placeholder: "选择或输入标签",
     EmptyLabel: "没有匹配项", CreatePrefix: "创建：",
 }).FillWidth().Disabled(true)`},
+		{ID: "overview", Title: "总览", Description: "多选创建与禁用切换查看。", Height: 380},
 	},
 }
 
+var multiSelectMode = tree.Sub(tree.Feature("multi-select"), tree.Name("mode"))
+
+var multiSelectModes = [2]string{"default", "disabled"}
+
+func multiSelectModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(multiSelectModes) {
+		return multiSelectModes[0]
+	}
+	return multiSelectModes[index]
+}
+
+func (state *State) paintMultiSelectControls() {
+	labels := [2][2]string{{"多选与创建", "Select and create"}, {"禁用", "Disabled"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range multiSelectModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(multiSelectMode.At(index), label)
+			if multiSelectModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintMultiSelect(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = multiSelectModeAt(state.values[1])
+	}
 	state.drawPage(canvas, theme, size, 420, state.Text("Multi Select · 多选标签", "Multi Select · Tags"), func() {
+		if overview {
+			state.paintMultiSelectControls()
+			mode = multiSelectModeAt(state.values[1])
+		}
 		ui.Text(state.Text("输入筛选，回车创建，支持中文输入法。", "Type to filter, press Enter to create. Native IME supported.")).Muted().FontSize(theme.Metrics.FontSizeS)
 		demo := ui.State[multiSelectDemo]("multi-select-picker")
 		if demo.picker == nil {
@@ -97,6 +137,6 @@ func (state *State) paintMultiSelect(canvas *gfx.Canvas, theme gfx.Theme, size g
 			Label: state.Text("标签", "Tags"), Placeholder: state.Text("选择或输入标签", "Select or create tags"),
 			EmptyLabel: state.Text("没有匹配项", "No matching options"), CreatePrefix: state.Text("创建：", "Create: "),
 			Options: multiSelectOptions, Removes: multiSelectRemove,
-		}).FillWidth().Disabled(state.exampleID == "disabled")
+		}).FillWidth().Disabled(mode == "disabled")
 	})
 }
