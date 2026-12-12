@@ -494,6 +494,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Account menu', 'Actions, shortcuts and a separator.'],
     states: ['Selection state', 'Checked, radio, submenu and disabled items.'],
   } },
+  'menubar': { summary: 'A persistent menu bar with caller-built popup content.', examples: {
+    overview: ['Overview', 'The file menu and the item states behind one toggle row.'],
+    default: ['File menu', 'Click File to open the popup.'],
+    states: ['Item states', 'Checkbox, disabled and destructive items.'],
+  } },
+  'navigation-menu': { summary: 'Top-level navigation with caller-owned open state and overlay links.', examples: {
+    overview: ['Overview', 'Products and direct content behind one toggle row.'],
+    default: ['Product navigation', 'Click Products to open or close the panel.'],
+    'direct-content': ['Direct content', 'A panel with no trigger indicator.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

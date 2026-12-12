@@ -128,6 +128,7 @@ nav.ContentLink(api, "Component API").
     Description("Read the source-owned recipes.").
     Value("/components").Active(m.page == "components")
 navigationmenu.View("Navigation menu", nav).FillWidth().Height(36)`},
+		{ID: "overview", Title: "总览", Description: "产品导航与直接内容切换查看。", Height: 360},
 	},
 }
 
@@ -146,14 +147,49 @@ var (
 	navigationMenuDemoState *State
 )
 
+var navigationMenuMode = tree.Sub(tree.Feature("navigation-menu"), tree.Name("mode"))
+
+var navigationMenuModes = [2]string{"default", "direct-content"}
+
+func navigationMenuModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(navigationMenuModes) {
+		return navigationMenuModes[0]
+	}
+	return navigationMenuModes[index]
+}
+
+func (state *State) paintNavigationMenuControls() {
+	labels := [2][2]string{{"产品导航", "Products"}, {"直接内容", "Direct content"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range navigationMenuModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(navigationMenuMode.At(index), label)
+			if navigationMenuModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintNavigationMenu(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = navigationMenuModeAt(state.values[1])
+	}
 	nav := &navigationMenuDemo
 	if navigationMenuDemoState != state {
 		navigationMenuDemoState = state
 		nav.Open, nav.Selected = gfx.ID{}, gfx.ID{}
 		nav.DirectContent = false
 	}
-	direct := state.exampleID == "direct-content"
+	direct := mode == "direct-content"
 	nav.DirectContent = direct
 	if direct {
 		nav.Open = navigationMenuTrigger
@@ -179,6 +215,9 @@ func (state *State) paintNavigationMenu(canvas *gfx.Canvas, theme gfx.Theme, siz
 		Value("/components").Active(state.values[0] == 3)
 
 	state.drawPage(canvas, theme, size, 620, "Navigation Menu", func() {
+		if overview {
+			state.paintNavigationMenuControls()
+		}
 		caption(status)
 		ui.Row().Gap(12).Items(ui.Center).Children(func() {
 			ui.Text("Viva").FontSize(theme.Metrics.FontSizeM + 2).Weight(gfx.WeightSemibold)
