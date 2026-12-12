@@ -13,6 +13,12 @@
 
 Viva 是一个 Go 优先的桌面框架。应用通过操作系统自己的窗口和 GPU API 绘制——Cocoa 与 Metal、Win32 与 Direct3D 11、XCB 与 Vulkan——在没有图形设备的机器上，则用 Viva 自带的 CPU 光栅器绘制。它不使用 WebView，不捆绑浏览器引擎，也不捆绑运行时。它追求小的二进制产物、低的空闲资源占用，以及对原生平台能力的直接访问。需要展示网页内容的应用可以在 Viva 的绘制旁边承载系统自带的网页视图（WebKitGTK、WKWebView、WebView2）：它是可选的，第一个页面打开时才加载，不捆绑任何东西。
 
+<p align="center">
+  <img src="docs/images/component-gallery.png" alt="原生窗口里的 Viva 组件目录：116 个组件、304 个可运行示例" width="880">
+</p>
+
+上图是 Viva 自己的组件目录，由 Viva 绘制，没有 WebView；`go run ./cmd/showcase` 可以运行它。
+
 下面的状态列表是今天实际能跑的东西。
 
 ## 快速开始
@@ -43,6 +49,28 @@ viva dev .        # hot reload: save a file, the window updates and keeps its st
 Viva 面向 macOS、Windows 和 Linux 上的原生桌面应用，同时把 WebAssembly 作为正式的 Web 发布目标：浏览器构建优先使用 WebGL2，WebGL2 不可用时回退 Canvas2D。两个目标共享组件、输入、文本、焦点和无障碍语义，浏览器缺失的能力通过显式异步 API 和 `Capability` 报告，而不是伪造原生行为。Web 目标不得给原生构建增加成本。iOS、iPadOS、Android、移动端打包，以及以触摸为主的移动运行时，明确不在范围内。不会为了保留假设中的未来移动兼容性而削弱桌面性能与原生集成。
 
 三个后端都直接使用操作系统自己的窗口和 GPU API，没有 WebView，也不捆绑渲染运行时。
+
+## 结构
+
+依赖只有一个方向，而且 `gfx`——画布、保留式场景、文字——不导入任何平台相关的包，这也是同一套绘制代码能在三个桌面后端和浏览器构建里运行的原因。`components` 和 `ui` 从 Go 源码画在它上面。`app` 与 `headless` 是访问平台后端的两个宿主：一个打开窗口并运行原生事件循环，另一个不打开窗口驱动同一套场景。
+
+```mermaid
+flowchart TD
+  ui["ui — 控件、主题、焦点、键盘映射"]
+  components["components — 源码自有的控件绘制"]
+  gfx["gfx — 画布、保留式场景、文字"]
+  app["app — 窗口、事件循环、原生菜单与状态栏"]
+  headless["headless — 同一套场景，不打开窗口"]
+  platform["internal/platform — Cocoa·Metal · Win32·D3D11 · XCB·Vulkan"]
+
+  ui --> components
+  ui --> gfx
+  components --> gfx
+  app --> gfx
+  app --> platform
+  headless --> gfx
+  headless --> platform
+```
 
 ## 当前状态
 

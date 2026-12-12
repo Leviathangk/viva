@@ -20,6 +20,13 @@ platform capabilities. An application that needs web content can host the
 system's own web view beside Viva's drawing (WebKitGTK, WKWebView, WebView2): it
 is opt-in, loaded when the first page opens, and nothing is bundled.
 
+<p align="center">
+  <img src="docs/images/component-gallery.png" alt="The Viva component gallery in a native window" width="880">
+</p>
+
+The window above is Viva's own component gallery, drawn by Viva with no web view;
+`go run ./cmd/showcase` runs it.
+
 The status list below is what runs today.
 
 ## Quick start
@@ -82,6 +89,33 @@ weakened to preserve hypothetical future mobile compatibility.
 
 All three backends use direct operating-system window and GPU APIs with no
 WebView and no bundled rendering runtime.
+
+## Structure
+
+The dependency direction runs one way, and `gfx` — canvas, retained scene, text —
+imports no platform package, which is why the same drawing code runs on all three
+desktops and in the browser build. `components` and `ui` are Go source drawn on
+it. `app` and `headless` are the two hosts that reach a platform backend: one
+opens a window and runs the native event loop, the other drives the same scene
+with no window.
+
+```mermaid
+flowchart TD
+  ui["ui — controls, theme, focus, keymap"]
+  components["components — source-owned widgets"]
+  gfx["gfx — canvas, retained scene, text"]
+  app["app — window, event loop, native menus and tray"]
+  headless["headless — the same scene, no window"]
+  platform["internal/platform — Cocoa·Metal · Win32·D3D11 · XCB·Vulkan"]
+
+  ui --> components
+  ui --> gfx
+  components --> gfx
+  app --> gfx
+  app --> platform
+  headless --> gfx
+  headless --> platform
+```
 
 ## Current Status
 

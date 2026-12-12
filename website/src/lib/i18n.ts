@@ -318,6 +318,15 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     vault: ['Vault', 'The whole vault in one force simulation.'],
     local: ['Local neighborhood', 'The two-hop neighborhood of the current note.'],
   } },
+  table: { summary: 'A compact, selectable native data table.', examples: {
+    overview: ['Overview', 'Default, selection, alignment, checked, filter and overflow behind one toggle row.'],
+    default: ['Bills', 'Header, three rows, a footer and a caption.'],
+    selection: ['Selection', 'Clicking a stable row id flips the caller selection bit.'],
+    alignment: ['Alignment', 'Three columns aligned left, center and right.'],
+    checked: ['Checkboxes', 'Selection with a checkbox column; the header selects all.'],
+    filter: ['Column filter', 'A funnel button on the header reports which column was pressed.'],
+    overflow: ['Overflow', 'A narrow cell ends with an ellipsis; FitHeadings grows it to the heading.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
