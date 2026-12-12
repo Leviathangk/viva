@@ -472,6 +472,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     sides: ['Side drawer', 'The same modal contract on the right edge.'],
     disabled: ['Disabled drawer', 'Structure stays, interaction is off.'],
   } },
+  'toast': { summary: 'A single notification snapshot with no hidden timer.', examples: {
+    overview: ['Overview', 'The success snapshot, the semantic types and the swipe snapshot behind one toggle row.'],
+    default: ['Project saved', 'A success notification with a stable action and close.'],
+    types: ['Semantic types', 'Info, warning and error through the action button.'],
+    swipe: ['Swipe snapshot', 'The offset comes from the caller.'],
+  } },
+  'sonner': { summary: 'A notification stack whose lifecycle the caller manages.', examples: {
+    overview: ['Overview', 'Single, folded and expanded stacks behind one toggle row.'],
+    default: ['Single notification', 'A real toast recipe with stable ids.'],
+    stack: ['Folded stack', 'Newest first, with a small offset.'],
+    expanded: ['Expanded stack', 'Explicitly open for a static page.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
