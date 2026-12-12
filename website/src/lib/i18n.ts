@@ -359,6 +359,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Field label', 'The label focuses its field when clicked.'],
     states: ['Label states', 'Normal, required and disabled labels.'],
   } },
+  'collapsible': { summary: 'A single disclosure panel that expands to show its content.', examples: {
+    overview: ['Overview', 'The expandable and the disabled panel in one window.'],
+    default: ['Build output', 'The header toggles the caller state.'],
+    disabled: ['Disabled', 'A panel that never opens.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -547,6 +552,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     boundaries: ["Boundary states", "On the first page Previous is disabled, and the ellipsis stays."],
   } },
   steps: { summary: "The stages of a task in order: finished, current, not yet started and failed.", examples: {
+    overview: ['Overview', 'Horizontal, compact and the vertical error bar in one window.'],
     default: ["Horizontal steps", "Finished steps are ticked and the current one is highlighted; a clickable strip changes the current step with a click or the keyboard."],
     vertical: ["Vertical, dots and error", "Laid out vertically with dot markers; a current step that failed is shown in the danger color."],
   } },

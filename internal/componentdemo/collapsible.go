@@ -56,6 +56,7 @@ ui.Collapsible(&m.builds, "3 个构建产物", func() {
         ui.Text(line).Mono().Muted()
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "可展开与禁用的折叠面板在一个窗口里。", Height: 420},
 	},
 }
 
@@ -64,9 +65,10 @@ func initializeCollapsible(state *State) { state.flags = 1 }
 // collapsibleDemo is one example's page disclosure state, title and fixed body.
 // It is kept beside the State so a warm paint declares no new closures.
 type collapsibleDemo struct {
-	state ui.CollapsibleState
-	title string
-	lines [3]string
+	state  ui.CollapsibleState
+	state2 ui.CollapsibleState
+	title  string
+	lines  [3]string
 }
 
 var collapsibleDemos = map[*State]*collapsibleDemo{}
@@ -89,10 +91,43 @@ func collapsibleDemoFor(state *State) *collapsibleDemo {
 
 func (state *State) paintCollapsible(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := collapsibleDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintCollapsibleOverview(canvas, theme, size, demo)
+		return
+	}
 	demo.state.Open = state.flags&1 != 0
 	demo.state.Disabled = state.exampleID == "disabled"
 	state.drawPage(canvas, theme, size, 520, state.Text("Collapsible · 构建输出", "Collapsible · Build output"), func() {
 		ui.Collapsible(&demo.state, demo.title, func() {
+			for _, line := range demo.lines {
+				ui.Text(line).Mono().Muted()
+			}
+		})
+	})
+	if demo.state.Open {
+		state.flags |= 1
+	} else {
+		state.flags &^= 1
+	}
+}
+
+// paintCollapsibleOverview draws the expandable and the disabled panel in one
+// window.
+func (state *State) paintCollapsibleOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *collapsibleDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	demo.state.Open = state.flags&1 != 0
+	demo.state2.Disabled = true
+	state.drawPage(canvas, theme, size, 520, state.Text("Collapsible · 构建输出", "Collapsible · Build output"), func() {
+		section(state.Text("可展开", "Expandable"))
+		ui.Collapsible(&demo.state, demo.title, func() {
+			for _, line := range demo.lines {
+				ui.Text(line).Mono().Muted()
+			}
+		})
+		section(state.Text("禁用", "Disabled"))
+		ui.Collapsible(&demo.state2, state.Text("禁用的构建产物", "Disabled build artifacts"), func() {
 			for _, line := range demo.lines {
 				ui.Text(line).Mono().Muted()
 			}

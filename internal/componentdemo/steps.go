@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/steps"
 )
 
@@ -38,6 +39,7 @@ steps.View("Checkout", &m.step, steps.Spec{
     Type:      steps.Dot,
     Status:    steps.Error,
 })`},
+		{ID: "overview", Title: "总览", Description: "横向、紧凑与纵向出错步骤条在一个窗口里。", Height: 620},
 	},
 }
 
@@ -64,6 +66,10 @@ func stepsDemoFor(state *State) *stepsDemo {
 
 func (state *State) paintSteps(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := stepsDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintStepsOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 620, state.Text("Steps · 步骤条", "Steps · Progress"), func() {
 		if state.exampleID == "vertical" {
 			steps.View(state.Text("部署", "Deploy"), &demo.fail, steps.Spec{
@@ -73,5 +79,23 @@ func (state *State) paintSteps(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 		}
 		steps.View(state.Text("结账", "Checkout"), &demo.current, steps.Spec{Steps: demo.stages, Clickable: true}).FillWidth()
 		steps.View(state.Text("紧凑", "Compact"), &demo.current, steps.Spec{Steps: demo.stages, Size: steps.Small, Clickable: true}).FillWidth()
+	})
+}
+
+// paintStepsOverview draws the horizontal, the compact and the vertical
+// error step bar in one window.
+func (state *State) paintStepsOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *stepsDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 620, state.Text("Steps · 步骤条", "Steps · Progress"), func() {
+		section(state.Text("横向", "Horizontal"))
+		steps.View(state.Text("结账", "Checkout"), &demo.current, steps.Spec{Steps: demo.stages, Clickable: true}).FillWidth()
+		section(state.Text("紧凑", "Compact"))
+		steps.View(state.Text("紧凑", "Compact"), &demo.current, steps.Spec{Steps: demo.stages, Size: steps.Small, Clickable: true}).FillWidth()
+		section(state.Text("纵向与出错", "Vertical and error"))
+		steps.View(state.Text("部署", "Deploy"), &demo.fail, steps.Spec{
+			Steps: demo.stages, Direction: steps.Vertical, Type: steps.Dot, Status: steps.Error,
+		})
 	})
 }
