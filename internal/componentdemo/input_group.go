@@ -15,6 +15,7 @@ var inputGroupComponent = Component{
 		return editableField{ID: inputGroupField, Initial: inputGroupInitial(exampleID)}, exampleID != "states"
 	},
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "域名、块级附加项、按钮与状态切换查看。", Height: 360},
 		{ID: "default", Title: "域名输入", Description: "前缀文本和清除按钮由生产 InputGroup 绘制。", Snippet: `components.PaintInputGroup(canvas, theme, bounds, components.InputGroupSnapshot{
     ID: tree.ID(page, "domain"), Label: "Project domain", Value: value,
     Placeholder: "project-name",
@@ -180,11 +181,15 @@ var inputGroupDemos = map[*State]*inputGroupDemo{}
 
 func (state *State) initializeInputGroup() {
 	state.flags |= 1
+	inputGroupDemos[state] = newInputGroupDemo(state, state.exampleID)
+}
+
+func newInputGroupDemo(state *State, mode string) *inputGroupDemo {
 	demo := &inputGroupDemo{}
 	demo.clear = func() { state.clearInputGroup() }
 	demo.reveal = func() { state.flags ^= 2 }
-	demo.field.SetText(inputGroupInitial(state.exampleID))
-	switch state.exampleID {
+	demo.field.SetText(inputGroupInitial(mode))
+	switch mode {
 	case "addons":
 		demo.group = inputgroup.New(&demo.field).
 			FieldID(inputGroupField).
@@ -218,17 +223,14 @@ func (state *State) initializeInputGroup() {
 			Prefix("https://").
 			Action(inputGroupClear, inputGroupCrossIcon, "Clear domain", demo.clear)
 	}
-	inputGroupDemos[state] = demo
+	return demo
 }
 
 func inputGroupDemoFor(state *State) *inputGroupDemo {
 	if demo := inputGroupDemos[state]; demo != nil {
 		return demo
 	}
-	demo := &inputGroupDemo{}
-	demo.clear = func() { state.clearInputGroup() }
-	demo.reveal = func() { state.flags ^= 2 }
-	demo.field.SetText(inputGroupInitial(state.exampleID))
+	demo := newInputGroupDemo(state, state.exampleID)
 	inputGroupDemos[state] = demo
 	return demo
 }
@@ -239,9 +241,9 @@ func inputGroupDemoFor(state *State) *inputGroupDemo {
 func (state *State) clearInputGroup() {
 	if !state.editing {
 		state.flags ^= 1
-		demo := inputGroupDemoFor(state)
+		demo := state.inputGroupActiveDemo()
 		if state.flags&1 != 0 {
-			demo.field.SetText(inputGroupInitial(state.exampleID))
+			demo.field.SetText(inputGroupInitial(state.inputGroupMode()))
 		} else {
 			demo.field.SetText("")
 		}
@@ -249,14 +251,83 @@ func (state *State) clearInputGroup() {
 	}
 	value := ""
 	if state.editor.RuneCount() == 0 {
-		value = inputGroupInitial(state.exampleID)
+		value = inputGroupInitial(state.inputGroupMode())
 	}
 	state.editor.SetSelection(text.Range{Start: 0, End: state.editor.RuneCount()})
 	state.editor.Insert(value)
 }
 
+var inputGroupMode = tree.Sub(tree.Feature("input-group"), tree.Name("mode"))
+
+var inputGroupModes = [4]string{"default", "addons", "buttons", "states"}
+
+func inputGroupModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(inputGroupModes) {
+		return inputGroupModes[0]
+	}
+	return inputGroupModes[index]
+}
+
+var inputGroupOverviews = map[*State]map[string]*inputGroupDemo{}
+
+// inputGroupOverviewDemo keeps one configured demo per mode, so switching the
+// overview never rebuilds a control or loses its text.
+func inputGroupOverviewDemo(state *State, mode string) *inputGroupDemo {
+	demos := inputGroupOverviews[state]
+	if demos == nil {
+		demos = map[string]*inputGroupDemo{}
+		inputGroupOverviews[state] = demos
+	}
+	if demo := demos[mode]; demo != nil {
+		return demo
+	}
+	demo := newInputGroupDemo(state, mode)
+	demos[mode] = demo
+	return demo
+}
+
+// inputGroupMode is the example or overview mode the page is showing.
+func (state *State) inputGroupMode() string {
+	if state.exampleID == "overview" {
+		return inputGroupModeAt(state.values[1])
+	}
+	return state.exampleID
+}
+
+// inputGroupActiveDemo is the demo whose actions the page currently owns.
+func (state *State) inputGroupActiveDemo() *inputGroupDemo {
+	if state.exampleID == "overview" {
+		return inputGroupOverviewDemo(state, inputGroupModeAt(state.values[1]))
+	}
+	return inputGroupDemoFor(state)
+}
+
+func (state *State) paintInputGroupControls() {
+	labels := [4][2]string{{"域名", "Domain"}, {"块级附加项", "Add-ons"}, {"按钮与加载", "Buttons"}, {"状态", "States"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range inputGroupModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(inputGroupMode.At(index), label)
+			if inputGroupModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintInputGroup(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	demo := inputGroupDemoFor(state)
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = inputGroupModeAt(state.values[1])
+	}
+	demo := state.inputGroupActiveDemo()
 	if state.editing && state.editor != nil && !demo.bound {
 		demo.field.Bind(state.editor)
 		demo.bound = true
@@ -266,16 +337,21 @@ func (state *State) paintInputGroup(canvas *gfx.Canvas, theme gfx.Theme, size gf
 	} else {
 		demo.group.ReadOnly()
 	}
-	if state.exampleID == "buttons" {
+	if mode == "buttons" {
 		demo.field.Secure = state.flags&2 == 0
 		demo.search.ReadOnly()
-		demo.search.Spinner(components.SpinnerPhase(state.values[1] & 7))
+		demo.search.Spinner(components.SpinnerPhase(state.values[2] & 7))
 	}
-	if state.exampleID == "states" {
+	if mode == "states" {
 		demo.field.Invalid = true
 	}
 	state.drawPage(canvas, theme, size, 560, state.Text("Input Group · 附加槽", "Input Group · Add-on slots"), func() {
-		switch state.exampleID {
+		if overview {
+			state.paintInputGroupControls()
+			mode = inputGroupModeAt(state.values[1])
+			demo = state.inputGroupActiveDemo()
+		}
+		switch mode {
 		case "addons":
 			demo.group.View("Release description").FillWidth()
 		case "buttons":

@@ -529,6 +529,13 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     invalid: ['Invalid state','The field is marked while the options stay usable.'],
     chips: ['Chips','Chosen values as removable chips that wrap.'],
   } },
+  'input-group': { summary: 'An input snapshot combined with text, buttons, keycaps and other add-on slots.', examples: {
+    overview: ['Overview', 'Domain, add-ons, buttons and states behind one toggle row.'],
+    default: ['Domain input','Prefix text and a clear action.'],
+    addons: ['Block add-ons','A block label, a keycap and a taller field.'],
+    buttons: ['Buttons and loading','Reveal action and a spinner slot.'],
+    states: ['Input states','Invalid and disabled snapshots.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
