@@ -48,6 +48,7 @@ var resultComponent = Component{
 }, func() {
     ui.Button("Try again")
 }).Fill()`},
+		{ID: "overview", Title: "总览", Description: "成功与失败结果页在一个窗口里。", Height: 520},
 	},
 }
 
@@ -71,6 +72,10 @@ func resultDemoFor(state *State) *resultDemo {
 
 func (state *State) paintResult(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := resultDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintResultOverview(canvas, theme, size, demo)
+		return
+	}
 	spec := result.Spec{
 		Status: ui.StatusSuccess, Title: state.Text("密钥已导入", "Key imported"),
 		Description: state.Text("密钥已保存在你的保险库中。", "The key is now in your vault."),
@@ -83,5 +88,28 @@ func (state *State) paintResult(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 	}
 	state.drawStage(canvas, theme, size, func() {
 		result.View(spec, demo.actions).Fill()
+	})
+}
+
+// paintResultOverview draws the success and the failure result page in one
+// window.
+func (state *State) paintResultOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *resultDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Result · 任务结果", "Result · Task result"), func() {
+		section(state.Text("成功", "Success"))
+		demo.label = state.Text("完成", "Done")
+		result.View(result.Spec{
+			Status: ui.StatusSuccess, Title: state.Text("密钥已导入", "Key imported"),
+			Description: state.Text("密钥已保存在你的保险库中。", "The key is now in your vault."),
+		}, demo.actions).FillWidth()
+
+		section(state.Text("失败", "Failure"))
+		demo.label = state.Text("重试", "Try again")
+		result.View(result.Spec{
+			Status: ui.StatusDanger, Title: state.Text("导入失败", "Import failed"),
+			Description: state.Text("该文件不是私钥。", "The file is not a private key."),
+		}, demo.actions).FillWidth()
 	})
 }

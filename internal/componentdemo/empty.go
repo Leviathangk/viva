@@ -51,6 +51,7 @@ components.BeginButton(canvas, theme, tree.ID(page, "create"), gfx.Rect{Height: 
 }, func() {
     ui.Button("Create project")
 }).Fill()`},
+		{ID: "overview", Title: "总览", Description: "图标与图标容器两种空状态在一个窗口里。", Height: 460},
 	},
 }
 
@@ -73,6 +74,10 @@ func emptyDemoFor(state *State) *emptyDemo {
 
 func (state *State) paintEmpty(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := emptyDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintEmptyOverview(canvas, theme, size, demo)
+		return
+	}
 	spec := empty.Spec{
 		Icon: folderIcon, Boxed: state.exampleID == "icon",
 		Title:       state.Text("还没有项目", "No projects yet"),
@@ -80,5 +85,20 @@ func (state *State) paintEmpty(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 	}
 	state.drawStage(canvas, theme, size, func() {
 		empty.View(spec, demo.actions).Fill()
+	})
+}
+
+// paintEmptyOverview draws the plain and the boxed empty state in one window.
+func (state *State) paintEmptyOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *emptyDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	title := state.Text("还没有项目", "No projects yet")
+	description := state.Text("创建一个项目即可开始。", "Create a project to get started.")
+	state.drawPage(canvas, theme, size, 560, state.Text("Empty · 空状态", "Empty · Empty state"), func() {
+		section(state.Text("默认", "Plain"))
+		empty.View(empty.Spec{Icon: folderIcon, Title: title, Description: description}, demo.actions).FillWidth()
+		section(state.Text("图标容器", "Boxed icon"))
+		empty.View(empty.Spec{Icon: folderIcon, Boxed: true, Title: title, Description: description}, demo.actions).FillWidth()
 	})
 }

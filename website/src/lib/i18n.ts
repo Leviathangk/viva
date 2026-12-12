@@ -438,11 +438,13 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     muted: ["Emphasis and muted", "Body text, emphasized text and muted notes."],
   } },
   alert: { summary: "A notice that stays in the page: a status icon, a title and a description, with an optional action and close button.", examples: {
+    overview: ['Overview', 'The four statuses, the action and the banner in one window.'],
     default: ["Description", "An ordinary notice with a supporting description."],
     variants: ["Statuses", "Default, success, warning and danger share ui.Status, with colors from the theme."],
     actions: ["Action, close and banner", "Action and Closable add buttons to the notice, and a closed notice stays closed; Banner drops the rounded corners and side rims for the top of a page."],
   } },
   empty: { summary: "A centered figure, title and description for when there is nothing to show.", examples: {
+    overview: ['Overview', 'The plain and the boxed empty state in one window.'],
     default: ["No projects", "The icon is drawn directly above the title, with room below for a button."],
     icon: ["Icon container", "Boxed puts the icon in a muted rounded square."],
   } },
@@ -450,6 +452,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Ring and status colors", "Segments splits a bar into parts, the first ones filled in proportion; Circle draws the bar as a ring, Status fills it in the success, warning or danger color; an Indeterminate ring turns continuously and stands still when the system asks for reduced motion."],
   } },
   result: { summary: "The outcome page of a task: a large status icon, a title, a description and what to do next.", examples: {
+    overview: ['Overview', 'The success and the failure result page in one window.'],
     default: ["Success", "The status decides the icon and the color; the action area holds the next step's buttons."],
     failure: ["Failure and warning", "Danger and warning follow the same ui.Status."],
   } },
