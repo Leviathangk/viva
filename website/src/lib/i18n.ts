@@ -522,6 +522,13 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     selection: ['Selection and composition','A deterministic snapshot of selection, caret and IME.'],
     states: ['Field states','Invalid, read-only and disabled.'],
   } },
+  combobox: { summary: 'An editable picker whose query, open and selected state the caller keeps.', examples: {
+    overview: ['Overview', 'Framework, empty, invalid and the chips form behind one toggle row.'],
+    default: ['Framework picker','The input area, popup and options.'],
+    empty: ['Empty results','A stated message when nothing matches.'],
+    invalid: ['Invalid state','The field is marked while the options stay usable.'],
+    chips: ['Chips','Chosen values as removable chips that wrap.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
