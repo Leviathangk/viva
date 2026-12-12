@@ -364,6 +364,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Build output', 'The header toggles the caller state.'],
     disabled: ['Disabled', 'A panel that never opens.'],
   } },
+  accordion: { summary: 'Several disclosure sections whose open state the caller keeps.', examples: {
+    overview: ['Overview', 'The FAQ, the disabled list and the five panel looks behind one toggle row.'],
+    default: ['FAQ', 'Each header toggles independently.'],
+    disabled: ['Disabled', 'Content stays, but no header opens.'],
+    panel: ['Panel', 'A bordered panel with a disclosure triangle and tinted content.'],
+    'panel-borderless': ['Borderless', 'No frame and no radius.'],
+    'panel-nested': ['Nested panel', 'A panel inside the content of another.'],
+    'panel-icon-right': ['Icon right', 'The triangle sits at the end of the header row.'],
+    'panel-no-icon': ['No icon', 'A header without its triangle.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

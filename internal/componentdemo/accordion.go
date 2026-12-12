@@ -168,6 +168,7 @@ ui.Accordion(m.panel, []ui.AccordionItem{
     {Title: "The Underlying AI Technology", Content: m.body},
 })
 // AccordionItem{Title: "…", NoIcon: true}`},
+		{ID: "overview", Title: "总览", Description: "常见问题、禁用与五种面板样式在同一个窗口切换。", Height: 640},
 	},
 }
 
@@ -238,35 +239,99 @@ func accordionDemoFor(state *State) *accordionDemo {
 	return demo
 }
 
+var (
+	accordionUI   = tree.Feature("accordion")
+	accordionMode = tree.Sub(accordionUI, tree.Name("mode"))
+)
+
+var accordionModes = [7]string{"default", "disabled", "panel", "panel-borderless", "panel-icon-right", "panel-nested", "panel-no-icon"}
+
+// accordionModeAt clamps the caller's mode index into the known examples.
+func accordionModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(accordionModes) {
+		return accordionModes[0]
+	}
+	return accordionModes[index]
+}
+
 func (state *State) paintAccordion(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintAccordionMode(canvas, theme, size, accordionModeAt(state.values[1]), true)
+		return
+	}
+	state.paintAccordionMode(canvas, theme, size, state.exampleID, false)
+}
+
+// paintAccordionControls draws the mode buttons of the overview; the pressed
+// button is the example the page shows.
+func (state *State) paintAccordionControls() {
+	labels := [7][2]string{
+		{"常见问题", "FAQ"},
+		{"禁用", "Disabled"},
+		{"面板", "Panel"},
+		{"简洁面板", "Borderless"},
+		{"右侧图标", "Icon right"},
+		{"嵌套", "Nested"},
+		{"隐藏图标", "No icon"},
+	}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range accordionModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(accordionMode.At(index), label)
+			if accordionModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
+// paintAccordionMode paints one accordion example, and the mode buttons when
+// withControls is set.
+func (state *State) paintAccordionMode(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, mode string, withControls bool) {
 	demo := accordionDemoFor(state)
 	for index := range demo.faq.Open {
 		demo.faq.Open[index] = state.flags&(1<<index) != 0
 	}
-	demo.faq.Disabled = state.exampleID == "disabled"
-	if panel := state.exampleID; len(panel) >= 5 && panel[:5] == "panel" {
-		state.drawPage(canvas, theme, size, 640, state.Text("Accordion · 面板", "Accordion · Panel"), func() {
-			state, items := demo.panel, demo.panelItems
-			switch panel {
-			case "panel-nested":
-				state, items = demo.nested, demo.nestedItems
-			case "panel-no-icon":
-				state, items = demo.noIcon, demo.noIconItems
-			}
-			state.Borderless = panel == "panel-borderless"
-			state.IconRight = panel == "panel-icon-right"
-			ui.Accordion(state, items)
-		})
-		return
+	panelMode := len(mode) >= 5 && mode[:5] == "panel"
+	title := state.Text("Accordion · 常见问题", "Accordion · Common questions")
+	if panelMode {
+		title = state.Text("Accordion · 面板", "Accordion · Panel")
 	}
-	state.drawPage(canvas, theme, size, 560, state.Text("Accordion · 常见问题", "Accordion · Common questions"), func() {
+	state.drawPage(canvas, theme, size, 640, title, func() {
+		if withControls {
+			state.paintAccordionControls()
+			mode = accordionModeAt(state.values[1])
+			panelMode = len(mode) >= 5 && mode[:5] == "panel"
+		}
+		if panelMode {
+			panel, items := demo.panel, demo.panelItems
+			switch mode {
+			case "panel-nested":
+				panel, items = demo.nested, demo.nestedItems
+			case "panel-no-icon":
+				panel, items = demo.noIcon, demo.noIconItems
+			}
+			panel.Borderless = mode == "panel-borderless"
+			panel.IconRight = mode == "panel-icon-right"
+			ui.Accordion(panel, items)
+			return
+		}
+		demo.faq.Disabled = mode == "disabled"
 		ui.Accordion(&demo.faq, demo.items)
 	})
-	var flags uint64
-	for index, open := range demo.faq.Open {
-		if open {
-			flags |= 1 << index
+	if !panelMode {
+		var flags uint64
+		for index, open := range demo.faq.Open {
+			if open {
+				flags |= 1 << index
+			}
 		}
+		state.flags = flags
 	}
-	state.flags = flags
 }
