@@ -575,6 +575,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     'single-choice': ['Single choice', 'Pick one rendering backend and continue.'],
     'multiple-choice': ['Multiple choice', 'Toggles that never hide the answer state.'],
   } },
+  'message-scroller': { summary: 'A message viewport with an externally controlled offset, a scrollbar and jump buttons.', examples: {
+    overview: ['Overview', 'The message stream and the near-the-end offset behind one toggle row.'],
+    default: ['Message stream', 'Earlier/later buttons and the wheel report a new offset.'],
+    end: ['Near the end', 'The viewport starts at offset 72; both buttons are usable.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -775,6 +780,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overflow: ["Collapsed path", "Max puts the middle levels behind an ellipsis that opens a menu to choose from."],
   } },
   'editable-tabs': { summary: "A strip of tabs that can be closed, added and scrolled, like an editor's or a terminal's.", examples: {
+    overview: ['Overview', 'Close-and-add and the overflow strip behind one toggle row.'],
     default: ["Close and add", "A tab is as wide as its title; the \u00d7 or a middle click or Delete closes it and + adds one. The control only reports, and the page keeps the tabs; a pinned tab has no close button."],
     overflow: ["Overflow scrolling", "A strip longer than its room scrolls with the wheel and keeps the current tab in view."],
   } },

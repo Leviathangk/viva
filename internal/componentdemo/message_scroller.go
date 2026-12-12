@@ -12,6 +12,7 @@ var messageScrollerComponent = Component{
 	initialize: (*State).initializeMessageScroller,
 	scroll:     (*State).scrollMessageScroller,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "消息流与接近末尾切换查看。", Height: 360},
 		{ID: "default", Title: "消息流", Description: "点击较早/较晚按钮或滚动滚轮，视图把新偏移交给调用方。", Snippet: `stream := &messagescroller.State{
     Offset: m.offset,
     EarlierLabel: "Earlier messages", LaterLabel: "Later messages",
@@ -169,6 +170,40 @@ func messageScrollerDemoFor(state *State) *messageScrollerDemo {
 	return demo
 }
 
+var messageScrollerMode = tree.Sub(tree.Feature("message-scroller"), tree.Name("mode"))
+
+var messageScrollerModes = [2]string{"default", "end"}
+
+func messageScrollerModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(messageScrollerModes) {
+		return messageScrollerModes[0]
+	}
+	return messageScrollerModes[index]
+}
+
+func (state *State) paintMessageScrollerControls() {
+	labels := [2][2]string{{"消息流", "Stream"}, {"接近末尾", "Near the end"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range messageScrollerModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(messageScrollerMode.At(index), label)
+			if messageScrollerModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+				state.values[0] = 0
+				if mode == "end" {
+					state.values[0] = 72
+				}
+			}
+		}
+	})
+}
+
 func (state *State) paintMessageScroller(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := messageScrollerDemoFor(state)
 	demo.view.Offset = float32(state.values[0])
@@ -180,6 +215,9 @@ func (state *State) paintMessageScroller(canvas *gfx.Canvas, theme gfx.Theme, si
 	demo.view.ScrollbarLabel = state.Text("消息位置", "Message position")
 	demo.view.ScrollbarValue = state.Text("会话", "Conversation")
 	state.drawPage(canvas, theme, size, 560, state.Text("Message Scroller · 受控偏移", "Message Scroller · Controlled offset"), func() {
+		if state.exampleID == "overview" {
+			state.paintMessageScrollerControls()
+		}
 		messagescroller.View(state.Text("消息流", "Message stream"), &demo.view).
 			FillWidth().Height(min(278, max(size.Height-84, 180)))
 	})
