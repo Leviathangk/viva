@@ -618,3 +618,8 @@
   .doc-code { margin-top: 16px; padding: 14px 18px; overflow: auto; border: 1px solid var(--viva-border); border-radius: var(--viva-radius); background: var(--viva-code-bg); font-size: 13px; line-height: 1.7; }
   .guide-card h2 code { font-size: 15px; }
 }
+  .doc-content pre { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--viva-border); border-radius: 10px; background: var(--viva-surface); overflow: auto; font-size: 13px; line-height: 1.6; }
+  .doc-content pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .doc-content :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: var(--viva-surface-hover); font-size: .92em; }
+  .doc-content h2 { margin: 36px 0 12px; font-size: 22px; }
+  .doc-content p { margin: 10px 0; font-size: 15px; }

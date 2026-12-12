@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components';
+import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import Preview from '../../../components/Preview.svelte';
@@ -17,6 +18,10 @@ const catalog = readCatalog();
 const original = catalog.pages.find(entry => entry.ID === Astro.params.component)!;
 const page = localizePage(original, locale);
 const zhName = locale === 'zh' ? componentName(locale, page.ID, page.Title) : '';
+// A hand-written page, when one exists, replaces the generated sections: the
+// prose and the code belong to the page, the preview stays the one window.
+const docEntry = (await getCollection('docs')).find(entry => entry.id === `${locale}/${page.ID}`);
+const doc = docEntry ? await render(docEntry) : null;
 const text = messages[locale];
 const apiText = siteText(locale);
 const themes = { light: 'github-light', dark: 'github-dark' } as const;
@@ -78,6 +83,8 @@ const optionalImports = {
   {overview && <div class="doc-section component-overview" id="component-overview">
     <Preview {locale} componentID={page.ID} title={page.Title} example={overview} revision={page.Revision} height={overview.Height} client:load />
   </div>}
+  {doc && <div class="doc-section prose doc-content"><doc.Content /></div>}
+  {!doc && (<>
   <div class="doc-section">
     {page.Examples.filter(example => example.ID !== 'overview').map(example => <section class="example-section" aria-labelledby={`example-${example.ID}`}>
       <h3 id={`example-${example.ID}`}>{example.Title}<a class="heading-anchor" href={`#example-${example.ID}`} aria-label={example.Title}>#</a></h3>
@@ -102,6 +109,7 @@ const optionalImports = {
   {sections.map(section => <section class="doc-section prose" aria-labelledby={`section-${section.ID}`}>
     <h2 id={`section-${section.ID}`}>{section.Title}<a class="heading-anchor" href={`#section-${section.ID}`} aria-label={section.Title}>#</a></h2><p>{section.Text}</p>{section.Items && section.Items.length > 0 && <ul>{section.Items.map(item => <li>{item}</li>)}</ul>}
   </section>)}
+  </>)}
   {apiSymbols.length > 0 && <ComponentAPI symbols={apiSymbols} {locale} />}
-  <nav slot="toc" aria-label={text.toc}><p class="toc-heading">{text.toc}</p>{overview && <a href="#component-overview">{overview.Title}</a>}{page.Examples.filter(example => example.ID !== 'overview').map(example => <a class="toc-example" href={`#example-${example.ID}`}>{example.Title}</a>)}{sections.map(section => <a href={`#section-${section.ID}`}>{section.Title}</a>)}{apiSymbols.length > 0 && <a href="#api">{apiText.apiTable}</a>}</nav>
+  <nav slot="toc" aria-label={text.toc}><p class="toc-heading">{text.toc}</p>{overview && <a href="#component-overview">{overview.Title}</a>}{doc ? doc.headings.filter(heading => heading.depth <= 3).map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>) : <>{page.Examples.filter(example => example.ID !== 'overview').map(example => <a class="toc-example" href={`#example-${example.ID}`}>{example.Title}</a>)}{sections.map(section => <a href={`#section-${section.ID}`}>{section.Title}</a>)}</>}{apiSymbols.length > 0 && <a href="#api">{apiText.apiTable}</a>}</nav>
 </DocsLayout>

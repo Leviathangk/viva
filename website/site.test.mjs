@@ -201,18 +201,25 @@ for (const locale of ['zh', 'en']) {
       assert.ok(html.includes(`<html lang="${locale === 'zh' ? 'zh-CN' : 'en'}"`));
       for (const language of ['zh', 'en']) assert.ok(html.includes(`href="/${language}/ui/${page.ID}/"`));
       assert.doesNotMatch(html, /<select\b/);
-      // A component with an overview story renders that one window and keeps
-      // the other examples as code-only sections.
+      // A hand-written page owns its prose and code; other pages render one
+      // section per generated example. Either way the preview is one window.
       const overview = page.Examples.some(example => example.ID === 'overview');
-      const sections = overview ? page.Examples.length - 1 : page.Examples.length;
-      assert.equal([...html.matchAll(/class="example-section"/g)].length, sections);
-      assert.equal([...html.matchAll(/class="example-demo"/g)].length, overview ? 1 : sections);
-      assert.equal([...html.matchAll(/class="code-block usage-block"/g)].length, sections);
-      if (overview) assert.ok(html.includes('id="component-overview"'));
-      for (const example of page.Examples) {
-        if (example.ID === 'overview') continue;
-        assert.ok(html.includes(`id="example-${example.ID}"`));
+      const handwritten = html.includes('doc-content');
+      if (handwritten) {
+        assert.equal([...html.matchAll(/class="example-section"/g)].length, 0);
+        assert.equal([...html.matchAll(/class="code-block usage-block"/g)].length, 0);
+        assert.equal([...html.matchAll(/class="example-demo"/g)].length, overview ? 1 : 0);
+      } else {
+        const sections = overview ? page.Examples.length - 1 : page.Examples.length;
+        assert.equal([...html.matchAll(/class="example-section"/g)].length, sections);
+        assert.equal([...html.matchAll(/class="example-demo"/g)].length, overview ? 1 : sections);
+        assert.equal([...html.matchAll(/class="code-block usage-block"/g)].length, sections);
+        for (const example of page.Examples) {
+          if (example.ID === 'overview') continue;
+          assert.ok(html.includes(`id="example-${example.ID}"`));
+        }
       }
+      if (overview) assert.ok(html.includes('id="component-overview"'));
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
       assert.equal(new Set(ids).size, ids.length);
       for (const match of html.matchAll(/href="(\/[^"?#]+)"/g)) {

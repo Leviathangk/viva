@@ -226,9 +226,6 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
   'toggle-group': { summary: 'Stable groups with single or multiple selection.', examples: {
     overview: ['Overview', 'Single, multiple and vertical disabled groups in one window.'],
   } },
-  'split-button': { summary: 'A primary action and a menu target with separate focus and names.', examples: {
-    overview: ['Overview', 'The primary action and the menu target in one window.'],
-  } },
   toggle: { summary: 'Compact two-state actions whose active bits the caller keeps.', examples: {
     overview: ['Overview', 'Format bits, sizes, validation and disabled states in one window.'],
   } },
@@ -278,6 +275,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Three-way alignment', 'Edit the center result; the source action reports a click without automatically merging file contents.'],
   } },
   'split-button': { summary: 'Independent primary and menu actions in one joined control.', examples: {
+    overview: ['Overview', 'The primary action and the menu target in one window.'],
     default: ['Save and more actions', 'The left target performs the primary action; the right target toggles the caller-owned menu state.'],
   } },
   'column-resize': { summary: 'A row of columns whose dividers drag to resize a neighbouring pair and double-click to fit the left column.', examples: {

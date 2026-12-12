@@ -24,4 +24,12 @@ const skills = defineCollection({
   schema: z.object({ name: z.string(), description: z.string() }),
 });
 
-export const collections = { guides, skills };
+// Component pages are hand-written once per language, like the reference
+// library's docs: the prose, the section order and the code belong to the page,
+// not to the demo source that the preview runs.
+const docs = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './content' }),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { guides, skills, docs };
