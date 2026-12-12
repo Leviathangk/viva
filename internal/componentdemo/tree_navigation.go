@@ -73,7 +73,7 @@ if handled {
     m.selected = next
     return gfx.EventResult{Focus: m.tree.RowID(next), FocusVisible: true, Handled: true, Repaint: true}
 }`},
-		{ID: "overview", Title: "总览", Description: "树的键盘导航：方向键展开、收起与移动。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "树的键盘导航：方向键展开、收起与移动。", Height: 168},
 	},
 }
 
@@ -101,6 +101,13 @@ func treeNavigationDemoFor(state *State) *treeNavigationDemo {
 	demo.label = demo.nameOf
 	demo.state.Node = demo.node
 	treeNavigationDemos[state] = demo
+	if state.exampleID == "overview" {
+		// The overview opens on the expanded branch, so the window shows the
+		// rows the arrow keys move through. The default example starts
+		// collapsed because it demonstrates the key that expands a branch.
+		state.flags |= 1
+		state.values[0] = 2
+	}
 	return demo
 }
 

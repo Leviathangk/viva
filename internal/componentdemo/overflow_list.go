@@ -38,12 +38,10 @@ func overflowListDemoFor(state *State) *overflowListDemo {
 	if demo := overflowListDemos[state]; demo != nil {
 		return demo
 	}
-	icon := gfx.Icon{ViewBox: 24, Stroke: 2, Cap: gfx.CapRound, Join: gfx.JoinRound, Commands: []gfx.PathCommand{
-		gfx.MoveTo(12, 5), gfx.LineTo(12, 19), gfx.MoveTo(5, 12), gfx.LineTo(19, 12),
-	}}
 	demo := &overflowListDemo{rows: [3]*overflowlist.OverflowList{overflowlist.New(), overflowlist.New(), overflowlist.New()}}
-	for _, name := range []string{"Upload", "New file", "New folder", "Refresh", "Follow", "Download", "Delete"} {
-		demo.items = append(demo.items, overflowlist.Item{Label: name, Icon: icon, Disabled: name == "Delete"})
+	icons := [...]gfx.Icon{uploadIcon, filePlusIcon, folderPlusIcon, refreshIcon, starIcon, downloadIcon, trashIcon}
+	for i, name := range [...]string{"Upload", "New file", "New folder", "Refresh", "Follow", "Download", "Delete"} {
+		demo.items = append(demo.items, overflowlist.Item{Label: name, Icon: icons[i], Disabled: name == "Delete"})
 	}
 	overflowListDemos[state] = demo
 	return demo
