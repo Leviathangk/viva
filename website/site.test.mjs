@@ -358,6 +358,19 @@ test('every page opts out of Cloudflare email obfuscation around its body', () =
   assert.ok(readPage('en/docs/getting-started/').includes(`viva@${current}`), 'the install command lost its version');
 });
 
+test('the versioned main site keeps a preview on every component page', () => {
+  // The main copy is built from a cached catalog of the current commit; a
+  // stale entry pairs the current hand-written pages with an old catalog and
+  // leaves them without a window. A plain local build has no version copies.
+  if (!existsSync(new URL('versions/main/', output))) return;
+  for (const locale of ['zh', 'en']) {
+    for (const id of ['button', 'item', 'table', 'command']) {
+      const html = readPage(`versions/main/${locale}/ui/${id}/`);
+      assert.ok(html.includes('class="example-demo"'), `${locale}/${id} shows no preview window in the versioned main site`);
+    }
+  }
+});
+
 test('the crawler files describe the site that was built', () => {
   const sitemap = readFileSync(new URL('sitemap.xml', output), 'utf8');
   for (const locale of ['zh', 'en']) {

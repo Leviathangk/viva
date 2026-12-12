@@ -64,11 +64,18 @@ PY
 
 docs_data_for() {
   local ref=$1
-  local cache="$cache_dir/docs/$ref"
+  # Key the cache by the commit, not the name: "main" moves, and a stale
+  # catalog paired with the current hand-written pages leaves every component
+  # page without its preview window.
+  local rev
+  rev=$(git -C "$repo_root" rev-parse "${ref}^{commit}")
+  local cache="$cache_dir/docs/$ref-$rev"
   if [[ -d "$cache" ]]; then
     printf '%s\n' "$cache"
     return
   fi
+  # Drop the legacy name-only entry from earlier builds.
+  rm -rf "$cache_dir/docs/$ref"
   local source="$work_dir/src-$ref"
   mkdir -p "$source"
   git -C "$repo_root" archive "$ref" | tar -x -C "$source"
