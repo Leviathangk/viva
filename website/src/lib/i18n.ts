@@ -580,6 +580,19 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Message stream', 'Earlier/later buttons and the wheel report a new offset.'],
     end: ['Near the end', 'The viewport starts at offset 72; both buttons are usable.'],
   } },
+  'code-editor': { summary: 'A monospace-grid code view with line numbers, bracket matching and find marks.', examples: {
+    overview: ['Overview', 'Edit, wrap, find and marks behind one toggle row.'],
+    default: ['Edit code', 'One cell per character; line numbers and brackets.'],
+    wrap: ['Soft wrap', 'Long lines fold at word boundaries.'],
+    find: ['Find and replace', 'The bar declares hits; the page drives the session.'],
+    marks: ['Marks and selection', 'Matches paint behind the text; the current one is brighter.'],
+  } },
+  'command': { summary: 'A controlled command palette with a query, grouped results and keyboard hints.', examples: {
+    overview: ['Overview', 'Search, dialog size and empty results behind one toggle row.'],
+    default: ['Command search', 'The page filters the caller results.'],
+    dialog: ['Dialog size', 'Roomy rows and a caller-owned selection.'],
+    empty: ['Empty results', 'A stated empty row, not a fake list.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

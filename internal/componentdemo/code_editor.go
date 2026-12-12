@@ -7,6 +7,7 @@ import (
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
+	"github.com/vivaui/viva/ui"
 )
 
 var (
@@ -91,6 +92,7 @@ var codeEditorComponent = Component{
 	key:     (*State).codeEditorKey,
 	scroll:  func(state *State, event gfx.ScrollEvent) gfx.EventResult { return state.codeEditor.Scroll(event) },
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "编辑、软换行、查找与标记切换查看。", Height: 420},
 		{ID: "default", Title: "编辑代码", Description: "每个字符占一个单元格（CJK 占两格），行号、当前行和括号配对都按单元格计算。Tab 缩进、Shift+Tab 反缩进、Cmd/Ctrl+/ 注释、Alt+↑↓ 移动行、Enter 自动缩进、括号自动闭合都是 text.Editor 的操作。", Snippet: `editor := text.NewEditor(source)
 editor.SetCode(text.CodeOptions{TabWidth: 4, HardTabs: true, AutoIndent: true, AutoClose: true, IndentAfter: "{[(", LineComment: "//"})
 
@@ -117,18 +119,61 @@ layout := components.PaintFindBar(canvas, theme, bar, components.FindBarSnapshot
 	},
 }
 
+var codeEditorMode = tree.Sub(tree.Feature("code-editor"), tree.Name("mode"))
+
+var codeEditorModes = [4]string{"default", "wrap", "find", "marks"}
+
+func codeEditorModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(codeEditorModes) {
+		return codeEditorModes[0]
+	}
+	return codeEditorModes[index]
+}
+
+func (state *State) paintCodeEditorControls() {
+	labels := [4][2]string{{"编辑", "Edit"}, {"软换行", "Wrap"}, {"查找", "Find"}, {"标记", "Marks"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range codeEditorModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(codeEditorMode.At(index), label)
+			if codeEditorModeAt(state.values[0]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[0] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintCodeEditor(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = codeEditorModeAt(state.values[0])
+	}
 	bounds := gfx.Rect{X: 24, Y: 24, Width: max(0, size.Width-48), Height: max(64, size.Height-48)}
+	if overview {
+		state.drawPage(canvas, theme, size, 520, state.Text("Code Editor · 等宽网格", "Code Editor · Monospace grid"), func() {
+			state.paintCodeEditorControls()
+		})
+		mode = codeEditorModeAt(state.values[0])
+		bounds.Y += 52
+		bounds.Height = max(64, size.Height-48-52)
+	}
 	sample := state.codeEditorSample()
 	value := sample.source
 	snapshot := components.CodeEditorSnapshot{
 		ID: codeEditorField, Label: "Go source", Value: value, ReadOnly: true,
-		LineNumbers: true, CurrentLine: true, MatchBrackets: true, Wrap: state.exampleID == "wrap",
+		LineNumbers: true, CurrentLine: true, MatchBrackets: true, Wrap: mode == "wrap",
 		Language: "go", Highlight: demoCodeHighlight, ScrollbarID: codeEditorBar, HorizontalScrollbarID: codeEditorBarX,
 		TabWidth: codeEditorOptions.TabWidth,
 	}
 	switch {
-	case state.exampleID == "marks" || state.exampleID == "find":
+	case mode == "marks" || mode == "find":
 		snapshot.Marks, snapshot.CurrentMark = sample.marks, sample.current
 		snapshot.Focused, snapshot.ShowCaret = true, true
 		snapshot.SelectionStart, snapshot.SelectionEnd = sample.selectionStart, sample.selectionEnd
@@ -147,7 +192,7 @@ func (state *State) paintCodeEditor(canvas *gfx.Canvas, theme gfx.Theme, size gf
 		}
 	}
 	state.codeEditor.Paint(canvas, theme, bounds, snapshot)
-	if state.exampleID == "find" {
+	if mode == "find" {
 		state.paintCodeEditorFindBar(canvas, theme, bounds, sample)
 	}
 }

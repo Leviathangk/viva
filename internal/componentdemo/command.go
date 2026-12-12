@@ -3,6 +3,7 @@ package componentdemo
 import (
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/command"
 )
 
@@ -24,6 +25,7 @@ var commandComponent = Component{
 		return text.NewEditor(initial)
 	},
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "命令搜索、对话框尺寸与空结果切换查看。", Height: 320},
 		{ID: "default", Title: "命令搜索", Description: "生产 Command 组合输入快照与调用方筛选的结果。", Height: 270, Snippet: `results := tree.Sub(page, tree.Name("item"))
 command := components.BeginCommand(canvas, theme, bounds, components.CommandOptions{
     InputID: inputID, Query: query, Placeholder: "Type a command…", Layer: 1,
@@ -169,20 +171,64 @@ func commandDemoFor(state *State) *commandDemo {
 	return demo
 }
 
-func (state *State) paintCommand(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	demo := commandDemoFor(state)
-	// Input row, group label, three result rows, separator, and bottom padding.
-	height := float32(36 + 28 + 3*32 + 9 + 4)
-	switch state.exampleID {
-	case "dialog":
-		height = 48 + 28 + 3*44 + 9 + 4
-	case "empty":
-		height = 36 + 68 + 4
+var commandMode = tree.Sub(tree.Feature("command"), tree.Name("mode"))
+
+var commandModes = [3]string{"default", "dialog", "empty"}
+
+func commandModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(commandModes) {
+		return commandModes[0]
 	}
+	return commandModes[index]
+}
+
+func (state *State) paintCommandControls() {
+	labels := [3][2]string{{"命令搜索", "Search"}, {"对话框", "Dialog"}, {"空结果", "Empty"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range commandModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(commandMode.At(index), label)
+			if commandModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
+func commandHeight(mode string) float32 {
+	switch mode {
+	case "dialog":
+		return 48 + 28 + 3*44 + 9 + 4
+	case "empty":
+		return 36 + 68 + 4
+	}
+	// Input row, group label, three result rows, separator, and bottom padding.
+	return 36 + 28 + 3*32 + 9 + 4
+}
+
+func (state *State) paintCommand(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = commandModeAt(state.values[1])
+	}
+	demo := commandDemoFor(state)
+	height := commandHeight(mode)
 	state.drawPage(canvas, theme, size, 520, state.Text("Command · 快速操作", "Command · Quick actions"), func() {
+		if overview {
+			state.paintCommandControls()
+			mode = commandModeAt(state.values[1])
+			height = commandHeight(mode)
+		}
 		panel := &demo.command
 		panel.Clear()
-		if state.exampleID == "empty" {
+		if mode == "empty" {
 			panel.Empty(state.Text("没有找到命令", "No commands found"))
 		} else {
 			panel.Group(state.Text("建议", "Suggestions"))
@@ -197,7 +243,7 @@ func (state *State) paintCommand(canvas *gfx.Canvas, theme gfx.Theme, size gfx.S
 				ID:       commandItem.At(2),
 				Label:    state.Text("固定当前视图", "Pin current view"),
 				Checked:  panel.Selected == 2,
-				Disabled: state.exampleID == "dialog",
+				Disabled: mode == "dialog",
 			})
 		}
 		command.View(state.Text("命令", "Command"), panel).
