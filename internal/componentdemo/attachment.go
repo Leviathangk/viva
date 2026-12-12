@@ -109,6 +109,7 @@ failed.Reset().ID(m.failedID).Title("cover.png").Meta("上传失败").
     Image().Failed().Vertical().
     Action(m.retryID, "重试", m.retryIcon, m.retry)
 failed.View("cover.png")`},
+		{ID: "overview", Title: "总览", Description: "传输状态、尺寸方向与操作分组在一个窗口里。", Height: 760},
 	},
 }
 
@@ -186,6 +187,10 @@ func attachmentDemoFor(state *State) *attachmentDemo {
 
 func (state *State) paintAttachment(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := attachmentDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintAttachmentOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 560, state.Text("Attachment · 生产资源摘要", "Attachment · Production resource summary"), func() {
 		switch state.exampleID {
 		case "variants":
@@ -233,5 +238,62 @@ func (state *State) paintAttachment(canvas *gfx.Canvas, theme gfx.Theme, size gf
 			card.OnClick(demo.next)
 			card.View("product-demo.mov").FillWidth()
 		}
+	})
+}
+
+// paintAttachmentOverview draws the transfer states, the size and orientation
+// variants and the action group in one window. The sections use distinct item
+// ids so their hits never overlap.
+func (state *State) paintAttachmentOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *attachmentDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Attachment · 生产资源摘要", "Attachment · Production resource summary"), func() {
+		index := int(state.values[0])
+		descriptions := [...]string{
+			state.Text("2.4 MB · 已完成", "2.4 MB · Complete"),
+			state.Text("正在上传 · 64%", "Uploading · 64%"),
+			state.Text("正在生成预览", "Generating preview"),
+			state.Text("上传失败 · 点击重试", "Upload failed · Click to retry"),
+		}
+		section(state.Text("文件状态", "Transfer states"))
+		card := demo.card
+		card.Reset().ID(attachmentItem.At(9)).Title("product-demo.mov").Meta(descriptions[index]).File()
+		switch index {
+		case 1:
+			card.Uploading(0.64)
+		case 2:
+			card.Processing()
+		case 3:
+			card.Failed()
+		}
+		card.OnClick(demo.next)
+		card.View("product-demo.mov").FillWidth()
+
+		section(state.Text("尺寸与方向", "Sizes and orientation"))
+		demo.small.Reset().ID(attachmentItem.At(10)).Title("release-notes.md").Meta("18 KB · Markdown").File().Small()
+		demo.cover.Reset().ID(attachmentItem.At(11)).Title("cover.png").Meta("1200 × 1200").Image().Idle().Vertical()
+		ui.Row().Gap(12).Items(ui.Start).Children(func() {
+			demo.small.View("release-notes.md")
+			demo.cover.View("cover.png")
+		})
+
+		section(state.Text("操作与分组", "Actions and groups"))
+		group := demo.group
+		group.Reset().Gap(12)
+		for item, name := range attachmentNames {
+			if state.flags&(1<<item) != 0 {
+				continue
+			}
+			group.Add().ID(attachmentItem.At(item)).ExtraSmall().Title(name).Meta("18 KB").File().
+				Action(attachmentRemove.At(item), demo.removeLabels[item], attachmentCrossIcon, demo.remove[item])
+		}
+		demo.failed.Reset().ID(attachmentItem.At(3)).Title("cover.png").Meta(state.Text("上传失败", "Upload failed")).
+			Image().Failed().Vertical().
+			Action(attachmentRetry, demo.retryLabel, attachmentRetryIcon, demo.retry)
+		ui.Column().Gap(12).Items(ui.Start).Children(func() {
+			group.View(state.Text("附件", "Attachments"))
+			demo.failed.View("cover.png")
+		})
 	})
 }

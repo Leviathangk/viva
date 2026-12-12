@@ -301,6 +301,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     month: ['Single day', 'Month navigation, today, outside days and the selected day.'],
     range: ['Date range', 'Start, middle and end of a three-day range.'],
   } },
+  attachment: { summary: 'File and image attachments with size, orientation and transfer states.', examples: {
+    overview: ['Overview', 'Transfer states, sizes and the action group in one window.'],
+    default: ['Transfer states', 'Click the attachment to walk through complete, uploading, processing and failed.'],
+    variants: ['Sizes and orientation', 'A small file beside a vertical image cover.'],
+    actions: ['Actions and groups', 'Remove and retry actions, and a row of attachments.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
