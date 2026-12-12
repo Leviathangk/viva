@@ -41,11 +41,13 @@ breadcrumb.AddCurrent("Breadcrumb")`, PageSnippet: `m.path.View("Location", brea
     Items: m.places,
     Max:   3,
 })`},
+		{ID: "overview", Title: "总览", Description: "完整路径与折叠路径在一个窗口里。", Height: 360},
 	},
 }
 
 type breadcrumbDemo struct {
 	path   *breadcrumb.Breadcrumb
+	path2  *breadcrumb.Breadcrumb
 	places []breadcrumb.Item
 }
 
@@ -55,7 +57,7 @@ func breadcrumbDemoFor(state *State) *breadcrumbDemo {
 	if demo := breadcrumbDemos[state]; demo != nil {
 		return demo
 	}
-	demo := &breadcrumbDemo{path: breadcrumb.New(), places: []breadcrumb.Item{
+	demo := &breadcrumbDemo{path: breadcrumb.New(), path2: breadcrumb.New(), places: []breadcrumb.Item{
 		{Label: state.Text("工作区", "Workspace")}, {Label: state.Text("项目", "Projects")}, {Label: state.Text("组件", "Components")},
 		{Label: "Viva"}, {Label: state.Text("预览", "Preview")},
 	}}
@@ -65,6 +67,10 @@ func breadcrumbDemoFor(state *State) *breadcrumbDemo {
 
 func (state *State) paintBreadcrumb(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := breadcrumbDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintBreadcrumbOverview(canvas, theme, size, demo)
+		return
+	}
 	caption := state.Text("选择上级路径以返回。", "Choose a parent path to go back.")
 	switch state.values[0] {
 	case 1:
@@ -86,4 +92,33 @@ func (state *State) paintBreadcrumb(canvas *gfx.Canvas, theme gfx.Theme, size gf
 		}
 		ui.Text(caption).FontSize(theme.Metrics.FontSizeS).Muted()
 	})
+}
+
+// paintBreadcrumbOverview draws the full path and the collapsed path in one
+// window; the two keep separate breadcrumb states.
+func (state *State) paintBreadcrumbOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *breadcrumbDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	more := state.Text("更多", "More")
+	location := state.Text("位置", "Location")
+	state.drawPage(canvas, theme, size, 620, state.Text("Breadcrumb · 当前上下文", "Breadcrumb · Current context"), func() {
+		section(state.Text("完整路径", "Full path"))
+		demo.path.View(location, breadcrumb.Spec{Items: demo.places, MoreLabel: more})
+		section(state.Text("折叠路径", "Collapsed"))
+		demo.path2.View(location, breadcrumb.Spec{Items: demo.places, MoreLabel: more, Max: 3})
+		caption(state.Text("选择上级路径以返回。", "Choose a parent path to go back."))
+	})
+	if i, ok := demo.path.Clicked(); ok && i >= 0 {
+		state.values[0] = 2
+		if i == 0 {
+			state.values[0] = 1
+		}
+	}
+	if i, ok := demo.path2.Clicked(); ok && i >= 0 {
+		state.values[0] = 2
+		if i == 0 {
+			state.values[0] = 1
+		}
+	}
 }

@@ -34,6 +34,7 @@ components.BeginLabel(canvas, theme, disabledBounds).Required().
     ui.Label("组织名称").Required()
     ui.Label("禁用字段").Required().Disabled(true)
 })`},
+		{ID: "overview", Title: "总览", Description: "字段标签与标签状态在一个窗口里。", Height: 520},
 	},
 }
 
@@ -43,6 +44,10 @@ var (
 )
 
 func (state *State) paintLabel(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintLabelOverview(canvas, theme, size)
+		return
+	}
 	if state.exampleID == "default" {
 		state.drawPage(canvas, theme, size, 560, state.Text("Label · 表单语义", "Label · Form semantics"), func() {
 			email := state.pageFieldText("email", "team@viva.dev")
@@ -55,6 +60,30 @@ func (state *State) paintLabel(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 		return
 	}
 	state.drawPage(canvas, theme, size, 560, state.Text("Label · 表单语义", "Label · Form semantics"), func() {
+		ui.Column().FillWidth().Gap(8).Children(func() {
+			ui.Label(state.Text("显示名称", "Display name"))
+			ui.Label(state.Text("组织名称", "Organization name")).Required()
+			ui.Label(state.Text("禁用字段", "Disabled field")).Required().Disabled(true)
+		})
+	})
+}
+
+// paintLabelOverview draws the field label and the three label states in one
+// window.
+func (state *State) paintLabelOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Label · 表单语义", "Label · Form semantics"), func() {
+		section(state.Text("字段标签", "Field label"))
+		email := state.pageFieldText("email", "team@viva.dev")
+		label := state.Text("工作邮箱", "Work email")
+		ui.Column().FillWidth().Gap(8).Children(func() {
+			ui.Text(label).LabelFor(labelInput)
+			ui.TextField(email, label, "team@viva.dev", ui.WithID(labelInput)).ReadOnly(true)
+		})
+
+		section(state.Text("标签状态", "Label states"))
 		ui.Column().FillWidth().Gap(8).Children(func() {
 			ui.Label(state.Text("显示名称", "Display name"))
 			ui.Label(state.Text("组织名称", "Organization name")).Required()

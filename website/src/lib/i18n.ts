@@ -354,6 +354,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['16:9 preview', 'The box derives height from the width the layout gives it.'],
     square: ['Square cover', 'The same API with a 1:1 ratio.'],
   } },
+  'label': { summary: 'A field label with a required mark and a disabled state; clicking it focuses its control.', examples: {
+    overview: ['Overview', 'The field label and the three label states in one window.'],
+    default: ['Field label', 'The label focuses its field when clicked.'],
+    states: ['Label states', 'Normal, required and disabled labels.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -527,6 +532,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Table of contents", "A click on a link makes the page scroll to its section and tell the control which one is current; Level indents nested headings."],
   } },
   breadcrumb: { summary: "Hierarchy navigation with links, a collapsed middle and the current place.", examples: {
+    overview: ['Overview', 'The full path and the collapsed path in one window.'],
     default: ["Project path", "The caller owns what a link does; the last item only marks where the user is."],
     overflow: ["Collapsed path", "Max puts the middle levels behind an ellipsis that opens a menu to choose from."],
   } },
