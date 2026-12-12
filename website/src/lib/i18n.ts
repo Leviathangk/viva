@@ -266,6 +266,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     states: ['Disabled states', 'Disabled switches stay visible but do not change state.'],
   } },
   input: { summary: 'Real native editing, with an explicitly visual-only Web preview.', examples: {
+    overview: ['Overview', 'Editing, placeholder, validation, disabled and read-only fields in one window.'],
     default: ['Native editing', 'The native provider connects an Editor for text, selection and IME.'],
     placeholder: ['Empty field', 'Empty values show a placeholder; native focus provides the caret.'],
     invalid: ['Validation state', 'Demo rule: any nonempty value containing @ clears the error.'],
