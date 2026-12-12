@@ -260,6 +260,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     unclosed: ['Unclosed', 'An unfinished stream keeps its markers.'],
     overview: ['Overview', 'The answer, the blocks and the unfinished stream in one window.'],
   } },
+  item: { summary: 'Interactive list rows with density and surface variants.', examples: {
+    overview: ['Overview', 'The selectable row, the surfaces and the disabled row in one window.'],
+    default: ['Selectable row', 'Clicking the row flips the line the caller keeps.'],
+    variants: ['Surface and density', 'Outline, muted and disabled rows in three densities.'],
+  } },
   kbd: { summary: 'Keycaps and shortcut combinations that measure their own content.', examples: {
     overview: ['Overview', 'The shortcut and the common keys in one window.'],
     default: ['Shortcut', 'A production KbdGroup joins the keys of one platform shortcut.'],

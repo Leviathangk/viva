@@ -99,6 +99,7 @@ ui.Row().FillWidth().Pad(6).Gap(6).Items(ui.Center).Disabled(true).Children(func
     })
     ui.Text("Unavailable").Muted()
 })`},
+		{ID: "overview", Title: "总览", Description: "可选择行、表面与密度、禁用在一个窗口里。", Height: 520},
 	},
 }
 
@@ -109,6 +110,10 @@ var (
 )
 
 func (state *State) paintItem(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintItemOverview(canvas, theme, size)
+		return
+	}
 	selected := state.flags&1 != 0
 	trailing := "Open"
 	if selected {
@@ -149,6 +154,57 @@ func (state *State) paintItem(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size
 				ui.Text("Disabled")
 			})
 			ui.Text("Unavailable").Muted()
+		})
+	})
+}
+
+// paintItemOverview draws the selectable row, the surface and density variants
+// and the disabled row in one window.
+func (state *State) paintItemOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Item · 生产列表行", "Item · Production list rows"), func() {
+		selected := state.flags&1 != 0
+		trailing := "Open"
+		if selected {
+			trailing = "Selected"
+		}
+
+		section(state.Text("可选择行", "Selectable row"))
+		row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(itemRow.At(0), "Release notes")
+		row.Children(func() {
+			ui.Row().Size(24, 24).Radius(6).Background(theme.Primary)
+			ui.Column().Grow(1).Gap(2).Children(func() {
+				ui.Text("Release notes").Bold()
+				ui.Text(state.Text("最新的运行时改动。", "Latest runtime changes.")).Muted()
+			})
+			ui.Text(trailing)
+		})
+		if row.Clicked() {
+			state.flags ^= 1
+		}
+
+		section(state.Text("表面与密度", "Surface and density"))
+		ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Children(func() {
+			ui.Column().Grow(1).Children(func() {
+				ui.Text("Outline")
+				ui.Text(state.Text("默认密度", "Default density")).Muted()
+			})
+			ui.Text("⌘1")
+		})
+		ui.Row().FillWidth().Pad(8).Gap(8).Items(ui.Center).Children(func() {
+			ui.Column().Grow(1).Children(func() {
+				ui.Text("Muted")
+				ui.Text(state.Text("紧凑密度", "Small density")).Muted()
+			})
+			ui.Text("⌘2")
+		})
+		ui.Row().FillWidth().Pad(6).Gap(6).Items(ui.Center).Disabled(true).Children(func() {
+			ui.Column().Grow(1).Children(func() {
+				ui.Text("Disabled")
+			})
+			ui.Text(state.Text("不可用", "Unavailable")).Muted()
 		})
 	})
 }
