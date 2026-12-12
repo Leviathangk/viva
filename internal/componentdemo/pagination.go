@@ -112,6 +112,7 @@ ui.Pagination([]ui.PaginationItem{
     {ID: ui.ID(), Label: "8", Kind: ui.PaginationPage},
     {ID: ui.ID(), Label: "Next", Kind: ui.PaginationNext, Disabled: page == 8},
 })`},
+		{ID: "overview", Title: "总览", Description: "分页导航、总数跳页、每页条数与边界切换查看。", Height: 320},
 	},
 }
 
@@ -146,6 +147,36 @@ var pagerField = tree.ID(paginationUI, "jump")
 // pagerDemos is the state of the page-assembled example, made once.
 var pagerDemos = map[*State]*pagination.State{}
 
+var paginationMode = tree.Sub(tree.Feature("pagination"), tree.Name("mode"))
+
+var paginationModes = [4]string{"default", "pager", "sizes", "boundaries"}
+
+func paginationModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(paginationModes) {
+		return paginationModes[0]
+	}
+	return paginationModes[index]
+}
+
+func (state *State) paintPaginationControls() {
+	labels := [4][2]string{{"分页导航", "Pages"}, {"总数与跳页", "Total and jump"}, {"每页条数", "Per page"}, {"边界", "Boundaries"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range paginationModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(paginationMode.At(index), label)
+			if paginationModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintPager(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	pager := pagerDemos[state]
 	if pager == nil {
@@ -162,8 +193,15 @@ func (state *State) paintPager(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 		GoTo: state.Text("跳至页", "Go to page"), PerPage: state.Text("每页条数", "Rows per page"),
 	}
 	state.drawPage(canvas, theme, size, 760, state.Text("Pagination · 分页", "Pagination"), func() {
+		if state.exampleID == "overview" {
+			state.paintPaginationControls()
+		}
+		mode := state.exampleID
+		if mode == "overview" {
+			mode = paginationModeAt(state.values[1])
+		}
 		spec := pagination.Spec{Total: 235, ShowTotal: true, Labels: labels}
-		if state.exampleID == "sizes" {
+		if mode == "sizes" {
 			spec.SizeOptions = pagerSizes
 		} else {
 			spec.Jumper, spec.JumperID = true, pagerField
@@ -173,13 +211,21 @@ func (state *State) paintPager(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 }
 
 func (state *State) paintPagination(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	if state.exampleID == "pager" || state.exampleID == "sizes" {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = paginationModeAt(state.values[1])
+	}
+	if mode == "pager" || mode == "sizes" {
 		state.paintPager(canvas, theme, size)
 		return
 	}
 	page := state.values[0]
 	compact := size.Width-48 < 430
 	state.drawPage(canvas, theme, size, 620, "Results", func() {
+		if overview {
+			state.paintPaginationControls()
+		}
 		ui.Text(paginationPageStatus(page)).FontSize(theme.Metrics.FontSizeS).Muted()
 		var items [7]ui.PaginationItem
 		count := 0

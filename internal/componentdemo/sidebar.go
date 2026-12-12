@@ -95,6 +95,7 @@ sidebar.View("Application navigation", &m.nav).
 m.nav.OnSelect = m.selectSection
 sidebar.View("Application navigation", &m.nav).
     Width(ui.PageTheme().Metrics.ControlHeight + ui.PageTheme().Metrics.GapItem*2).FillHeight()`},
+		{ID: "overview", Title: "总览", Description: "标准、浮动与图标折叠侧栏切换查看。", Height: 360},
 	},
 }
 
@@ -112,15 +113,50 @@ var (
 // and rebuilds its declarations in every paint; handlers are made once.
 var sidebarDemo = sidebar.New()
 
+var sidebarMode = tree.Sub(tree.Feature("sidebar"), tree.Name("mode"))
+
+var sidebarModes = [3]string{"default", "floating", "collapsed"}
+
+func sidebarModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(sidebarModes) {
+		return sidebarModes[0]
+	}
+	return sidebarModes[index]
+}
+
+func (state *State) paintSidebarControls() {
+	labels := [3][2]string{{"标准", "Standard"}, {"浮动", "Floating"}, {"图标折叠", "Collapsed"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range sidebarModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(sidebarMode.At(index), label)
+			if sidebarModeAt(state.values[2]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[2] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintSidebar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	collapsed := state.exampleID == "collapsed" && state.flags&1 != 0
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = sidebarModeAt(state.values[2])
+	}
+	collapsed := mode == "collapsed" && state.flags&1 != 0
 	// A collapsed icon bar is one control wide plus its gaps; otherwise the
 	// sidebar takes 42% of the stage, at most 260.
 	var rail ui.Box
 	state.drawStage(canvas, theme, size, func() {
 		ui.Row().Fill().Pad(theme.Metrics.PadSurface).Gap(20).Children(func() {
 			bar := sidebarDemo.Reset().Title("Viva Studio").Standard().Fixed().Collapsed(collapsed)
-			switch state.exampleID {
+			switch mode {
 			case "floating":
 				bar.Floating()
 			case "collapsed":
@@ -128,12 +164,12 @@ func (state *State) paintSidebar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.S
 			}
 			bar.Group("Workspace").
 				Item(sidebarItem.At(0), "Overview").Icon("O").Badge("12").Active(state.values[0] == 0)
-			if state.exampleID == "floating" {
+			if mode == "floating" {
 				bar.Item(sidebarItem.At(1), "Components").Icon("C").Active(state.values[0] == 1).Outline()
 			} else {
 				bar.Item(sidebarItem.At(1), "Components").Icon("C").Active(state.values[0] == 1)
 			}
-			if state.exampleID == "default" {
+			if mode == "default" {
 				bar.Sub(sidebarSub.At(0), "Buttons").SubActive(state.values[1] == 0).
 					Sub(sidebarSub.At(1), "Inputs").SubActive(state.values[1] == 1)
 			}
@@ -146,8 +182,12 @@ func (state *State) paintSidebar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.S
 				rail.WidthPercent(42).MaxWidth(260).FillHeight()
 			}
 			ui.Column().Grow(1).Basis(0).Gap(16).PadTop(14).Children(func() {
+				if overview {
+					state.paintSidebarControls()
+					mode = sidebarModeAt(state.values[2])
+				}
 				ui.Text(sidebarSelectionLabel(state.values[0])).FontSize(theme.Metrics.FontSizeM + 4).Weight(gfx.WeightSemibold)
-				if state.exampleID == "collapsed" {
+				if mode == "collapsed" {
 					label := "Collapse sidebar"
 					if collapsed {
 						label = "Expand sidebar"

@@ -548,6 +548,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     line: ['Line tabs', 'A transparent strip with a two-pixel indicator.'],
     vertical: ['Vertical tabs', 'The strip stacks beside the content.'],
   } },
+  'sidebar': { summary: 'Desktop application navigation, surface variants and an icon-only collapsed state.', examples: {
+    overview: ['Overview', 'Standard, floating and the icon collapse behind one toggle row.'],
+    default: ['Application navigation', 'Clicking an item changes the caller page.'],
+    floating: ['Floating variant', 'The official floating surface and outlined items.'],
+    collapsed: ['Icon collapse', 'The page keeps the collapsed flag.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -750,6 +756,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overflow: ["Overflow scrolling", "A strip longer than its room scrolls with the wheel and keeps the current tab in view."],
   } },
   pagination: { summary: "Compact paging in which the caller keeps the current page.", examples: {
+    overview: ['Overview', 'Pages, total and jump, per page and boundaries behind one toggle row.'],
     default: ["Page navigation", "Previous, the page numbers and Next update the current page together."],
     pager: ["Total and jump", "Total lays out the window of page numbers itself and keeps the page in range; typing a page number and pressing Enter jumps to it."],
     sizes: ["Rows per page", "Changing the rows per page keeps the first visible row in view."],
