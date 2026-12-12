@@ -75,7 +75,7 @@ if m.field.Invalid {
 ui.FormField(&m.field, "Work email").Children(func() {
     ui.TextField(&m.email, "Work email", "")
 })`},
-		{ID: "overview", Title: "总览", Description: "垂直、响应式与错误状态切换查看。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "垂直、响应式与错误状态切换查看。", Height: 168},
 	},
 }
 

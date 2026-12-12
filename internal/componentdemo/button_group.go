@@ -121,7 +121,7 @@ group.Reset().
 group.View("操作").FillWidth()
 ui.Textf("当前：%s", m.actionName).
     FontSize(ui.PageTheme().Metrics.FontSizeS).Muted()`},
-		{ID: "overview", Title: "总览", Description: "水平、纵向、禁用与混合变体组在一个窗口里。", Height: 700},
+		{ID: "overview", Title: "总览", Description: "水平、纵向、禁用与混合变体组在一个窗口里。", Height: 364},
 	},
 }
 

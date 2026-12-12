@@ -59,7 +59,7 @@ if m.notice.ActionClicked() {
     // 用户点了 Review
 }
 m.offline.View(alert.Spec{Status: ui.StatusDanger, Title: "Offline", Banner: true}).FillWidth()`},
-		{ID: "overview", Title: "总览", Description: "状态、操作与横幅提示在一个窗口里。", Height: 700},
+		{ID: "overview", Title: "总览", Description: "状态、操作与横幅提示在一个窗口里。", Height: 546},
 	},
 }
 

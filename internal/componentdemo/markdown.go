@@ -87,7 +87,7 @@ view.Paint(canvas, components.MarkdownPaint{
 				"m.partialView.Source = partial\n" +
 				"m.partialView.Style = markdown.Style{Size: ui.PageTheme().Metrics.FontSizeM}\n" +
 				"markdown.View(\"正在到达的回答\", &m.partialView).FillWidth().Height(420)"},
-		{ID: "overview", Title: "总览", Description: "回答、代码块与表格、未闭合标记在一个窗口里。", Height: 900},
+		{ID: "overview", Title: "总览", Description: "回答、代码块与表格、未闭合标记在一个窗口里。", Height: 678},
 	},
 }
 

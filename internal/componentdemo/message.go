@@ -78,7 +78,7 @@ message.View("我", message.New().End().
     message.New().Avatar("AR").Time("09:42").
         Body("门禁通过后就发布。"),
 )`},
-		{ID: "overview", Title: "总览", Description: "接收、双向与连续消息在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "接收、双向与连续消息在一个窗口里。", Height: 560},
 	},
 }
 

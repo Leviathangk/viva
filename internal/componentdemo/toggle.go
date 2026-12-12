@@ -54,7 +54,7 @@ ui.Row().Gap(16).Children(func() {
     ui.Toggle(&m.invalid, "Invalid").Outline().Invalid(true)
     ui.Toggle(&m.disabled, "Disabled").Outline().Disabled(true)
 })`},
-		{ID: "overview", Title: "总览", Description: "格式开关、外观尺寸与校验禁用状态在一个窗口里。", Height: 520},
+		{ID: "overview", Title: "总览", Description: "格式开关、外观尺寸与校验禁用状态在一个窗口里。", Height: 239},
 	},
 }
 

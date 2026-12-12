@@ -27,7 +27,7 @@ columnresize.View("File list", &m.columns).FillWidth().Height(180)
 ui.Text("Drag a divider to resize two columns; double-click it to fit the left one.").Muted()`, PageSnippetZh: `m.columns.Widths = m.columnWidths
 columnresize.View("文件列表", &m.columns).FillWidth().Height(180)
 ui.Text("拖动分隔线调整两列宽度；双击按内容自适应。").Muted()`},
-		{ID: "overview", Title: "总览", Description: "可拖动分隔线调整列宽。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "可拖动分隔线调整列宽。", Height: 220},
 	}}
 
 var (

@@ -99,7 +99,7 @@ ui.Row().FillWidth().Pad(6).Gap(6).Items(ui.Center).Disabled(true).Children(func
     })
     ui.Text("Unavailable").Muted()
 })`},
-		{ID: "overview", Title: "总览", Description: "可选择行、表面与密度、禁用在一个窗口里。", Height: 520},
+		{ID: "overview", Title: "总览", Description: "可选择行、表面与密度、禁用在一个窗口里。", Height: 337},
 	},
 }
 

@@ -36,7 +36,7 @@ if value, ok := m.hosts.Added(); ok {
 if i, ok := m.hosts.Removed(); ok {
     m.allowed = slices.Delete(m.allowed, i, i+1)
 }`},
-		{ID: "overview", Title: "总览", Description: "输入并添加、移除的标签集合。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "输入并添加、移除的标签集合。", Height: 168},
 	},
 }
 

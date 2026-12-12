@@ -112,7 +112,7 @@ ui.Pagination([]ui.PaginationItem{
     {ID: ui.ID(), Label: "8", Kind: ui.PaginationPage},
     {ID: ui.ID(), Label: "Next", Kind: ui.PaginationNext, Disabled: page == 8},
 })`},
-		{ID: "overview", Title: "总览", Description: "分页导航、总数跳页、每页条数与边界切换查看。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "分页导航、总数跳页、每页条数与边界切换查看。", Height: 168},
 	},
 }
 

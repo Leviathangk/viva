@@ -34,7 +34,7 @@ ui.Choice(&m.lockedView, views, nil).Disabled(true)`, PageSnippetZh: `// m.view 
 views := []string{"List", "Board", "Timeline"}
 ui.Choice(&m.view, views, nil).DisabledOptions([]bool{false, false, true})
 ui.Choice(&m.lockedView, views, nil).Disabled(true)`},
-		{ID: "overview", Title: "总览", Description: "普通切换、局部禁用与整体禁用在一个窗口里。", Height: 480},
+		{ID: "overview", Title: "总览", Description: "普通切换、局部禁用与整体禁用在一个窗口里。", Height: 233},
 	},
 }
 

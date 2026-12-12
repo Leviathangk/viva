@@ -66,7 +66,7 @@ ui.Column().FillWidth().Pad(components.CardSpacing(theme, size)).Gap(8).
     ui.Text("0").FontSize(28).Bold()
     ui.Text("idle GPU submissions").Muted()
 }).FillWidth()`},
-		{ID: "overview", Title: "总览", Description: "默认卡片与紧凑卡片在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "默认卡片与紧凑卡片在一个窗口里。", Height: 478},
 	},
 }
 

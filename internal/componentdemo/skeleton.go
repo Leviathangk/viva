@@ -89,7 +89,7 @@ m.line3.Reset().Text().Size(236, 20).Radius(5).Opacity(0.5)
 skeleton.View("50% 不透明", m.line3)
 m.line4.Reset().Text().Size(236, 20).Radius(5).Opacity(0.75)
 skeleton.View("75% 不透明", m.line4)`},
-		{ID: "overview", Title: "总览", Description: "内容占位、资料卡与不透明度在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "内容占位、资料卡与不透明度在一个窗口里。", Height: 535},
 	},
 }
 

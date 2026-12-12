@@ -14,7 +14,7 @@ var labeledDividerComponent = Component{
 divider.View("Advanced", divider.Spec{Align: divider.Start})`, PageSnippet: `divider.View("or", divider.Spec{})
 divider.View("Advanced", divider.Spec{Align: divider.Start})`, PageSnippetZh: `divider.View("or", divider.Spec{})
 divider.View("Advanced", divider.Spec{Align: divider.Start})`},
-		{ID: "overview", Title: "总览", Description: "带文字的 Divider。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "带文字的 Divider。", Height: 173},
 	},
 }
 

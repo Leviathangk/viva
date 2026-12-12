@@ -30,7 +30,7 @@ if m.rate.Changed() {
 m.average = rate.New().ReadOnly().Count(10).Size(16)`, PageSnippet: `m.rate = rate.New().AllowHalf().Size(28)
 m.average = rate.New().ReadOnly().Count(10).Size(16)`, PageSnippetZh: `m.rate = rate.New().AllowHalf().Size(28)
 m.average = rate.New().ReadOnly().Count(10).Size(16)`},
-		{ID: "overview", Title: "总览", Description: "星级、半星与只读评分在一个窗口里。", Height: 480},
+		{ID: "overview", Title: "总览", Description: "星级、半星与只读评分在一个窗口里。", Height: 177},
 	},
 }
 

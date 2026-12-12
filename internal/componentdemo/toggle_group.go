@@ -60,7 +60,7 @@ group.View("Text alignment").Width(168)`, PageSnippetZh: `group := m.toggleGroup
 group.Items("左对齐", "居中", "右对齐").
     Single(&m.alignment).Disable(2).Vertical().Outline()
 group.View("文本对齐").Width(168)`},
-		{ID: "overview", Title: "总览", Description: "单选、多选与纵向禁用组在一个窗口里。", Height: 560},
+		{ID: "overview", Title: "总览", Description: "单选、多选与纵向禁用组在一个窗口里。", Height: 216},
 	},
 }
 

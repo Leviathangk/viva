@@ -60,7 +60,7 @@ ui.Row().Height(96).Children(func() {
         }
     }
 })`},
-		{ID: "overview", Title: "总览", Description: "水平与垂直分隔线在一个窗口里。", Height: 420},
+		{ID: "overview", Title: "总览", Description: "水平与垂直分隔线在一个窗口里。", Height: 295},
 	},
 }
 

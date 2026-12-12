@@ -35,7 +35,7 @@ for index, color := range colors {
         m.color = color
     }
 }`},
-		{ID: "overview", Title: "总览", Description: "颜色选择与禁用选项。", Height: 280},
+		{ID: "overview", Title: "总览", Description: "颜色选择与禁用选项。", Height: 168},
 	},
 }
 

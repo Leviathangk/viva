@@ -118,7 +118,7 @@ m.diff.Snapshot.VerticalScrollbarID = codeeditor.Shown
 m.diff.Snapshot.HorizontalScrollbarID = codeeditor.Shown
 codeeditor.DiffView("本地编辑版本", &m.diff).Fill()`,
 		},
-		{ID: "overview", Title: "总览", Description: "两栏对齐的差异视图。", Height: 560},
+		{ID: "overview", Title: "总览", Description: "两栏对齐的差异视图。", Height: 297},
 	},
 }
 

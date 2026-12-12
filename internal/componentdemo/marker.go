@@ -37,7 +37,7 @@ phase = (phase + 1) % 8
 components.MarkerProgress(canvas, theme, bounds, components.MarkerDefault, phase, "Thinking")`, PageSnippet: `m.marker.Reset().Progress(m.phase).Label("Thinking")
 m.marker.View("Thinking")`, PageSnippetZh: `m.marker.Reset().Progress(m.phase).Label("Thinking")
 m.marker.View("Thinking")`},
-		{ID: "overview", Title: "总览", Description: "元数据、三种形式与进行中在一个窗口里。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "元数据、三种形式与进行中在一个窗口里。", Height: 267},
 	},
 }
 

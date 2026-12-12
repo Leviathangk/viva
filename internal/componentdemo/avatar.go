@@ -137,7 +137,7 @@ ui.Column().Gap(8).Items(ui.Start).Children(func() {
     group.View("协作者")
     ui.Text("12 位协作者").FontSize(look.Metrics.FontSizeS).Muted()
 })`},
-		{ID: "overview", Title: "总览", Description: "单人状态、尺寸回退与头像组在一个窗口里。", Height: 460},
+		{ID: "overview", Title: "总览", Description: "单人状态、尺寸回退与头像组在一个窗口里。", Height: 335},
 	},
 }
 

@@ -103,7 +103,7 @@ for index, label := range labels {
     ui.Badge("这是一条长中文状态标签").Outline()
     ui.Badge("Viva 原生组件 · 已发布")
 })`},
-		{ID: "overview", Title: "总览", Description: "自然宽度、全部变体与长标签在一个窗口里。", Height: 420},
+		{ID: "overview", Title: "总览", Description: "自然宽度、全部变体与长标签在一个窗口里。", Height: 224},
 	},
 }
 

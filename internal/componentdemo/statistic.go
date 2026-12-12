@@ -19,7 +19,7 @@ m.sessions.View(statistic.Spec{Title: "Active sessions", Value: m.count, Group: 
 m.latency.View(statistic.Spec{Title: "Latency", Value: m.ms, Precision: 1, Suffix: "ms"})`, PageSnippetZh: `m.sessions = statistic.New()
 m.sessions.View(statistic.Spec{Title: "Active sessions", Value: m.count, Group: true})
 m.latency.View(statistic.Spec{Title: "Latency", Value: m.ms, Precision: 1, Suffix: "ms"})`},
-		{ID: "overview", Title: "总览", Description: "标题、大号数值、状态色与无数据在一个窗口里。", Height: 300},
+		{ID: "overview", Title: "总览", Description: "标题、大号数值、状态色与无数据在一个窗口里。", Height: 168},
 	},
 }
 

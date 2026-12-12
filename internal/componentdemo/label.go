@@ -34,7 +34,7 @@ components.BeginLabel(canvas, theme, disabledBounds).Required().
     ui.Label("组织名称").Required()
     ui.Label("禁用字段").Required().Disabled(true)
 })`},
-		{ID: "overview", Title: "总览", Description: "字段标签与标签状态在一个窗口里。", Height: 520},
+		{ID: "overview", Title: "总览", Description: "字段标签与标签状态在一个窗口里。", Height: 233},
 	},
 }
 

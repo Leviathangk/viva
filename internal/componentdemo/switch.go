@@ -46,7 +46,7 @@ ui.Switch(&m.icons, "Icons").SwitchIcons(m.checkIcon, m.crossIcon)`, PageSnippet
 ui.Switch(&m.line, "Line").SwitchType(ui.SwitchTypeLine)
 ui.Switch(&m.text, "Text").SwitchText("ON", "OFF")
 ui.Switch(&m.icons, "Icons").SwitchIcons(m.checkIcon, m.crossIcon)`},
-		{ID: "overview", Title: "总览", Description: "受控开关、尺寸、状态与三种形状在一个窗口里。", Height: 700},
+		{ID: "overview", Title: "总览", Description: "受控开关、尺寸、状态与三种形状在一个窗口里。", Height: 474},
 	},
 }
 

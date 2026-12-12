@@ -41,7 +41,7 @@ for index, label := range labels {
         ui.Progress(values[index])
     })
 }`},
-		{ID: "overview", Title: "总览", Description: "确定进度与空/进行中/完成状态在一个窗口里。", Height: 420},
+		{ID: "overview", Title: "总览", Description: "确定进度与空/进行中/完成状态在一个窗口里。", Height: 250},
 	},
 }
 

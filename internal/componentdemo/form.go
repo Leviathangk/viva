@@ -90,7 +90,7 @@ if m.field.Invalid {
 ui.FormField(&m.field, "Username").Children(func() {
     ui.TextField(&m.username, "Username", "")
 })`},
-		{ID: "overview", Title: "总览", Description: "账户字段、帮助消息与验证错误切换查看。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "账户字段、帮助消息与验证错误切换查看。", Height: 168},
 	},
 }
 

@@ -69,7 +69,7 @@ ui.TextField(&m.pill, "Pill", "").FontSize(16).Radius(gfx.RadiusFull)
 // m.square starts as "较小的字号"; m.plain as "主题默认"。
 ui.TextField(&m.square, "Square", "").FontSize(12).Radius(2).ReadOnly(true)
 ui.TextField(&m.plain, "Theme", "").ReadOnly(true)`},
-		{ID: "overview", Title: "总览", Description: "真实编辑、占位、校验、禁用只读与圆角字号在一个窗口里。", Height: 780},
+		{ID: "overview", Title: "总览", Description: "真实编辑、占位、校验、禁用只读与圆角字号在一个窗口里。", Height: 596},
 	},
 }
 

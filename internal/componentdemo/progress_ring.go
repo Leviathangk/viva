@@ -19,7 +19,7 @@ ui.Progress(0.6).Segments(5)`, PageSnippetZh: `ui.Progress(m.done/m.total).Circl
 ui.Progress(1).Circle().Status(ui.StatusSuccess)
 ui.Progress(0).Circle().Indeterminate()
 ui.Progress(0.6).Segments(5)`},
-		{ID: "overview", Title: "总览", Description: "环形进度、状态、不确定与分段。", Height: 560},
+		{ID: "overview", Title: "总览", Description: "环形进度、状态、不确定与分段。", Height: 292},
 	},
 }
 

@@ -17,7 +17,7 @@ var indicatorComponent = Component{
 })`, PageSnippetZh: `indicator.View("Inbox", indicator.Spec{Count: m.unread, Max: 99}, func() {
     ui.Button("Inbox").Icon(m.inboxIcon).IconOnly().Ghost()
 })`},
-		{ID: "overview", Title: "总览", Description: "角标与计数。", Height: 460},
+		{ID: "overview", Title: "总览", Description: "角标与计数。", Height: 168},
 	},
 }
 

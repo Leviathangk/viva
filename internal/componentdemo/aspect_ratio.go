@@ -45,7 +45,7 @@ aspectratio.View("1:1 封面", m.media, func() {
         ui.Text("1:1 封面").Muted()
     })
 }).FillWidth().MaxWidth(240)`},
-		{ID: "overview", Title: "总览", Description: "16:9 预览与 1:1 封面在一个窗口里。", Height: 760},
+		{ID: "overview", Title: "总览", Description: "16:9 预览与 1:1 封面在一个窗口里。", Height: 612},
 	},
 }
 

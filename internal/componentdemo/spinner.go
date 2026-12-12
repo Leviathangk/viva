@@ -59,7 +59,7 @@ ui.Text("Syncing workspace…").FontSize(theme.Metrics.FontSizeM).Weight(gfx.Wei
         })
     }
 })`},
-		{ID: "overview", Title: "总览", Description: "加载状态、八个相位与尺寸约束在一个窗口里。", Height: 520},
+		{ID: "overview", Title: "总览", Description: "加载状态、八个相位与尺寸约束在一个窗口里。", Height: 281},
 	},
 }
 

@@ -41,7 +41,7 @@ breadcrumb.AddCurrent("Breadcrumb")`, PageSnippet: `m.path.View("Location", brea
     Items: m.places,
     Max:   3,
 })`},
-		{ID: "overview", Title: "总览", Description: "完整路径与折叠路径在一个窗口里。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "完整路径与折叠路径在一个窗口里。", Height: 168},
 	},
 }
 

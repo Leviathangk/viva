@@ -139,7 +139,7 @@ if index, ok := m.merge.Snapshot.NextConflict(row, true); ok {
     m.merge.Code.RevealRow(m.merge.Snapshot.Conflicts[index].Start)
 }`,
 		},
-		{ID: "overview", Title: "总览", Description: "三栏合并与可编辑结果。", Height: 600},
+		{ID: "overview", Title: "总览", Description: "三栏合并与可编辑结果。", Height: 297},
 	},
 }
 

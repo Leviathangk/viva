@@ -23,7 +23,7 @@ m.tools.View("Actions", overflowlist.Spec{Items: m.actions}).FillWidth()
 if i, ok := m.tools.Clicked(); ok {
     m.run(m.actions[i])
 }`},
-		{ID: "overview", Title: "总览", Description: "宽度不足时折叠进更多菜单的操作列表。", Height: 380},
+		{ID: "overview", Title: "总览", Description: "宽度不足时折叠进更多菜单的操作列表。", Height: 168},
 	},
 }
 

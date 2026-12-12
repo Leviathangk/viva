@@ -25,7 +25,7 @@ m.about.View(m.description, typography.Spec{Rows: 3, Expandable: true, Copyable:
 if m.about.Copied() {
     // 文本已放进剪贴板
 }`},
-		{ID: "overview", Title: "总览", Description: "可展开与复制的长文本。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "可展开与复制的长文本。", Height: 168},
 	},
 }
 

@@ -93,7 +93,7 @@ ui.Row().Gap(12).Children(func() {
     ui.TextArea(&m.generated, "只读说明", "").Height(104).ReadOnly(true)
 })
 ui.TextArea(&m.unavailable, "禁用说明", "当前不可填写").Height(72)`},
-		{ID: "overview", Title: "总览", Description: "默认、随内容增高、选择与状态切换查看。", Height: 360},
+		{ID: "overview", Title: "总览", Description: "默认、随内容增高、选择与状态切换查看。", Height: 218},
 	},
 }
 

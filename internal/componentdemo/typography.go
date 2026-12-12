@@ -81,7 +81,7 @@ components.Typography(canvas, theme, note.Rect(),
     ui.Text("次要说明使用主题的弱化前景色。").
         FontSize(ui.PageTheme().Metrics.FontSizeM).Muted()
 })`},
-		{ID: "overview", Title: "总览", Description: "标题层级、正文角色与强调弱化在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "标题层级、正文角色与强调弱化在一个窗口里。", Height: 494},
 	},
 }
 

@@ -39,7 +39,7 @@ steps.View("Checkout", &m.step, steps.Spec{
     Type:      steps.Dot,
     Status:    steps.Error,
 })`},
-		{ID: "overview", Title: "总览", Description: "横向、紧凑与纵向出错步骤条在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "横向、紧凑与纵向出错步骤条在一个窗口里。", Height: 369},
 	},
 }
 

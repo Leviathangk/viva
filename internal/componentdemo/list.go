@@ -285,6 +285,6 @@ ui.List(&m.files, len(files), func(row ui.ListRow) {
     ui.Text(item.Size).Width(90).TextEnd().Muted()
     ui.Text(item.Date).Width(150).TextEnd().Muted()
 }).Label("文件").Grow(1)`},
-		{ID: "overview", Title: "总览", Description: "文件列表：多选、吸顶分组与拖动排序。", Height: 400},
+		{ID: "overview", Title: "总览", Description: "文件列表：多选、吸顶分组与拖动排序。", Height: 344},
 	},
 }

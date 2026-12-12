@@ -45,7 +45,7 @@ ui.Bubble("Got it. I will check the narrow window layout first.", ui.BubbleOutli
 ui.Bubble("Release blocked: the signing configuration is missing.", ui.BubbleDestructive).Self(ui.Start)`, PageSnippetZh: `ui.Bubble("构建已完成，可以开始验收。", ui.BubbleSecondary).Self(ui.Start)
 ui.Bubble("收到，我先检查窄窗口布局。", ui.BubbleOutline).Self(ui.End)
 ui.Bubble("发布被阻止：签名配置缺失。", ui.BubbleDestructive).Self(ui.Start)`},
-		{ID: "overview", Title: "总览", Description: "对话与变体气泡在一个窗口里。", Height: 560},
+		{ID: "overview", Title: "总览", Description: "对话与变体气泡在一个窗口里。", Height: 359},
 	},
 }
 

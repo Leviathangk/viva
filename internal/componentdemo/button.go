@@ -113,7 +113,7 @@ ui.Button("Text").Text().Disabled(true).Clicked()`, Description: "禁用后保�
     ui.Button("Danger").Danger().Disabled(true).Clicked()
     ui.Button("Ghost").Ghost().Disabled(true).Clicked()
 })`, Height: 180},
-		{ID: "overview", Title: "总览", Description: "一个窗口里看全部变体、修饰器、图标、尺寸、加载与禁用状态。", Height: 720},
+		{ID: "overview", Title: "总览", Description: "一个窗口里看全部变体、修饰器、图标、尺寸、加载与禁用状态。", Height: 545},
 	},
 }
 

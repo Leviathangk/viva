@@ -70,7 +70,7 @@ ui.RadioGroup().Children(func() {
     ui.Radio(&plan, "Team", "Team")
     ui.Radio(&plan, "Enterprise", "Enterprise").Disabled(true)
 })`},
-		{ID: "overview", Title: "总览", Description: "纵向、横向与校验禁用状态在一个窗口里。", Height: 620},
+		{ID: "overview", Title: "总览", Description: "纵向、横向与校验禁用状态在一个窗口里。", Height: 281},
 	},
 }
 

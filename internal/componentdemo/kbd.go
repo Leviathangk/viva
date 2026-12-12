@@ -32,7 +32,7 @@ for _, key := range []string{"Esc", "Enter", "Space", "⌥ Option"} {
     ui.Kbd("Space")
     ui.Kbd("⌥ Option")
 })`},
-		{ID: "overview", Title: "总览", Description: "快捷键组合与常用按键在一个窗口里。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "快捷键组合与常用按键在一个窗口里。", Height: 168},
 	},
 }
 

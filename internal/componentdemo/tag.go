@@ -58,7 +58,7 @@ if result.Toggled {
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`, PageSnippet: `tag.View("small", tag.Spec{Size: tag.Small, Closable: true})
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`, PageSnippetZh: `tag.View("small", tag.Spec{Size: tag.Small, Closable: true})
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`},
-		{ID: "overview", Title: "总览", Description: "状态、可关闭、可勾选与三种尺寸在一个窗口里。", Height: 640},
+		{ID: "overview", Title: "总览", Description: "状态、可关闭、可勾选与三种尺寸在一个窗口里。", Height: 284},
 	},
 }
 

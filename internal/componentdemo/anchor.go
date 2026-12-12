@@ -25,7 +25,7 @@ if i, ok := m.toc.Clicked(); ok {
     m.section = i
     // 把页面滚动到 m.sections[i]
 }`},
-		{ID: "overview", Title: "总览", Description: "页面锚点导航。", Height: 320},
+		{ID: "overview", Title: "总览", Description: "页面锚点导航。", Height: 202},
 	},
 }
 

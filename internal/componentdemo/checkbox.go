@@ -42,7 +42,7 @@ m.on = true
 ui.Checkbox(&m.required, "必选：接受使用条款").Invalid(!m.required)
 ui.Checkbox(&m.off, "禁用 · 未选择").Disabled(true)
 ui.Checkbox(&m.on, "禁用 · 已选择").Disabled(true)`},
-		{ID: "overview", Title: "总览", Description: "单项、多项与校验禁用状态在一个窗口里。", Height: 560},
+		{ID: "overview", Title: "总览", Description: "单项、多项与校验禁用状态在一个窗口里。", Height: 375},
 	},
 }
 
