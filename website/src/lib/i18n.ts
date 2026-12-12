@@ -433,6 +433,17 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     alignment: ['Both directions', 'End mirrors the row to the other side.'],
     group: ['Consecutive messages', 'Repeated rows reserve the avatar column.'],
   } },
+  'resizable': { summary: 'A splitter that returns the exact panel geometry for horizontal and vertical layouts.', examples: {
+    overview: ['Overview', 'Horizontal, vertical and disabled splitters behind one toggle row.'],
+    horizontal: ['Horizontal split', 'Drag the handle to move the boundary.'],
+    vertical: ['Vertical split', 'The same splitter in a column.'],
+    disabled: ['Disabled splitter', 'Geometry stays, interaction goes.'],
+  } },
+  'scroll-area': { summary: 'Clipped content with native scrollbar geometry and a caller-owned offset.', examples: {
+    overview: ['Overview', 'Vertical and two-axis scrolling behind one toggle row.'],
+    vertical: ['Vertical content', 'Scrolling updates the caller offset.'],
+    'both-axes': ['Two-axis content', 'Horizontal and vertical offsets and corners.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
