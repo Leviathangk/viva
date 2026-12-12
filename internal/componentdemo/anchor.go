@@ -9,6 +9,7 @@ var anchorComponent = Component{
 	ID: "anchor", Title: "Anchor", Category: "Navigation", Summary: "锚点：长页面的目录，侧边竖线标出当前所在章节。",
 	Source: "ui/anchor/anchor.go", paint: (*State).paintAnchor,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "页面锚点导航。", Height: 320},
 		{ID: "default", Title: "页内目录", Description: "点击链接由页面滚动到对应章节，并告诉控件哪一节是当前的；Level 缩进嵌套标题。", Snippet: `m.toc = anchor.New()
 m.toc.View("On this page", anchor.Spec{Items: m.sections, Active: m.section})
 if i, ok := m.toc.Clicked(); ok {

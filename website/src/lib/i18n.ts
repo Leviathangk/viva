@@ -400,6 +400,10 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Select and create', 'Choose an entry or type a new name.'],
     disabled: ['Disabled', 'Keeps its value and refuses edits.'],
   } },
+  'color-swatch': { summary: 'A row of colour choices with a selected ring and a disabled option.', examples: {
+    overview: ['Overview', 'The palette with a disabled option.'],
+    palette: ['Palette', 'Choose a colour from the row; the page keeps the value.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -555,6 +559,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Suggestions and free text", "Up and Down move, Enter or Tab chooses, Escape closes; with nothing highlighted Enter is left to the page, and text outside the options is kept. Unlike a Combobox the value is not limited to the options."],
   } },
   indicator: { summary: "A count or a dot pinned to the corner of a control, such as an unread count.", examples: {
+    overview: ['Overview', 'Counts and status dots on icons and avatars.'],
     default: ["Count and dot", "A count above Max reads \"Max+\" and zero shows nothing unless ShowZero is set; Dot uses a small dot instead. The mark takes no room, so the control does not move."],
   } },
   'overflow-list': { summary: "A row of icon actions that shows as many as fit and puts the rest in a More menu.", examples: {
@@ -569,9 +574,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     compact: ["Compact card", "Size: Small reduces the padding and spacing."],
   } },
   'labeled-divider': { summary: "A divider with one word on it, centered or near one end.", examples: {
+    overview: ['Overview', 'Centred and start-aligned labels.'],
     default: ["Divider with text", "A word in the middle of the line or near one end, such as the \"or\" between two ways to sign in."],
   } },
   anchor: { summary: "An in-page table of contents: a list of links to the sections of a long page, with a rail marking the one in view.", examples: {
+    overview: ['Overview', 'The page table of contents.'],
     default: ["Table of contents", "A click on a link makes the page scroll to its section and tell the control which one is current; Level indents nested headings."],
   } },
   breadcrumb: { summary: "Hierarchy navigation with links, a collapsed middle and the current place.", examples: {
