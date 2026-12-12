@@ -515,6 +515,13 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     sides: ['Side placement', 'Opens to the right and clamps in a narrow viewport.'],
     disabled: ['Disabled trigger', 'The card never opens.'],
   } },
+  textarea: { summary: 'A multi-line text area whose editing state the caller keeps.', examples: {
+    overview: ['Overview', 'Default, auto grow, selection and the field states behind one toggle row.'],
+    default: ['Project description','A real multi-line value with a label and hint.'],
+    grow: ['Auto grow','The box grows to five rows, then scrolls.'],
+    selection: ['Selection and composition','A deterministic snapshot of selection, caret and IME.'],
+    states: ['Field states','Invalid, read-only and disabled.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
