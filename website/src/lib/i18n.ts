@@ -313,6 +313,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     selection: ['Selection', 'Clicking a host row flips the caller current item.'],
     disabled: ['Disabled branch', 'The hierarchy stays, but no group opens and no row is chosen.'],
   } },
+  graph: { summary: 'A backlink graph the application simulates, with hover, drag, pan and zoom.', examples: {
+    overview: ['Overview', 'Switch between the vault and the local neighborhood in one window.'],
+    vault: ['Vault', 'The whole vault in one force simulation.'],
+    local: ['Local neighborhood', 'The two-hop neighborhood of the current note.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
