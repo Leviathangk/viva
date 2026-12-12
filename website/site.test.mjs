@@ -220,6 +220,10 @@ for (const locale of ['zh', 'en']) {
         }
       }
       if (overview) assert.ok(html.includes('id="component-overview"'));
+      // Every component page must present at least one live window: a
+      // hand-written page keeps its overview, a generated one keeps its
+      // example previews.
+      assert.ok(html.includes('class="example-demo"'), `${page.ID} shows no preview window`);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
       assert.equal(new Set(ids).size, ids.length);
       for (const match of html.matchAll(/href="(\/[^"?#]+)"/g)) {

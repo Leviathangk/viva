@@ -390,6 +390,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['System popup', 'The platform adapter owns the popup.'],
     states: ['Trigger states', 'Compact, invalid and disabled triggers.'],
   } },
+  'input-otp': { summary: 'Grouped verification-code slots with selection, composition and a caret snapshot.', examples: {
+    overview: ['Overview', 'The six-digit code and the state snapshot behind one toggle row.'],
+    default: ['Six digits', 'Type to advance, backspace to delete.'],
+    states: ['Code states', 'Selection, IME composition and the invalid state.'],
+  } },
+  'single-select': { summary: 'A page select with a caller-owned value, optional creation and a disabled form.', examples: {
+    overview: ['Overview', 'The select with create and the disabled select in one window.'],
+    default: ['Select and create', 'Choose an entry or type a new name.'],
+    disabled: ['Disabled', 'Keeps its value and refuses edits.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

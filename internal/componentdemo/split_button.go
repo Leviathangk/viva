@@ -66,7 +66,9 @@ if m.menuOpen {
 }
 ui.Text(status).Muted()
 ui.Wrap("主操作与菜单热区各自支持键盘焦点和独立可访问名称。").Muted()`,
-	}},
+	},
+		{ID: "overview", Title: "总览", Description: "主操作与菜单触发器在同一个窗口里。", Height: 210},
+	},
 }
 
 func (state *State) paintSplitButton(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
