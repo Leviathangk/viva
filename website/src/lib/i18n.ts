@@ -349,6 +349,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     profile: ['Profile card', 'A circle avatar with name and handle lines.'],
     opacity: ['Explicit opacity', 'Four lines at different static opacities.'],
   } },
+  'aspect-ratio': { summary: 'A stable content ratio across container widths.', examples: {
+    overview: ['Overview', 'The 16:9 preview and the 1:1 cover in one window.'],
+    default: ['16:9 preview', 'The box derives height from the width the layout gives it.'],
+    square: ['Square cover', 'The same API with a 1:1 ratio.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -511,6 +516,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Drop or choose files", "The control only chooses and shows; the page does the transfer and tells the control how far each file is through Status and Progress."],
   } },
   card: { summary: "A uniform surface and spacing around content the caller lays out.", examples: {
+    overview: ['Overview', 'The medium and the compact card in one window.'],
     default: ["Project summary", "The default card holds a title, a figure and a footer."],
     compact: ["Compact card", "Size: Small reduces the padding and spacing."],
   } },

@@ -66,6 +66,7 @@ ui.Column().FillWidth().Pad(components.CardSpacing(theme, size)).Gap(8).
     ui.Text("0").FontSize(28).Bold()
     ui.Text("idle GPU submissions").Muted()
 }).FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "默认卡片与紧凑卡片在一个窗口里。", Height: 620},
 	},
 }
 
@@ -95,6 +96,10 @@ func cardDemoFor(state *State) *cardDemo {
 
 func (state *State) paintCard(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := cardDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintCardOverview(canvas, theme, size, demo)
+		return
+	}
 	spec := card.Spec{
 		Title:        "Native preview",
 		Description:  state.Text("保留场景节点，只在内容变化时重绘。", "Keeps scene nodes and repaints only when content changes."),
@@ -106,5 +111,29 @@ func (state *State) paintCard(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size
 	state.drawPage(canvas, theme, size, 520, state.Text("Card · 项目摘要", "Card · Project summary"), func() {
 		demo.theme = ui.PageTheme()
 		card.View(spec, demo.body).FillWidth()
+	})
+}
+
+// paintCardOverview draws the medium and the compact card in one window; the
+// titles differ so the two cards keep separate hit scopes.
+func (state *State) paintCardOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *cardDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, state.Text("Card · 项目摘要", "Card · Project summary"), func() {
+		demo.theme = ui.PageTheme()
+		section(state.Text("默认", "Medium"))
+		card.View(card.Spec{
+			Title:        state.Text("原生预览", "Native preview"),
+			Description:  state.Text("保留场景节点，只在内容变化时重绘。", "Keeps scene nodes and repaints only when content changes."),
+			FooterBorder: true, Footer: demo.footer,
+		}, demo.body).FillWidth()
+		section(state.Text("紧凑", "Compact"))
+		card.View(card.Spec{
+			Title:        state.Text("紧凑预览", "Compact preview"),
+			Description:  state.Text("小尺寸缩减内边距与间距。", "The small size tightens padding and spacing."),
+			Size:         card.Small,
+			FooterBorder: true, Footer: demo.footer,
+		}, demo.body).FillWidth()
 	})
 }

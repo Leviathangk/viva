@@ -45,6 +45,7 @@ aspectratio.View("1:1 封面", m.media, func() {
         ui.Text("1:1 封面").Muted()
     })
 }).FillWidth().MaxWidth(240)`},
+		{ID: "overview", Title: "总览", Description: "16:9 预览与 1:1 封面在一个窗口里。", Height: 760},
 	},
 }
 
@@ -52,7 +53,8 @@ aspectratio.View("1:1 封面", m.media, func() {
 // rather than rebuilt in each paint, so the layout is reused and a warm paint
 // allocates nothing.
 type aspectRatioDemo struct {
-	box aspectratio.Box
+	box  aspectratio.Box
+	box2 aspectratio.Box
 }
 
 // aspectRatioDemos is keyed by State because the constrained demo model has no
@@ -70,6 +72,10 @@ func aspectRatioDemoFor(state *State) *aspectRatioDemo {
 
 func (state *State) paintAspectRatio(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := aspectRatioDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintAspectRatioOverview(canvas, theme, size, demo)
+		return
+	}
 	ratioWidth, ratioHeight, maxWidth := float32(16), float32(9), float32(480)
 	title := state.Text("16:9 发布预览", "16:9 release preview")
 	if state.exampleID == "square" {
@@ -86,5 +92,31 @@ func (state *State) paintAspectRatio(canvas *gfx.Canvas, theme gfx.Theme, size g
 					ui.Text(title).Muted()
 				})
 		}).FillWidth().MaxWidth(maxWidth)
+	})
+}
+
+// paintAspectRatioOverview draws the 16:9 preview and the 1:1 cover in one
+// window; each keeps its own box.
+func (state *State) paintAspectRatioOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *aspectRatioDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	preview := state.Text("16:9 发布预览", "16:9 release preview")
+	cover := state.Text("1:1 封面", "1:1 cover")
+	demo.box.Ratio(16, 9)
+	demo.box2.Ratio(1, 1)
+	state.drawPage(canvas, theme, size, 520, state.Text("Aspect Ratio · 稳定比例", "Aspect Ratio · Stable content"), func() {
+		section(preview)
+		aspectratio.View(preview, &demo.box, func() {
+			ui.Column().Center().Radius(theme.Metrics.RadiusSurface).Background(theme.Muted).Children(func() {
+				ui.Text(preview).Muted()
+			})
+		}).FillWidth().MaxWidth(480)
+		section(cover)
+		aspectratio.View(cover, &demo.box2, func() {
+			ui.Column().Center().Radius(theme.Metrics.RadiusSurface).Background(theme.Muted).Children(func() {
+				ui.Text(cover).Muted()
+			})
+		}).FillWidth().MaxWidth(240)
 	})
 }
