@@ -351,6 +351,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     'file-list': ['File list', 'Drag a divider to move it, or double-click it to fit the column to its content.'],
   } },
   comment: { summary: "One comment of a discussion: avatar, author and time, text, action buttons and nested replies.", examples: {
+    overview: ['Overview', 'One comment with a nested reply.'],
     default: ["Comment with a reply", "The actions are the page's own buttons and the replies are comments the page declares inside Replies, so a thread of any depth is one function."],
   } },
   descriptions: { summary: "Key-value pairs laid out in columns, with optional borders, vertical labels and a compact size.", examples: {
@@ -372,6 +373,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Expand and copy", "Text over Rows rows ends in an ellipsis and Expandable adds an Expand button (Copyable also adds a button that puts the full text on the clipboard, not demonstrated here); whether it is clipped follows the width of the last paint."],
   } },
   typography: { summary: "Theme-driven roles for document text.", examples: {
+    overview: ['Overview', 'Hierarchy, content roles and muted emphasis in one window.'],
     hierarchy: ["Heading levels", "The sizes and weights of H1 to H4."],
     content: ["Body roles", "Paragraph, lead, large and small body text."],
     muted: ["Emphasis and muted", "Body text, emphasized text and muted notes."],

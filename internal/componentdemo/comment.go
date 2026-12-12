@@ -24,6 +24,7 @@ var commentComponent = Component{
     Actions: m.actions, // 声明“回复”“赞”按钮
     Replies: m.replies, // 继续声明回复的评论
 }).FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "带嵌套回复的评论。", Height: 420},
 	},
 }
 

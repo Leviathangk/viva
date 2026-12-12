@@ -81,6 +81,7 @@ components.Typography(canvas, theme, note.Rect(),
     ui.Text("次要说明使用主题的弱化前景色。").
         FontSize(ui.PageTheme().Metrics.FontSizeM).Muted()
 })`},
+		{ID: "overview", Title: "总览", Description: "标题层级、正文角色与强调弱化在一个窗口里。", Height: 620},
 	},
 }
 
@@ -116,6 +117,10 @@ var (
 // The specimens are the component's roles, declared with the page's text calls:
 // Paragraph wraps, Text does not, and the role decides size, weight and color.
 func (state *State) paintTypography(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintTypographyOverview(canvas, theme, size)
+		return
+	}
 	lines := typographyHierarchy[:]
 	switch state.exampleID {
 	case "content":
@@ -124,30 +129,50 @@ func (state *State) paintTypography(canvas *gfx.Canvas, theme gfx.Theme, size gf
 		lines = typographyMuted[:]
 	}
 	state.drawPage(canvas, theme, size, 600, state.Text("Typography · 文字角色", "Typography · Text roles"), func() {
-		ui.Column().Gap(6).Children(func() {
-			for _, line := range lines {
-				text := state.Text(line.text, line.english)
-				switch line.role {
-				case components.TypographyH1:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeL * 1.5).Weight(gfx.WeightBold)
-				case components.TypographyH2:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeL + 6).Weight(gfx.WeightSemibold)
-				case components.TypographyH3:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeL).Weight(gfx.WeightSemibold)
-				case components.TypographyH4:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeM + 7).Weight(gfx.WeightSemibold)
-				case components.TypographyLead:
-					ui.Paragraph(text, 0).FontSize(theme.Metrics.FontSizeM + 7).Muted()
-				case components.TypographyParagraph:
-					ui.Paragraph(text, 0).FontSize(theme.Metrics.FontSizeM + 3)
-				case components.TypographyLarge:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeM + 5).Weight(gfx.WeightSemibold)
-				case components.TypographySmall:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeM).Weight(gfx.WeightMedium)
-				default:
-					ui.Text(text).FontSize(theme.Metrics.FontSizeM).Muted()
-				}
+		state.paintTypographyLines(theme, lines)
+	})
+}
+
+// paintTypographyLines draws one group of role specimens.
+func (state *State) paintTypographyLines(theme gfx.Theme, lines []typographyLine) {
+	ui.Column().Gap(6).Children(func() {
+		for _, line := range lines {
+			text := state.Text(line.text, line.english)
+			switch line.role {
+			case components.TypographyH1:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeL * 1.5).Weight(gfx.WeightBold)
+			case components.TypographyH2:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeL + 6).Weight(gfx.WeightSemibold)
+			case components.TypographyH3:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeL).Weight(gfx.WeightSemibold)
+			case components.TypographyH4:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeM + 7).Weight(gfx.WeightSemibold)
+			case components.TypographyLead:
+				ui.Paragraph(text, 0).FontSize(theme.Metrics.FontSizeM + 7).Muted()
+			case components.TypographyParagraph:
+				ui.Paragraph(text, 0).FontSize(theme.Metrics.FontSizeM + 3)
+			case components.TypographyLarge:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeM + 5).Weight(gfx.WeightSemibold)
+			case components.TypographySmall:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeM).Weight(gfx.WeightMedium)
+			default:
+				ui.Text(text).FontSize(theme.Metrics.FontSizeM).Muted()
 			}
-		})
+		}
+	})
+}
+
+// paintTypographyOverview draws the three specimen groups in one window.
+func (state *State) paintTypographyOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 600, state.Text("Typography · 文字角色", "Typography · Text roles"), func() {
+		section(state.Text("标题层级", "Hierarchy"))
+		state.paintTypographyLines(theme, typographyHierarchy[:])
+		section(state.Text("正文角色", "Content roles"))
+		state.paintTypographyLines(theme, typographyContent[:])
+		section(state.Text("强调与弱化", "Emphasis and muted"))
+		state.paintTypographyLines(theme, typographyMuted[:])
 	})
 }
