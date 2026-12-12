@@ -26,6 +26,7 @@ if m.thumbnail.Clicked() {
     m.preview.Open()
 }
 m.preview.View(imagepreview.Spec{Bitmap: m.bitmap, Title: "Screenshot"})`},
+		{ID: "overview", Title: "总览", Description: "缩略图与放大预览。", Height: 320},
 	},
 }
 

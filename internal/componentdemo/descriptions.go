@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/descriptions"
 )
 
@@ -41,6 +42,7 @@ descriptions.View("Host details", descriptions.Spec{
     Bordered:   true,
     LabelWidth: 96,
 }).FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "详情列表、带边框与纵向布局在一个窗口里。", Height: 560},
 	},
 }
 
@@ -68,6 +70,10 @@ func descriptionsDemoFor(state *State) *descriptionsDemo {
 
 func (state *State) paintDescriptions(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := descriptionsDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintDescriptionsOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 680, state.Text("Descriptions · 详情", "Descriptions · Details"), func() {
 		title := state.Text("主机详情", "Host details")
 		if state.exampleID == "bordered" {
@@ -76,5 +82,22 @@ func (state *State) paintDescriptions(canvas *gfx.Canvas, theme gfx.Theme, size 
 			return
 		}
 		descriptions.View(title, descriptions.Spec{Title: title, Items: demo.items, LabelWidth: 72}).FillWidth()
+	})
+}
+
+// paintDescriptionsOverview draws the plain, bordered and vertical layouts in
+// one window.
+func (state *State) paintDescriptionsOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *descriptionsDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 680, state.Text("Descriptions · 详情", "Descriptions · Details"), func() {
+		title := state.Text("主机详情", "Host details")
+		section(state.Text("详情列表", "Details"))
+		descriptions.View(title, descriptions.Spec{Title: title, Items: demo.items, LabelWidth: 72}).FillWidth()
+		section(state.Text("带边框", "Bordered"))
+		descriptions.View(state.Text("主机详情 · 边框", "Host details · bordered"), descriptions.Spec{Items: demo.items, Columns: 2, Bordered: true, LabelWidth: 96}).FillWidth()
+		section(state.Text("纵向", "Vertical"))
+		descriptions.View(state.Text("主机详情 · 纵向", "Host details · vertical"), descriptions.Spec{Items: demo.items, Vertical: true, Size: descriptions.Small}).FillWidth()
 	})
 }

@@ -355,6 +355,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Comment with a reply", "The actions are the page's own buttons and the replies are comments the page declares inside Replies, so a thread of any depth is one function."],
   } },
   descriptions: { summary: "Key-value pairs laid out in columns, with optional borders, vertical labels and a compact size.", examples: {
+    overview: ['Overview', 'Plain, bordered and vertical layouts in one window.'],
     default: ["Detail list", "Labels come first and values after, laid out in columns per row; an entry that spans columns takes several."],
     bordered: ["Bordered", "A table look with tinted label cells; Vertical puts each label above its value."],
   } },
@@ -420,6 +421,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Move between two lists", "Tick items and press the button between the lists to move them; the tick in a list's head ticks or clears all of it; disabled items are never ticked or moved."],
   } },
   'image-preview': { summary: "A dialog to look at a picture larger than its thumbnail: zoom, fit, actual size and drag to pan.", examples: {
+    overview: ['Overview', 'The thumbnail and the opened preview.'],
     default: ["Thumbnail and preview", "The thumbnail is the page's own control and calls Open when it is pressed; the wheel, + and - zoom, 0 fits again, a drag pans and Escape closes."],
   } },
   mentions: { summary: "A text field that offers people or tags after a trigger such as @, and writes the chosen one in place of what was typed.", examples: {
