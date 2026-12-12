@@ -49,6 +49,7 @@ ui.Select(&m.backend, backends, nil).
 ui.Select(&m.unavailable, backends, nil).
     Label("Unavailable").Placeholder("Backend unavailable").
     Disabled(true).Small()`},
+		{ID: "overview", Title: "总览", Description: "选择、校验与禁用触发器在一个窗口里。", Height: 460},
 	},
 }
 
@@ -64,6 +65,10 @@ type selectStatesDemo struct {
 
 func (state *State) paintSelect(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	backends := []string{"Metal", "Direct3D", "Vulkan"}
+	if state.exampleID == "overview" {
+		state.paintSelectOverview(canvas, theme, size, backends)
+		return
+	}
 	if state.exampleID != "states" {
 		state.drawPage(canvas, theme, size, 520, "Renderer", func() {
 			demo := ui.State[selectDemo]("select-demo")
@@ -100,4 +105,38 @@ func selectValueIndex(value string) int32 {
 	default:
 		return 0
 	}
+}
+
+// selectOverviewDemo keeps the overview's three values: the one being chosen,
+// the required one that is still empty, and the unavailable one.
+type selectOverviewDemo struct {
+	value       string
+	invalid     string
+	unavailable string
+}
+
+// paintSelectOverview shows the plain select, the required one and the disabled
+// one in a single window.
+func (state *State) paintSelectOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, backends []string) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, "Renderer", func() {
+		demo := ui.State[selectOverviewDemo]("select-overview")
+		section(state.Text("选择后端", "Choose a value"))
+		ui.Select(&demo.value, backends, nil).
+			Label("Renderer").Placeholder("Select a backend").
+			FillWidth().MaxWidth(280)
+
+		section(state.Text("校验与禁用", "Validation and disabled"))
+		ui.Select(&demo.invalid, backends, nil).
+			Label("Renderer").Placeholder("Select a backend").
+			Invalid(demo.invalid == "").FillWidth().MaxWidth(280)
+		ui.Select(&demo.unavailable, backends, nil).
+			Label("Unavailable").Placeholder("Backend unavailable").
+			Disabled(true).Small().FillWidth().MaxWidth(280)
+
+		state.values[0] = selectValueIndex(demo.value)
+		caption(state.Text("选中值与开合由应用持有。", "The application owns the selection and open state."))
+	})
 }
