@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/timeline"
 )
 
@@ -32,6 +33,7 @@ timeline.View("History", timeline.Spec{
     Items:      m.events,
     LabelWidth: 48,
 })`},
+		{ID: "overview", Title: "总览", Description: "事件时间线与时间列在一个窗口里。", Height: 520},
 	},
 }
 
@@ -59,6 +61,13 @@ func timelineDemoFor(state *State) *timelineDemo {
 func (state *State) paintTimeline(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := timelineDemoFor(state)
 	state.drawPage(canvas, theme, size, 420, state.Text("Timeline · 时间线", "Timeline · History"), func() {
+		if state.exampleID == "overview" {
+			ui.Text(state.Text("事件时间线", "Events")).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+			timeline.View(state.Text("历史", "History"), timeline.Spec{Items: demo.events, Pending: demo.pending}).FillWidth()
+			ui.Text(state.Text("时间列", "Label column")).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+			timeline.View(state.Text("历史 · 时间列", "History · labels"), timeline.Spec{Items: demo.events, LabelWidth: 48}).FillWidth()
+			return
+		}
 		spec := timeline.Spec{Items: demo.events, Pending: demo.pending}
 		if state.exampleID == "labels" {
 			spec = timeline.Spec{Items: demo.events, LabelWidth: 48}

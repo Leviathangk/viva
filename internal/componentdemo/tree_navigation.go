@@ -73,6 +73,7 @@ if handled {
     m.selected = next
     return gfx.EventResult{Focus: m.tree.RowID(next), FocusVisible: true, Handled: true, Repaint: true}
 }`},
+		{ID: "overview", Title: "总览", Description: "树的键盘导航：方向键展开、收起与移动。", Height: 320},
 	},
 }
 

@@ -219,6 +219,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     selection: ['File list', 'Icons, names, sizes and dates lie side by side; the heading of the section at the top stays there, and the list itself handles the selection and the drag.'],
   } },
   'tree-navigation': { summary: 'Keyboard navigation for a tree whose visible rows and expansion state are owned by the application.', examples: {
+    overview: ['Overview', 'Moving, expanding and collapsing with the arrow keys.'],
     default: ['Keyboard navigation', 'Focus Production. Press Right Arrow to expand it or move to its first child, and Left Arrow to return to its parent or collapse it.'],
   } },
   'button-group': { summary: 'Related actions that share one border, horizontally or vertically.', examples: {
@@ -363,6 +364,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     sizes: ["Sizes", "Small, Default and Large; the icon and the close button scale with them."],
   } },
   timeline: { summary: "Events in the order they happened, with a dot whose color says how each went.", examples: {
+    overview: ['Overview', 'The event timeline and the label column in one window.'],
     default: ["Event timeline", "The dot's color expresses the outcome; Pending adds a hollow dot at the end for what is still to come."],
     labels: ["Time column", "LabelWidth lines the times up in one column."],
   } },
