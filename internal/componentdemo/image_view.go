@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/image"
 )
 
@@ -31,6 +32,7 @@ m.picture.Reset().Bitmap(m.bitmap).Zoom(m.zoom).Pan(m.pan)
 m.picture.Pointer = m.dragImage
 m.picture.Scroll = m.zoomImage
 image.View("缩放与平移", m.picture).FillWidth().Height(240)`},
+		{ID: "overview", Title: "总览", Description: "适配、实际像素与缩放平移在一个窗口里。", Height: 820},
 	},
 }
 
@@ -78,6 +80,10 @@ func imageViewDemoFor(state *State) *imageViewDemo {
 
 func (state *State) paintImageView(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := imageViewDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintImageViewOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 520, state.Text("图像视图", "Image View"), func() {
 		switch state.exampleID {
 		case "actual":
@@ -126,4 +132,25 @@ func (demo *imageViewDemo) scroll(event gfx.ScrollEvent) gfx.EventResult {
 	}
 	demo.zoom = min(max(demo.zoom-event.DeltaY*0.01, 0.5), 4)
 	return gfx.EventResult{Handled: true, Repaint: true}
+}
+
+// paintImageViewOverview draws fit, actual pixels and the zoomed view in one
+// window.
+func (state *State) paintImageViewOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *imageViewDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, state.Text("图像视图", "Image View"), func() {
+		section(state.Text("适配视口", "Fit"))
+		demo.view.Reset().Bitmap(*state.imageBitmap).Fit()
+		image.View(state.Text("适配预览", "Fit preview"), &demo.view).FillWidth().Height(240)
+
+		section(state.Text("实际像素", "Actual pixels"))
+		demo.view.Reset().Bitmap(*state.imageBitmap).Actual()
+		image.View(state.Text("实际像素", "Actual pixels"), &demo.view).Size(160, 100)
+
+		section(state.Text("缩放与平移", "Zoom and pan"))
+		demo.view.Reset().Bitmap(*state.imageBitmap).Zoom(demo.zoom).Pan(demo.pan)
+		image.View(state.Text("缩放与平移", "Zoom and pan"), &demo.view).FillWidth().Height(240)
+	})
 }

@@ -421,6 +421,18 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Project discussion', 'Messages from both sides with a reaction line.'],
     variants: ['Variants', 'Secondary, outline and destructive bubbles.'],
   } },
+  'image-view': { summary: 'A decoded bitmap fitted to its viewport, shown at actual pixels, or zoomed and panned.', examples: {
+    overview: ['Overview', 'Fit, actual pixels and the zoomed view in one window.'],
+    fit: ['Fit preview', 'The whole image centred in the viewport.'],
+    actual: ['Actual pixels', 'One bitmap pixel per device pixel.'],
+    'zoom-pan': ['Zoom and pan', 'The page owns zoom and pan; the view clips.'],
+  } },
+  'message': { summary: 'A message row with avatar, metadata and a composable body slot.', examples: {
+    overview: ['Overview', 'Incoming, both directions and consecutive messages in one window.'],
+    default: ['Incoming message', 'Avatar, name, time, body and actions.'],
+    alignment: ['Both directions', 'End mirrors the row to the other side.'],
+    group: ['Consecutive messages', 'Repeated rows reserve the avatar column.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

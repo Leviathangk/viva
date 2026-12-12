@@ -78,11 +78,16 @@ message.View("我", message.New().End().
     message.New().Avatar("AR").Time("09:42").
         Body("门禁通过后就发布。"),
 )`},
+		{ID: "overview", Title: "总览", Description: "接收、双向与连续消息在一个窗口里。", Height: 620},
 	},
 }
 
 func (state *State) paintMessage(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := messageDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintMessageOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 600, state.Text("Message · 对话组合", "Message · Conversation"), func() {
 		switch state.exampleID {
 		case "alignment":
@@ -148,4 +153,41 @@ func (d *messageDemo) actions() {
 	if ui.Button(label).Ghost().Small().Clicked() {
 		d.state.values[0] = 1
 	}
+}
+
+// paintMessageOverview draws an incoming message with actions, the two
+// directions and the consecutive group in one window.
+func (state *State) paintMessageOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *messageDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 600, state.Text("Message · 对话组合", "Message · Conversation"), func() {
+		section(state.Text("收到的消息", "Incoming"))
+		message.View(state.Text("消息", "Message"), message.New().
+			Name(state.Text("Ari · 设计", "Ari · Design")).
+			Time("09:42").Avatar("AR").
+			Body(state.Text("原生预览已就绪。", "Native preview ready.")).
+			Actions(demo.action)).FillWidth()
+
+		section(state.Text("双向消息", "Both directions"))
+		message.View(state.Text("收到的消息", "Incoming message"), message.New().
+			Name(state.Text("Ari · 设计", "Ari · Design")).
+			Time("09:42").Avatar("AR").
+			Body(state.Text("原生预览已就绪。", "Native preview ready."))).FillWidth()
+		message.View(state.Text("发送的消息", "Outgoing message"), message.New().End().
+			Name(state.Text("我", "You")).
+			Time(state.Text("已送达", "Delivered")).Avatar("YO").
+			Surface(ui.BubblePrimary).
+			Body(state.Text("发布紧凑变体。", "Ship the compact variant."))).FillWidth()
+
+		section(state.Text("连续消息", "Consecutive"))
+		message.Group(state.Text("连续消息", "Consecutive messages"),
+			message.New().ReserveAvatar().
+				Body(state.Text("原生预览已就绪。", "Native preview is ready.")),
+			message.New().ReserveAvatar().
+				Body(state.Text("我也检查了窄窗口。", "I checked the narrow window too.")),
+			message.New().Avatar("AR").Time("09:42").
+				Body(state.Text("门禁通过后就发布。", "Ship it when the gate is green.")),
+		).FillWidth()
+	})
 }
