@@ -484,6 +484,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     stack: ['Folded stack', 'Newest first, with a small offset.'],
     expanded: ['Expanded stack', 'Explicitly open for a static page.'],
   } },
+  'context-menu': { summary: 'A pointer-positioned menu with actions, shortcuts, submenus and checked items.', examples: {
+    overview: ['Overview', 'File actions and the item states behind one toggle row.'],
+    default: ['File actions', 'Actions, shortcuts and submenus.'],
+    states: ['Menu states', 'Checked, radio, disabled and destructive items.'],
+  } },
+  'dropdown-menu': { summary: 'An action menu positioned beside its trigger, with controlled selection.', examples: {
+    overview: ['Overview', 'The account menu and the selection states behind one toggle row.'],
+    default: ['Account menu', 'Actions, shortcuts and a separator.'],
+    states: ['Selection state', 'Checked, radio, submenu and disabled items.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

@@ -9,6 +9,7 @@ var dropdownMenuComponent = Component{
 	ID: "dropdown-menu", Title: "Dropdown Menu", Category: "Overlays", Summary: "触发器旁定位的操作菜单与受控选择状态。",
 	paint: (*State).paintDropdownMenu,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "账户菜单与选择状态切换查看。", Height: 420},
 		{ID: "default", Title: "账户菜单", Description: "生产 DropdownMenu 绘制动作、快捷键和分隔线。", Snippet: `menu := components.BeginDropdownMenu(canvas, theme, bounds, components.DropdownMenuOptions{Layer: 1})
 menu.AddLabel("skyler@example.com", false)
 menu.AddItem(components.DropdownMenuItem{ID: tree.ID(page, "profile"), Label: "Profile", Shortcut: "⇧⌘P"})
@@ -86,12 +87,56 @@ type dropdownMenuDemo struct {
 	open, compact, ready bool
 }
 
+var dropdownMenuMode = tree.Sub(tree.Feature("dropdown-menu"), tree.Name("mode"))
+
+var dropdownMenuModes = [2]string{"default", "states"}
+
+func dropdownMenuModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(dropdownMenuModes) {
+		return dropdownMenuModes[0]
+	}
+	return dropdownMenuModes[index]
+}
+
+func (state *State) paintDropdownMenuControls() {
+	labels := [2][2]string{{"账户菜单", "Account"}, {"选择状态", "States"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range dropdownMenuModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(dropdownMenuMode.At(index), label)
+			if dropdownMenuModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintDropdownMenu(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	if overview {
+		state.menuMode = dropdownMenuModeAt(state.values[1])
+	} else {
+		state.menuMode = state.exampleID
+	}
 	label := "Account"
-	if state.exampleID != "default" {
+	if state.menuMode != "default" {
 		label = "Team"
 	}
 	state.drawPage(canvas, theme, size, 260, "Dropdown Menu · Account", func() {
+		if overview {
+			state.paintDropdownMenuControls()
+			state.menuMode = dropdownMenuModeAt(state.values[1])
+			label = "Account"
+			if state.menuMode != "default" {
+				label = "Team"
+			}
+		}
 		demo := ui.State[dropdownMenuDemo]("dropdown-menu-demo")
 		if !demo.ready {
 			demo.ready, demo.open = true, true
@@ -103,7 +148,7 @@ func (state *State) paintDropdownMenu(canvas *gfx.Canvas, theme gfx.Theme, size 
 		keep := state.kept()
 		if keep.dropdown == nil {
 			keep.dropdown = func(menu *ui.MenuItems) {
-				if state.exampleID == "default" {
+				if state.menuMode == "default" {
 					menu.Label("skyler@example.com")
 					menu.Item("Profile").Keys(ui.Primary|ui.Shift, "P")
 					if menu.Item("Compact mode").Checked(demo.compact).Clicked() {
