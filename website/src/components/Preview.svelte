@@ -28,7 +28,7 @@
   let message = $state('');
   let container = $state<HTMLDivElement>();
   let frameMount = $state<HTMLDivElement>();
-  let sizeMenu: HTMLDetailsElement;
+  let sizeMenu = $state<HTMLDetailsElement>();
   let activeFrame: HTMLIFrameElement | null = null;
   let timeout: ReturnType<typeof setTimeout> | undefined;
   // Only a story that applies the knobs gets the controls; another overview
@@ -142,7 +142,7 @@
             <summary aria-label={text.previewSize}>{text.previewSize}: {sizeName(previewSize)}</summary>
             <div class="preview-menu-body">
               {#each [['xsmall', 'XSmall'], ['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']] as [value, label]}
-                <button type="button" aria-current={previewSize === value ? 'true' : undefined} onclick={() => { previewSize = value; sizeMenu.open = false; }}>
+                <button type="button" aria-current={previewSize === value ? 'true' : undefined} onclick={() => { previewSize = value; if (sizeMenu) sizeMenu.open = false; }}>
                   <span class="preview-check">{#if previewSize === value}<Icon name="check" size={12} />{/if}</span>{label}
                 </button>
               {/each}
