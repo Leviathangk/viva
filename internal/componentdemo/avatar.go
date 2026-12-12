@@ -137,6 +137,7 @@ ui.Column().Gap(8).Items(ui.Start).Children(func() {
     group.View("协作者")
     ui.Text("12 位协作者").FontSize(look.Metrics.FontSizeS).Muted()
 })`},
+		{ID: "overview", Title: "总览", Description: "单人状态、尺寸回退与头像组在一个窗口里。", Height: 460},
 	},
 }
 
@@ -185,6 +186,10 @@ func avatarDemoFor(state *State) *avatarDemo {
 
 func (state *State) paintAvatar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := avatarDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintAvatarOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 520, state.Text("Avatar · 团队成员", "Avatar · Team members"), func() {
 		switch state.exampleID {
 		case "sizes":
@@ -228,5 +233,49 @@ func avatarSample(theme gfx.Theme, person *avatar.State, name string, side float
 	ui.Column().Gap(8).Items(ui.Center).Children(func() {
 		person.View(name).Size(side, side)
 		ui.Text(label).FontSize(theme.Metrics.FontSizeS).Muted()
+	})
+}
+
+// paintAvatarOverview draws the single member, the sizes with fallbacks and the
+// avatar group in one window.
+func (state *State) paintAvatarOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *avatarDemo) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, state.Text("Avatar · 团队成员", "Avatar · Team members"), func() {
+		section(state.Text("单人", "Single"))
+		demo.single.Reset().Initials("SK").Name("Skyler").Tint(theme.Primary).Diameter(64).Online()
+		ui.Row().Gap(20).Items(ui.Center).Children(func() {
+			demo.single.View("Skyler").Size(64, 64)
+			ui.Column().Gap(4).Children(func() {
+				ui.Text("Skyler").FontSize(theme.Metrics.FontSizeM).Weight(gfx.WeightSemibold)
+				ui.Text(state.Text("在线 · 本地开发", "Online · Local development")).FontSize(theme.Metrics.FontSizeS).Muted()
+			})
+		})
+
+		section(state.Text("尺寸与回退", "Sizes and fallbacks"))
+		demo.small.Reset().Initials("L").Name("Lin").Diameter(24).Online()
+		demo.standard.Reset().Initials("SK").Name("Skyler").Tint(theme.Primary).Diameter(32).Busy()
+		demo.large.Reset().Name("Guest").Diameter(40).Offline()
+		demo.photo.Reset().Image(avatarPhoto).Name("Photo").Diameter(40)
+		ui.Row().Gap(24).Items(ui.Start).Children(func() {
+			avatarSample(theme, demo.small, "Lin", 24, "24 px")
+			avatarSample(theme, demo.standard, "Skyler", 32, "32 px")
+			avatarSample(theme, demo.large, "Guest", 40, "40 px")
+			avatarSample(theme, demo.photo, "Photo", 40, state.Text("图片", "Image"))
+		})
+
+		section(state.Text("头像组", "Group"))
+		group := demo.group
+		group.Reset().Diameter(40).Overlap(8)
+		group.Add().Initials("AD").Name("Ada").Tint(theme.Primary).Online()
+		group.Add().Initials("BO").Name("Bo").Tint(theme.Success)
+		group.Add().Initials(state.Text("陈", "CH")).Name(state.Text("陈", "Chen")).Tint(theme.Danger)
+		group.Add().Image(avatarPhoto).Name("Photo")
+		group.AddCount("+8")
+		ui.Column().Gap(8).Items(ui.Start).Children(func() {
+			group.View(state.Text("协作者", "Collaborators"))
+			ui.Text(state.Text("12 位协作者", "12 collaborators")).FontSize(theme.Metrics.FontSizeS).Muted()
+		})
 	})
 }

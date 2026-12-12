@@ -248,6 +248,17 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     loading: ['Loading', "Loading replaces the icon with a spinner and keeps the button's width and hit area."],
     disabled: ['Disabled', 'A disabled button keeps its label and accessibility semantics, is skipped by Tab and cannot activate.'],
   } },
+  kbd: { summary: 'Keycaps and shortcut combinations that measure their own content.', examples: {
+    overview: ['Overview', 'The shortcut and the common keys in one window.'],
+    default: ['Shortcut', 'A production KbdGroup joins the keys of one platform shortcut.'],
+    keys: ['Common keys', 'Single keys and long labels size to their content.'],
+  } },
+  avatar: { summary: 'Profile pictures with initials as fallback, a status dot and overlapping groups.', examples: {
+    overview: ['Overview', 'Single, sizes with fallbacks and the group in one window.'],
+    default: ['Status avatar', 'Initials stand in when there is no picture.'],
+    sizes: ['Sizes, fallbacks and images', 'Small, default and large, with an image replacing the initials.'],
+    group: ['Avatar group', 'A fixed overlap keeps the group compact.'],
+  } },
   badge: { summary: 'Status labels that size naturally to their content.', examples: {
     overview: ['Overview', 'Content width, every variant and the long labels in one window.'],
     default: ['Content-sized', 'Short labels measure their own width instead of filling a column.'],
