@@ -9,6 +9,7 @@ var selectGroupsComponent = Component{
 	ID: "select-groups", Title: "Select Groups", Category: "Forms", Summary: "下拉列表里的分组标题行。",
 	Source: "base/select.go", paint: (*State).paintSelectGroups,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "分组的选择菜单。", Height: 340},
 		{ID: "default", Title: "分组选项", Description: "SelectGroups 在每组第一个选项前加一行标题；标题不是选项，不能聚焦、点击或类型检索，Picked、DisabledOptions 和 Icons 仍用选项自己的下标。选项须按组排序。", Snippet: `// m.groups is a []ui.SelectGroup kept in the model:
 // {Label: "Recent", From: 0}, {Label: "All hosts", From: 2}
 ui.Select(&m.host, m.hosts, nil, ui.SelectGroups(m.groups))`, PageSnippet: `// m.groups is a []ui.SelectGroup kept in the model:

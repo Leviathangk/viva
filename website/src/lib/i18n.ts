@@ -532,9 +532,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     half: ["Half stars and read only", "AllowHalf takes half stars; ReadOnly only shows the score."],
   } },
   'select-groups': { summary: "Heading rows between the groups of a select's list.", examples: {
+    overview: ['Overview', 'The grouped option list.'],
     default: ["Grouped options", "SelectGroups adds a heading row before the first option of each group; a heading is not an option, so it cannot be focused, clicked or found by typing, and Picked, DisabledOptions and Icons still use the options' own indexes. Options must be sorted by group."],
   } },
   'slider-marks': { summary: "Ticks and text marks along a slider's track.", examples: {
+    overview: ['Overview', 'The slider with labelled stops.'],
     default: ["Slider with marks", "Marks draws a dot on the track for each value and puts its text below; a horizontal slider with text grows taller to make room."],
   } },
   'time-picker': { summary: "Choose a time: hour and minute columns, optionally seconds, taking effect at once on click or arrow keys.", examples: {
@@ -549,6 +551,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Thumbnail and preview", "The thumbnail is the page's own control and calls Open when it is pressed; the wheel, + and - zoom, 0 fits again, a drag pans and Escape closes."],
   } },
   mentions: { summary: "A text field that offers people or tags after a trigger such as @, and writes the chosen one in place of what was typed.", examples: {
+    overview: ['Overview', 'The mention field and its options.'],
     default: ["Type @ to mention", "Type @ and a few letters at the start of a word and the list filters by what the labels contain; Up and Down move, Enter or Tab chooses, Escape closes, and pressing an option does not take the keyboard from the field."],
   } },
   tour: { summary: "A guided tour: a note beside one control of the page at a time, with the rest of the window dimmed around it.", examples: {
@@ -559,6 +562,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Number readings", "Only the number itself; Precision sets the decimals, Group adds digit groups, Status colors the value, and NaN or an infinity shows as a dash."],
   } },
   'input-tag': { summary: "Enter several short values as tags: Enter or a comma adds one, Backspace in the empty field removes the last.", examples: {
+    overview: ['Overview', 'The tag field with add and remove.'],
     default: ["Enter several values", "The control only reports what was added and removed and the page keeps the list; a duplicate, a blank or a value past the limit is refused and the field shows its invalid look."],
   } },
   autocomplete: { summary: "A text field that suggests completions while typing, with the value still free text.", examples: {

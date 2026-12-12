@@ -13,6 +13,7 @@ var mentionsComponent = Component{
 		return editableField{ID: mentionsField, Initial: ""}, true
 	},
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "输入 @ 选择提及的文本域。", Height: 380},
 		{ID: "default", Title: "输入 @ 提及", Description: "在词首输入 @ 与几个字母，列表按包含关系过滤；上下键移动，回车或 Tab 选中，Esc 关闭，点选项不会夺走输入框的键盘。", Snippet: `m.mentions = mentions.New()
 m.mentions.View(&m.message, "Message", "Write a message", mentions.Spec{Options: m.people})
 if option, ok := m.mentions.Chosen(); ok {
