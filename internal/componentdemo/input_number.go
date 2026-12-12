@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/inputnumber"
 )
 
@@ -32,6 +33,7 @@ if m.port.Changed() {
 m.total = inputnumber.New().ReadOnly()`, PageSnippet: `m.opacity = inputnumber.New().Step(0.1).Min(0).Max(1)
 m.total = inputnumber.New().ReadOnly()`, PageSnippetZh: `m.opacity = inputnumber.New().Step(0.1).Min(0).Max(1)
 m.total = inputnumber.New().ReadOnly()`},
+		{ID: "overview", Title: "总览", Description: "范围数字、小数与只读数字在一个窗口里。", Height: 420},
 	},
 }
 
@@ -72,6 +74,10 @@ func (state *State) initializeInputNumber() { inputNumberDemoFor(state) }
 
 func (state *State) paintInputNumber(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := inputNumberDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintInputNumberMode(canvas, theme, size, "default", true)
+		return
+	}
 	if state.editing && state.editor != nil && !demo.bound {
 		// The platform edits the example's one editable field; the number field reads
 		// what is typed from the same editor.
@@ -81,6 +87,61 @@ func (state *State) paintInputNumber(canvas *gfx.Canvas, theme gfx.Theme, size g
 	}
 	state.drawPage(canvas, theme, size, 320, state.Text("Input Number · 数字输入", "Input Number"), func() {
 		if state.exampleID == "decimals" {
+			demo.opacity.View(state.Text("不透明度", "Opacity"), &demo.b).Width(200)
+			demo.total.View(state.Text("总数", "Total"), &demo.c).Width(200)
+			return
+		}
+		demo.port.View(state.Text("端口", "Port"), &demo.a).Width(200)
+	})
+}
+
+var inputNumberMode = tree.Sub(tree.Feature("input-number"), tree.Name("mode"))
+
+var inputNumberModes = [2]string{"default", "decimals"}
+
+func inputNumberModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(inputNumberModes) {
+		return inputNumberModes[0]
+	}
+	return inputNumberModes[index]
+}
+
+// paintInputNumberControls draws the mode buttons of the overview.
+func (state *State) paintInputNumberControls() {
+	labels := [2][2]string{{"带范围", "Range"}, {"小数与只读", "Decimals"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range inputNumberModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(inputNumberMode.At(index), label)
+			if inputNumberModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
+// paintInputNumberMode paints one number-field example, and the mode buttons
+// when withControls is set. Only one number field is on screen at a time, so
+// their implicit ids never collide.
+func (state *State) paintInputNumberMode(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, mode string, withControls bool) {
+	demo := inputNumberDemoFor(state)
+	state.drawPage(canvas, theme, size, 320, state.Text("Input Number · 数字输入", "Input Number"), func() {
+		if withControls {
+			state.paintInputNumberControls()
+			mode = inputNumberModeAt(state.values[1])
+		}
+		if state.editing && state.editor != nil && !demo.bound {
+			demo.bound = true
+			demo.port.Field().Bind(state.editor)
+			demo.opacity.Field().Bind(state.editor)
+		}
+		if mode == "decimals" {
 			demo.opacity.View(state.Text("不透明度", "Opacity"), &demo.b).Width(200)
 			demo.total.View(state.Text("总数", "Total"), &demo.c).Width(200)
 			return

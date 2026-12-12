@@ -385,6 +385,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['View mode', 'Switch between list, board and timeline.'],
     states: ['Disabled options', 'An unavailable option and a fully disabled control.'],
   } },
+  'native-select': { summary: 'A select trigger whose popup lifecycle the operating system owns.', examples: {
+    overview: ['Overview', 'The system popup and the compact, invalid and disabled states in one window.'],
+    default: ['System popup', 'The platform adapter owns the popup.'],
+    states: ['Trigger states', 'Compact, invalid and disabled triggers.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -497,6 +502,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     range: ["Limited range", "Dates outside Min and Max are dimmed and cannot be chosen; FirstWeekday sets the first day of the week."],
   } },
   'input-number': { summary: "Number entry with step buttons and arrow keys, and a configurable range and number of decimals.", examples: {
+    overview: ['Overview', 'The ranged number and the decimals with the read-only total behind one toggle row.'],
     default: ["Number with a range", "Enter applies a typed number, and so does leaving the field; a number out of range is clamped. Up and Down step, PageUp and PageDown by ten times."],
     decimals: ["Decimals and read only", "The decimals follow the step; ReadOnly only shows the number."],
   } },
