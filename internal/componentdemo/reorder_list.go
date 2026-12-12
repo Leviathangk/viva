@@ -93,7 +93,9 @@ var reorderListComponent = Component{
 				Label(state.Text("快捷入口", "Shortcuts")).Height(192)
 		})
 	},
-	Examples: []Example{{ID: "default", Title: "入口排序", Description: "只有左侧手柄启动拖动；方向键也可移动条目，Escape 取消尚未放下的拖动。", Height: 280, Snippet: `list := components.BeginReorderList(canvas, theme, bounds, &dragState)
+	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "拖动手柄排序的列表。", Height: 340},
+		{ID: "default", Title: "入口排序", Description: "只有左侧手柄启动拖动；方向键也可移动条目，Escape 取消尚未放下的拖动。", Height: 280, Snippet: `list := components.BeginReorderList(canvas, theme, bounds, &dragState)
 for _, item := range items {
     row := list.Row(item.HandleID, item.Name, false)
     canvas.Label(item.Name, row.Content, textStyle)

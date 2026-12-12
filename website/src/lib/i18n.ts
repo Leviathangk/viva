@@ -404,6 +404,10 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overview: ['Overview', 'The palette with a disabled option.'],
     palette: ['Palette', 'Choose a colour from the row; the page keeps the value.'],
   } },
+  'reorder-list': { summary: 'A list the reader reorders by dragging a handle, or with the keyboard.', examples: {
+    overview: ['Overview', 'The reorderable list.'],
+    default: ['Reorder entries', 'The handle starts the drag; arrows move it too.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -484,6 +488,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     labels: ["Time column", "LabelWidth lines the times up in one column."],
   } },
   'expandable-text': { summary: "Text clipped to a number of rows, with a button to expand it and one to copy it.", examples: {
+    overview: ['Overview', 'The collapsed text with expand and copy.'],
     default: ["Expand and copy", "Text over Rows rows ends in an ellipsis and Expandable adds an Expand button (Copyable also adds a button that puts the full text on the clipboard, not demonstrated here); whether it is clipped follows the width of the last paint."],
   } },
   typography: { summary: "Theme-driven roles for document text.", examples: {
@@ -504,6 +509,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     icon: ["Icon container", "Boxed puts the icon in a muted rounded square."],
   } },
   'progress-ring': { summary: "Circular progress: fills clockwise in proportion, can take a status color, or spin without end.", examples: {
+    overview: ['Overview', 'Ring, status, indeterminate and segments.'],
     default: ["Ring and status colors", "Segments splits a bar into parts, the first ones filled in proportion; Circle draws the bar as a ring, Status fills it in the success, warning or danger color; an Indeterminate ring turns continuously and stands still when the system asks for reduced motion."],
   } },
   result: { summary: "The outcome page of a task: a large status icon, a title, a description and what to do next.", examples: {
@@ -563,6 +569,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Count and dot", "A count above Max reads \"Max+\" and zero shows nothing unless ShowZero is set; Dot uses a small dot instead. The mark takes no room, so the control does not move."],
   } },
   'overflow-list': { summary: "A row of icon actions that shows as many as fit and puts the rest in a More menu.", examples: {
+    overview: ['Overview', 'The same actions at three widths.'],
     default: ["Folding with the width", "The same actions at three widths: those that fit stay in the row, the rest move from the end into the More menu with their disabled state kept; Min keeps at least that many in the row."],
   } },
   upload: { summary: "File upload: drop or choose files, with a list showing progress, retry on failure and removal.", examples: {

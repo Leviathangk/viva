@@ -9,6 +9,7 @@ var progressRingComponent = Component{
 	ID: "progress-ring", Title: "Progress Ring", Category: "Feedback", Summary: "环形进度：按比例顺时针填充，可着状态色，也可无限转动。",
 	Source: "ui/leaves_paint.go", paint: (*State).paintProgressRing,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "环形进度、状态、不确定与分段。", Height: 560},
 		{ID: "default", Title: "环形与状态色", Description: "Segments 把进度条分成几段，前几段按比例填满；Circle 把进度条画成圆环，Status 用成功、警告、危险色填充；Indeterminate 的环不断转动，系统要求减少动效时静止。", Snippet: `ui.Progress(m.done/m.total).Circle().Size(80, 80)
 ui.Progress(1).Circle().Status(ui.StatusSuccess)
 ui.Progress(0).Circle().Indeterminate()
