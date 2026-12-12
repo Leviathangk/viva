@@ -544,6 +544,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     seconds: ["With seconds", "Seconds adds a column; SecondStep limits the step of the seconds."],
   } },
   transfer: { summary: "Move items between two lists, with select-all and disabled items.", examples: {
+    overview: ['Overview', 'The two lists and the move.'],
     default: ["Move between two lists", "Tick items and press the button between the lists to move them; the tick in a list's head ticks or clears all of it; disabled items are never ticked or moved."],
   } },
   'image-preview': { summary: "A dialog to look at a picture larger than its thumbnail: zoom, fit, actual size and drag to pan.", examples: {
@@ -555,6 +556,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Type @ to mention", "Type @ and a few letters at the start of a word and the list filters by what the labels contain; Up and Down move, Enter or Tab chooses, Escape closes, and pressing an option does not take the keyboard from the field."],
   } },
   tour: { summary: "A guided tour: a note beside one control of the page at a time, with the rest of the window dimmed around it.", examples: {
+    overview: ['Overview', 'The tour steps pointing at the page.'],
     default: ["Step by step", "The page names the control of each step with Target as it declares it and declares View last; only Finish counts as finishing, while Skip, Escape and a press outside just leave."],
   } },
   statistic: { summary: "One number as a reading: a muted title and a large value, with decimals, digit groups, a prefix and a suffix.", examples: {
@@ -566,6 +568,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Enter several values", "The control only reports what was added and removed and the page keeps the list; a duplicate, a blank or a value past the limit is refused and the field shows its invalid look."],
   } },
   autocomplete: { summary: "A text field that suggests completions while typing, with the value still free text.", examples: {
+    overview: ['Overview', 'The field and its suggestions.'],
     default: ["Suggestions and free text", "Up and Down move, Enter or Tab chooses, Escape closes; with nothing highlighted Enter is left to the page, and text outside the options is kept. Unlike a Combobox the value is not limited to the options."],
   } },
   indicator: { summary: "A count or a dot pinned to the corner of a control, such as an unread count.", examples: {
@@ -577,6 +580,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Folding with the width", "The same actions at three widths: those that fit stay in the row, the rest move from the end into the More menu with their disabled state kept; Min keeps at least that many in the row."],
   } },
   upload: { summary: "File upload: drop or choose files, with a list showing progress, retry on failure and removal.", examples: {
+    overview: ['Overview', 'The drop area with its files.'],
     default: ["Drop or choose files", "The control only chooses and shows; the page does the transfer and tells the control how far each file is through Status and Progress."],
   } },
   card: { summary: "A uniform surface and spacing around content the caller lays out.", examples: {

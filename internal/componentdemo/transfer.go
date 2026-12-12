@@ -9,6 +9,7 @@ var transferComponent = Component{
 	ID: "transfer", Title: "Transfer", Category: "Forms", Summary: "穿梭框：在两个列表之间移动条目，支持全选与禁用项。",
 	Source: "ui/transfer/transfer.go", paint: (*State).paintTransfer,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "两栏之间移动条目的穿梭框。", Height: 480},
 		{ID: "default", Title: "在两个列表间移动", Description: "勾选条目后点中间的按钮移动；列表头的勾选框全选或清空；禁用项不会被选中或移动。", Snippet: `m.moves = transfer.New()
 // m.hosts is a []transfer.Item kept in the model; Target is the right list.
 m.moves.View("Hosts", transfer.Spec{

@@ -10,6 +10,7 @@ var tourComponent = Component{
 	ID: "tour", Title: "Tour", Category: "Overlays", Summary: "引导：逐步指向页面上的控件，其余窗口变暗。",
 	Source: "ui/tour/tour.go", paint: (*State).paintTour,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "带步骤目标的引导。", Height: 480},
 		{ID: "default", Title: "逐步引导", Description: "页面在声明控件时用 Target 说明每一步指向哪个控件，最后声明 View；Finish 才算完成，Skip、Esc 与点击外部只是离开。", Snippet: `m.tour = tour.New()
 save := ui.Button("Save")
 m.tour.Target(0, save)

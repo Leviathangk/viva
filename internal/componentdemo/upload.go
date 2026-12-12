@@ -11,6 +11,7 @@ var uploadComponent = Component{
 	ID: "upload", Title: "Upload", Category: "Forms", Summary: "文件上传：拖入或选择文件，列表显示进度、失败重试与移除。",
 	Source: "ui/upload/upload.go", paint: (*State).paintUpload,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "拖放或选择文件的上传区。", Height: 440},
 		{ID: "default", Title: "拖入或选择文件", Description: "控件只管选择与展示；传输由页面负责，页面通过 Status、Progress 告诉控件每个文件传到哪了。", Snippet: `m.upload = upload.New()
 m.upload.View("Attachments", upload.Spec{
     Items: m.files, Multiple: true, Accept: []string{".png", ".jpg"},
