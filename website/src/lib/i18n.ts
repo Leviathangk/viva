@@ -266,6 +266,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Selectable row', 'Clicking the row flips the line the caller keeps.'],
     variants: ['Surface and density', 'Outline, muted and disabled rows in three densities.'],
   } },
+  'metric-card': { summary: 'A dashboard card with a title, a value and a trend.', examples: {
+    overview: ['Overview', 'The single metric and the trend pair in one window.'],
+    default: ['Single metric', 'The value, the trend, the period and the icon.'],
+    trends: ['Trend comparison', 'An improving trend beside a regressing one.'],
+  } },
   kbd: { summary: 'Keycaps and shortcut combinations that measure their own content.', examples: {
     overview: ['Overview', 'The shortcut and the common keys in one window.'],
     default: ['Shortcut', 'A production KbdGroup joins the keys of one platform shortcut.'],
@@ -396,6 +401,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Step by step", "The page names the control of each step with Target as it declares it and declares View last; only Finish counts as finishing, while Skip, Escape and a press outside just leave."],
   } },
   statistic: { summary: "One number as a reading: a muted title and a large value, with decimals, digit groups, a prefix and a suffix.", examples: {
+    overview: ['Overview', 'The values, status colours and the missing-data dash in one window.'],
     default: ["Number readings", "Only the number itself; Precision sets the decimals, Group adds digit groups, Status colors the value, and NaN or an infinity shows as a dash."],
   } },
   'input-tag': { summary: "Enter several short values as tags: Enter or a comma adds one, Backspace in the empty field removes the last.", examples: {

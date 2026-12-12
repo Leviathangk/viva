@@ -41,6 +41,7 @@ components.MetricCard(canvas, theme, right, "Refunds", "$1.3K", "+4.1%", false)`
         Title("Refunds").Value("$1.3K").Trend("+4.1%").Down()).
         Grow(1).Height(120)
 })`},
+		{ID: "overview", Title: "总览", Description: "单项指标与趋势对比在一个窗口里。", Height: 460},
 	},
 }
 
@@ -51,6 +52,10 @@ var metricTrendIcon = gfx.Icon{ViewBox: 24, Stroke: 2, Cap: gfx.CapRound, Join: 
 }}
 
 func (state *State) paintMetricCard(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintMetricCardOverview(canvas, theme, size)
+		return
+	}
 	// Two cards share a row when the page is wide enough for both; otherwise
 	// the second example stacks them.
 	wide := state.exampleID == "trends" && min(size.Width-48, float32(600)) >= 480
@@ -81,5 +86,30 @@ func (state *State) paintMetricCard(canvas *gfx.Canvas, theme gfx.Theme, size gf
 				Icon(metricTrendIcon)).
 				FillWidth().Height(150)
 		}
+	})
+}
+
+// paintMetricCardOverview draws one card with its description and icon, then the
+// up and down trend pair.
+func (state *State) paintMetricCardOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 600, state.Text("Metric Card · 关键指标", "Metric Card · Key metrics"), func() {
+		section(state.Text("单项指标", "Single metric"))
+		metriccard.View("Active sessions", metriccard.New().
+			Title(state.Text("活跃会话", "Active sessions")).Value("12,840").
+			Trend(state.Text("较上周 +18.2%", "+18.2% from last week")).Up().
+			Description(state.Text("与前 7 天相比", "Compared with the previous 7 days")).
+			Icon(metricTrendIcon)).
+			FillWidth().Height(150)
+
+		section(state.Text("趋势对比", "Trends"))
+		metriccard.View("Revenue", metriccard.New().
+			Title(state.Text("收入", "Revenue")).Value("$48.2K").Trend("+12.4%").Up()).
+			FillWidth().Height(120)
+		metriccard.View("Refunds", metriccard.New().
+			Title(state.Text("退款", "Refunds")).Value("$1.3K").Trend("+4.1%").Down()).
+			FillWidth().Height(120)
 	})
 }
