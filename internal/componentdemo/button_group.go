@@ -121,6 +121,7 @@ group.Reset().
 group.View("操作").FillWidth()
 ui.Textf("当前：%s", m.actionName).
     FontSize(ui.PageTheme().Metrics.FontSizeS).Muted()`},
+		{ID: "overview", Title: "总览", Description: "水平、纵向、禁用与混合变体组在一个窗口里。", Height: 700},
 	},
 }
 
@@ -140,6 +141,10 @@ func (state *State) selectButtonGroup(index int, _ gfx.ID) {
 }
 
 func (state *State) paintButtonGroup(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintButtonGroupOverview(canvas, theme, size)
+		return
+	}
 	vertical := state.exampleID == "vertical"
 	disabled := state.exampleID == "disabled"
 	variants := state.exampleID == "variants"
@@ -198,4 +203,104 @@ func (state *State) paintButtonGroup(canvas *gfx.Canvas, theme gfx.Theme, size g
 		}
 		ui.Text(caption).FontSize(theme.Metrics.FontSizeS).Muted()
 	})
+}
+
+type buttonGroupSection int
+
+const (
+	buttonGroupHorizontal buttonGroupSection = iota
+	buttonGroupVerticalSection
+	buttonGroupDisabledSection
+	buttonGroupVariantsSection
+)
+
+// buttonGroupOverviewDemo is one live group of the overview window: the shared
+// State keeps a single group, so the sections each get their own beside it.
+type buttonGroupOverviewDemo struct {
+	group    buttongroup.Group
+	section  buttonGroupSection
+	selected int
+	base     int
+}
+
+var buttonGroupOverviews = map[*State][]*buttonGroupOverviewDemo{}
+
+func buttonGroupOverviewFor(state *State) []*buttonGroupOverviewDemo {
+	if demos, ok := buttonGroupOverviews[state]; ok {
+		return demos
+	}
+	sections := []buttonGroupSection{buttonGroupHorizontal, buttonGroupVerticalSection, buttonGroupDisabledSection, buttonGroupVariantsSection}
+	demos := make([]*buttonGroupOverviewDemo, len(sections))
+	for index, section := range sections {
+		demo := &buttonGroupOverviewDemo{section: section, base: index * 3}
+		demo.group.OnClick(func(item int, _ gfx.ID) { demo.selected = item })
+		demos[index] = demo
+	}
+	buttonGroupOverviews[state] = demos
+	return demos
+}
+
+// paintButtonGroupOverview draws every Button Group section in one window.
+func (state *State) paintButtonGroupOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	demos := buttonGroupOverviewFor(state)
+	state.drawPage(canvas, theme, size, 420, state.Text("Button Group · 对齐方式", "Button Group · Alignment"), func() {
+		for _, demo := range demos {
+			labels, title := buttonGroupSectionLabels(state, demo.section)
+			demo.group.Reset()
+			switch demo.section {
+			case buttonGroupVerticalSection:
+				demo.group.Vertical()
+			case buttonGroupDisabledSection:
+				demo.group.Disabled()
+			}
+			for item := range labels {
+				demo.group.Item(buttonGroupItem.At(demo.base+item), labels[item])
+				switch {
+				case demo.section == buttonGroupVariantsSection && item == 1:
+					demo.group.DangerOutline()
+				case demo.section == buttonGroupVariantsSection && item == 2:
+					demo.group.Link()
+				default:
+					demo.group.Outline()
+				}
+			}
+			if demo.section != buttonGroupDisabledSection && demo.section != buttonGroupVariantsSection {
+				demo.group.Selected(demo.selected)
+			}
+			view := demo.group.View(title).FillWidth()
+			if demo.section == buttonGroupVerticalSection {
+				view.Width(180)
+			}
+			captions := buttonGroupSectionCaptions(state, demo.section)
+			ui.Text(captions[demo.selected]).FontSize(theme.Metrics.FontSizeS).Muted()
+		}
+	})
+}
+
+func buttonGroupSectionLabels(state *State, section buttonGroupSection) ([3]string, string) {
+	if section == buttonGroupVariantsSection {
+		return [3]string{state.Text("保存", "Save"), state.Text("删除", "Delete"), state.Text("帮助", "Help")},
+			state.Text("混合变体", "Mixed variants")
+	}
+	return [3]string{state.Text("左对齐", "Left"), state.Text("居中", "Center"), state.Text("右对齐", "Right")},
+		state.Text("文本对齐", "Text alignment")
+}
+
+func buttonGroupSectionCaptions(state *State, section buttonGroupSection) [3]string {
+	if section == buttonGroupDisabledSection {
+		text := state.Text("整个操作组已禁用。", "The whole group is disabled.")
+		return [3]string{text, text, text}
+	}
+	if section == buttonGroupVariantsSection {
+		return [3]string{
+			state.Text("当前：保存", "Current: Save"),
+			state.Text("当前：删除", "Current: Delete"),
+			state.Text("当前：帮助", "Current: Help"),
+		}
+	}
+	return [3]string{
+		state.Text("当前：左对齐", "Current: Left"),
+		state.Text("当前：居中", "Current: Center"),
+		state.Text("当前：右对齐", "Current: Right"),
+	}
 }

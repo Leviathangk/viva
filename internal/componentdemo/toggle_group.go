@@ -60,70 +60,105 @@ group.View("Text alignment").Width(168)`, PageSnippetZh: `group := m.toggleGroup
 group.Items("左对齐", "居中", "右对齐").
     Single(&m.alignment).Disable(2).Vertical().Outline()
 group.View("文本对齐").Width(168)`},
+		{ID: "overview", Title: "总览", Description: "单选、多选与纵向禁用组在一个窗口里。", Height: 560},
 	},
 }
 
 var (
 	toggleGroupUI = tree.Feature("toggle-group")
-	// toggleGroupItem's item i is the i-th button of the group.
+	// toggleGroupItem's item i is the i-th button of a group; an overview keeps
+	// one group per section, so each section's ids start after the previous one.
 	toggleGroupItem = tree.Sub(toggleGroupUI, tree.Name("item"))
 )
 
-// toggleGroupDemos keeps each State's configured page control. The group lives
-// beside the State rather than in it because State must stay comparable, and
-// one group per State lets the single, multiple and vertical examples share
-// the same preview code.
-var toggleGroupDemos = map[*State]*toggleGroupDemo{}
+type toggleGroupKind int
+
+const (
+	toggleGroupSingle toggleGroupKind = iota
+	toggleGroupMultiple
+	toggleGroupVertical
+)
+
+// toggleGroupDemos keeps each State's configured page controls: one demo per
+// example, or one per section for the overview. The groups live beside the State
+// rather than in it because State must stay comparable.
+var toggleGroupDemos = map[*State][]*toggleGroupDemo{}
 
 type toggleGroupDemo struct {
 	state    *State
+	kind     toggleGroupKind
 	group    togglegroup.Group
 	selected int
 	active   [3]bool
-	multiple bool
+	base     int
 }
 
-func toggleGroupDemoFor(state *State) *toggleGroupDemo {
-	if demo := toggleGroupDemos[state]; demo != nil {
-		return demo
-	}
-	demo := &toggleGroupDemo{state: state, multiple: state.exampleID == "multiple"}
-	labels := toggleGroupLabels(state)
-	demo.group.Items(labels[:]...).Outline()
-	switch {
-	case demo.multiple:
-		demo.active[0] = true
-		demo.group.Multiple(demo.active[:]).SizeToFit()
-	case state.exampleID == "vertical":
-		demo.selected = 0
-		demo.group.Single(&demo.selected).Vertical().Disable(2)
+func toggleGroupKinds(exampleID string) []toggleGroupKind {
+	switch exampleID {
+	case "overview":
+		return []toggleGroupKind{toggleGroupSingle, toggleGroupMultiple, toggleGroupVertical}
+	case "multiple":
+		return []toggleGroupKind{toggleGroupMultiple}
+	case "vertical":
+		return []toggleGroupKind{toggleGroupVertical}
 	default:
-		demo.selected = 0
-		demo.group.Single(&demo.selected).SizeToFit()
+		return []toggleGroupKind{toggleGroupSingle}
 	}
-	demo.group.OnChange(demo.changed)
-	for index := range labels {
-		demo.group.ItemID(index, toggleGroupItem.At(index))
+}
+
+func toggleGroupDemosFor(state *State) []*toggleGroupDemo {
+	if demos, ok := toggleGroupDemos[state]; ok {
+		return demos
 	}
-	toggleGroupDemos[state] = demo
-	return demo
+	kinds := toggleGroupKinds(state.exampleID)
+	demos := make([]*toggleGroupDemo, len(kinds))
+	for index, kind := range kinds {
+		demo := &toggleGroupDemo{state: state, kind: kind, base: index * 3}
+		labels := toggleGroupLabels(state, kind)
+		demo.group.Items(labels[:]...).Outline()
+		switch kind {
+		case toggleGroupMultiple:
+			demo.active[0] = true
+			demo.group.Multiple(demo.active[:]).SizeToFit()
+		case toggleGroupVertical:
+			demo.group.Single(&demo.selected).Vertical().Disable(2)
+		default:
+			demo.group.Single(&demo.selected).SizeToFit()
+		}
+		demo.group.OnChange(demo.changed)
+		for item := range labels {
+			demo.group.ItemID(item, toggleGroupItem.At(demo.base+item))
+		}
+		demos[index] = demo
+	}
+	toggleGroupDemos[state] = demos
+	return demos
 }
 
 func (demo *toggleGroupDemo) changed(index int, active bool) {
-	bit := uint64(1) << index
-	if !demo.multiple {
-		demo.state.flags = bit
+	if demo.kind == toggleGroupMultiple {
+		demo.active[index] = active
+	}
+	// A single-demo example keeps its selection in the State's bit set, as the
+	// tests and the caller-owned model expect; the overview keeps each section's
+	// selection in its own demo.
+	if len(toggleGroupDemos[demo.state]) != 1 {
 		return
 	}
-	if active {
-		demo.state.flags |= bit
-	} else {
-		demo.state.flags &^= bit
+	bit := uint64(1) << index
+	if demo.kind == toggleGroupMultiple {
+		if active {
+			demo.state.flags |= bit
+		} else {
+			demo.state.flags &^= bit
+		}
+		return
 	}
+	demo.state.flags = bit
 }
 
-func toggleGroupLabels(state *State) [3]string {
-	if state.exampleID == "multiple" {
+func toggleGroupLabels(state *State, kind toggleGroupKind) [3]string {
+	if kind == toggleGroupMultiple {
 		return [3]string{
 			state.Text("粗体", "Bold"),
 			state.Text("斜体", "Italic"),
@@ -139,32 +174,42 @@ func toggleGroupLabels(state *State) [3]string {
 
 func (state *State) initializeToggleGroup() {
 	state.flags = 1
-	toggleGroupDemoFor(state)
+	toggleGroupDemosFor(state)
 }
 
 func (state *State) keyToggleGroup(event gfx.KeyEvent) gfx.EventResult {
-	demo := toggleGroupDemos[state]
-	if demo == nil {
-		return gfx.EventResult{}
+	for _, demo := range toggleGroupDemos[state] {
+		if result := demo.group.Key(event); result.Handled {
+			return result
+		}
 	}
-	return demo.group.Key(event)
+	return gfx.EventResult{}
 }
 
 func (state *State) paintToggleGroup(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	demo := toggleGroupDemoFor(state)
-	captionText := state.Text("单选模式由调用方在点击时替换选择位。", "Single selection: the caller replaces the selected bit on click.")
-	controlLabel := state.Text("文本对齐", "Text alignment")
-	if demo.multiple {
-		captionText = state.Text("多选模式由调用方独立翻转每个选择位。", "Multiple selection: the caller flips each bit independently.")
-		controlLabel = state.Text("文本样式", "Text styles")
-	} else if state.exampleID == "vertical" {
-		captionText = state.Text("第三项禁用；上下方向键会自动跳过。", "The third item is disabled; arrow keys skip it.")
-	}
+	demos := toggleGroupDemosFor(state)
 	state.drawPage(canvas, theme, size, 500, state.Text("Toggle Group · 显式选择", "Toggle Group · Explicit selection"), func() {
-		box := demo.group.View(controlLabel)
-		if state.exampleID == "vertical" {
-			box.Width(168)
+		for _, demo := range demos {
+			label, text := toggleGroupCopy(state, demo.kind)
+			view := demo.group.View(label)
+			if demo.kind == toggleGroupVertical {
+				view.Width(168)
+			}
+			caption(text)
 		}
-		caption(captionText)
 	})
+}
+
+func toggleGroupCopy(state *State, kind toggleGroupKind) (label, text string) {
+	switch kind {
+	case toggleGroupMultiple:
+		return state.Text("文本样式", "Text styles"),
+			state.Text("多选模式由调用方独立翻转每个选择位。", "Multiple selection: the caller flips each bit independently.")
+	case toggleGroupVertical:
+		return state.Text("文本对齐", "Text alignment"),
+			state.Text("第三项禁用；上下方向键会自动跳过。", "The third item is disabled; arrow keys skip it.")
+	default:
+		return state.Text("文本对齐", "Text alignment"),
+			state.Text("单选模式由调用方在点击时替换选择位。", "Single selection: the caller replaces the selected bit on click.")
+	}
 }

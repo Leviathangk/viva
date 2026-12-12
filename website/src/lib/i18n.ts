@@ -220,6 +220,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
   'tree-navigation': { summary: 'Keyboard navigation for a tree whose visible rows and expansion state are owned by the application.', examples: {
     default: ['Keyboard navigation', 'Focus Production. Press Right Arrow to expand it or move to its first child, and Left Arrow to return to its parent or collapse it.'],
   } },
+  'button-group': { summary: 'Related actions that share one border, horizontally or vertically.', examples: {
+    overview: ['Overview', 'Horizontal, vertical, disabled and mixed-variant groups in one window.'],
+  } },
+  'toggle-group': { summary: 'Stable groups with single or multiple selection.', examples: {
+    overview: ['Overview', 'Single, multiple and vertical disabled groups in one window.'],
+  } },
   'split-button': { summary: 'A primary action and a menu target with separate focus and names.', examples: {
     overview: ['Overview', 'The primary action and the menu target in one window.'],
   } },
