@@ -139,6 +139,7 @@ type State struct {
 	dialogMode   string
 	drawerMode   string
 	menuMode     string
+	popoverMode  string
 	slider       sliderDemoState
 	picker       *colorPickerDemoState
 	// chart keeps the hover and label caches of the chart examples.

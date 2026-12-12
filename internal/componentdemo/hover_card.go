@@ -86,6 +86,7 @@ hovercard.View("@viva-framework", (&hovercard.Card{
     Title:       "Viva Framework",
     Description: "禁用的触发器不显示预览。",
 }).Disabled())`},
+		{ID: "overview", Title: "总览", Description: "底部、右侧与禁用触发器的悬停预览切换查看。", Height: 320},
 	},
 }
 
@@ -123,8 +124,47 @@ func (demo *hoverCardDemo) paintBody() {
 	ui.Text(demo.bodyText).Muted()
 }
 
+var hoverCardMode = tree.Sub(tree.Feature("hover-card"), tree.Name("mode"))
+
+var hoverCardModes = [3]string{"default", "sides", "disabled"}
+
+func hoverCardModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(hoverCardModes) {
+		return hoverCardModes[0]
+	}
+	return hoverCardModes[index]
+}
+
+func (state *State) paintHoverCardControls() {
+	labels := [3][2]string{{"底部", "Bottom"}, {"右侧", "Right"}, {"禁用", "Disabled"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range hoverCardModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(hoverCardMode.At(index), label)
+			if hoverCardModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintHoverCard(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = hoverCardModeAt(state.values[1])
+	}
 	state.drawPage(canvas, theme, size, 760, state.Text("Hover Card · 悬停预览", "Hover Card · Hover preview"), func() {
+		if overview {
+			state.paintHoverCardControls()
+			mode = hoverCardModeAt(state.values[1])
+		}
 		anchor := ui.Button("@viva-framework").Outline().Width(180).Self(ui.Start).Hit(hoverCardAnchor, "@viva-framework")
 		demo := ui.State[hoverCardDemo]("hover-card-demo")
 		if demo.body == nil {
@@ -137,8 +177,8 @@ func (state *State) paintHoverCard(canvas *gfx.Canvas, theme gfx.Theme, size gfx
 		demo.card.Description = state.Text("Go 优先、GPU 原生的桌面 UI。", "Go-first, GPU-native desktop UI.")
 		demo.card.Width(min(float32(280), size.Width-32))
 		demo.card.Side(hovercard.Bottom).Align(hovercard.Center)
-		demo.card.Disabled(state.exampleID == "disabled")
-		if state.exampleID == "sides" {
+		demo.card.Disabled(mode == "disabled")
+		if mode == "sides" {
 			demo.card.Side(hovercard.Right)
 		}
 		hovercard.View("@viva-framework", &demo.card)

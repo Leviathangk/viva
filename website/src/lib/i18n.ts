@@ -504,6 +504,17 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Product navigation', 'Click Products to open or close the panel.'],
     'direct-content': ['Direct content', 'A panel with no trigger indicator.'],
   } },
+  'popover': { summary: 'An anchored, dismissible panel that starts no background work.', examples: {
+    overview: ['Overview', 'The anchored panel and the custom content behind one toggle row.'],
+    default: ['Anchored panel', 'Clicking the trigger toggles the popover.'],
+    'custom-body': ['Custom content', 'A page body with its own state.'],
+  } },
+  'hover-card': { summary: 'A delayed preview that opens on hover and lets the pointer enter its content.', examples: {
+    overview: ['Overview', 'Bottom, right and the disabled trigger behind one toggle row.'],
+    default: ['Profile preview', 'The pointer stays on the anchor to open the card.'],
+    sides: ['Side placement', 'Opens to the right and clamps in a narrow viewport.'],
+    disabled: ['Disabled trigger', 'The card never opens.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

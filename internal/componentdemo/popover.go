@@ -86,6 +86,7 @@ ui.Popover(trigger, &open, ui.PopoverSpec{
         enabled = !enabled
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "锚定浮层与自定义内容切换查看。", Height: 360},
 	},
 }
 
@@ -97,8 +98,48 @@ var (
 	popoverScope   = tree.ID(popoverUI, "content")
 )
 
+var popoverMode = tree.Sub(tree.Feature("popover"), tree.Name("mode"))
+
+var popoverModes = [2]string{"default", "custom-body"}
+
+func popoverModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(popoverModes) {
+		return popoverModes[0]
+	}
+	return popoverModes[index]
+}
+
+func (state *State) paintPopoverControls() {
+	labels := [2][2]string{{"锚定浮层", "Anchored"}, {"自定义内容", "Custom content"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range popoverModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(popoverMode.At(index), label)
+			if popoverModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintPopover(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	if overview {
+		state.popoverMode = popoverModeAt(state.values[1])
+	} else {
+		state.popoverMode = state.exampleID
+	}
 	state.drawPage(canvas, theme, size, 560, "Popover", func() {
+		if overview {
+			state.paintPopoverControls()
+			state.popoverMode = popoverModeAt(state.values[1])
+		}
 		demo := ui.State[popoverDemo]("popover-demo")
 		label := state.Text("打开详情", "Open details")
 		if demo.open {
@@ -109,13 +150,13 @@ func (state *State) paintPopover(canvas *gfx.Canvas, theme gfx.Theme, size gfx.S
 			demo.open = !demo.open
 		}
 		title, description := "Native surface", "Clamped to the current viewport without timers."
-		if state.exampleID == "custom-body" {
+		if state.popoverMode == "custom-body" {
 			title, description = "Build status", "The stable host owns this overlay state."
 		}
 		keep := state.kept()
 		if keep.popoverBody == nil {
 			keep.popoverBody = func() {
-				if state.exampleID != "custom-body" {
+				if state.popoverMode != "custom-body" {
 					return
 				}
 				status := "Diagnostics disabled"
