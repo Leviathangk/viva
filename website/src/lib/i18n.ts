@@ -327,6 +327,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     filter: ['Column filter', 'A funnel button on the header reports which column was pressed.'],
     overflow: ['Overflow', 'A narrow cell ends with an ellipsis; FitHeadings grows it to the heading.'],
   } },
+  'progress': { summary: 'A determinate progress bar that clamps its boundaries.', examples: {
+    overview: ['Overview', 'Determinate progress and the queued/running/complete states in one window.'],
+    default: ['Upload progress', 'One caller-owned determinate value.'],
+    states: ['States', 'Empty, running and complete together.'],
+  } },
+  'separator': { summary: 'Horizontal and vertical rules that group content.', examples: {
+    overview: ['Overview', 'Horizontal and vertical rules in one window.'],
+    horizontal: ['Horizontal groups', 'A one-pixel rule between settings rows.'],
+    vertical: ['Vertical groups', 'A rule between compact metrics.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
