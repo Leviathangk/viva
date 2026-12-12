@@ -334,6 +334,7 @@ m.visitors.OnHover = func(index int, active bool) {
     }
 }
 chart.View("月访问量面积图", &m.visitors).Height(280)`},
+		{ID: "overview", Title: "总览", Description: "渐变、折线、阶梯、堆叠与百分比堆叠在一个窗口里。", Height: 2100},
 	},
 }
 
@@ -500,6 +501,7 @@ var (
 	chartDemoUI    = tree.Feature("chart-demo")
 	chartDemoPlot  = tree.ID(chartDemoUI, "plot")
 	chartDemoPlot2 = tree.ID(chartDemoUI, "plot-2")
+	chartAreaPlot  = tree.Sub(chartDemoUI, tree.Name("area-plot"))
 )
 
 // The months and visitor counts of shadcn's area chart examples.
@@ -528,6 +530,8 @@ type chartDemoState struct {
 	// The generic Chart example's container and its caller-owned geometry.
 	chart2     components.ChartState
 	plot2      components.ChartPlot
+	areaCharts [7]components.ChartState
+	areaPlots  [7]components.ChartPlot
 	container  chart.Container
 	container2 chart.Container
 	tooltip    chart.Tooltip
@@ -633,6 +637,10 @@ func (state *State) chartFrame(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 
 func (state *State) paintChartArea(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := state.chart
+	if state.exampleID == "overview" {
+		state.paintChartAreaOverview(canvas, theme, size, demo)
+		return
+	}
 	demo.fill(theme, state.english)
 	series := demo.series[:]
 	area := components.AreaChart{
@@ -713,12 +721,18 @@ func (state *State) pointerChart(event gfx.PointerEvent) gfx.EventResult {
 		return gfx.EventResult{}
 	}
 	plot, chart := &demo.plot, &demo.chart
+	valid := event.Target == chartDemoPlot
 	if event.Target == chartDemoPlot2 {
 		plot, chart = &demo.plot2, &demo.chart2
+		valid = true
+	}
+	if index := listIndex(event.Target, chartAreaPlot); index >= 0 {
+		plot, chart = &demo.areaPlots[index], &demo.areaCharts[index]
+		valid = true
 	}
 	previous, wasActive := chart.Index()
-	if event.Kind == gfx.PointerExit || (event.Target != chartDemoPlot && event.Target != chartDemoPlot2) {
-		demo.chart.Clear()
+	if event.Kind == gfx.PointerExit || !valid {
+		chart.Clear()
 		return gfx.EventResult{Handled: wasActive, Repaint: wasActive}
 	}
 	index := plot.IndexAt(event.X)
@@ -783,4 +797,63 @@ func (state *State) paintChartBarOverview(canvas *gfx.Canvas, theme gfx.Theme, s
 func paintChartCard(canvas *gfx.Canvas, theme gfx.Theme, bounds gfx.Rect, paint func(bounds gfx.Rect)) {
 	components.PaintCard(canvas, theme, bounds, components.CardOptions{Size: components.CardSizeSmall})
 	paint(gfx.Rect{X: bounds.X + 16, Y: bounds.Y + 14, Width: bounds.Width - 32, Height: bounds.Height - 28})
+}
+
+// paintChartAreaOverview draws every area treatment in one window, each with its
+// own chart and plot state so hover works on the section under the pointer.
+func (state *State) paintChartAreaOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *chartDemoState) {
+	demo.fill(theme, state.english)
+	series := demo.series[:]
+	titles := [7]string{
+		state.Text("自定义渐变", "Custom gradient"),
+		state.Text("渐变面积", "Gradient area"),
+		state.Text("折线与数据点", "Line and dots"),
+		state.Text("阶梯曲线", "Step curve"),
+		state.Text("堆叠", "Stacked"),
+		state.Text("百分比堆叠", "Percent stacked"),
+		state.Text("悬停与键盘", "Hover and keyboard"),
+	}
+	spec := func(index int) components.AreaChart {
+		area := components.AreaChart{
+			Series: series, Values: demo.values[:],
+			XAxis: components.ChartAxis{Format: state.chartMonthFormat()}, Grid: components.ChartGridHorizontal,
+			Label:   state.Text("月访问量面积图", "Monthly visitors area chart"),
+			Version: 1,
+		}
+		switch index {
+		case 0:
+			demo.areaGradient = components.ChartAreaGradient{From: theme.Chart[0], To: theme.Chart[0]}
+			demo.areaGradient.To.Alpha = 0
+			demo.areaStyle = components.ChartAreaStyle{Opacity: .24, Gradient: &demo.areaGradient}
+			series[0].AreaStyle = &demo.areaStyle
+			area.Curve, area.Legend = components.ChartCurveMonotone, components.ChartLegendBottom
+		case 1:
+			area.Series, area.Values = series[:1], area.Values[:1]
+			area.Curve = components.ChartCurveMonotone
+		case 2:
+			area.Fill, area.Dots, area.Grid, area.Legend = components.ChartFillNone, true, components.ChartGridBoth, components.ChartLegendBottom
+		case 3:
+			area.Curve, area.Fill = components.ChartCurveStep, components.ChartFillSolid
+		case 4:
+			area.Curve, area.Stack, area.Legend = components.ChartCurveNatural, components.ChartStackStacked, components.ChartLegendBottom
+		case 5:
+			area.Stack, area.Curve = components.ChartStackExpand, components.ChartCurveMonotone
+		case 6:
+			area.Curve, area.Legend = components.ChartCurveMonotone, components.ChartLegendBottom
+		}
+		return area
+	}
+	var slots [7]ui.Box
+	state.drawPage(canvas, theme, size, 640, state.Text("面积图 · 月访问量", "Area chart · Monthly visitors"), func() {
+		for index := range titles {
+			ui.Text(titles[index]).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+			slots[index] = ui.Slot().FillWidth().Height(240)
+		}
+	})
+	for index := range titles {
+		index := index
+		paintChartCard(canvas, theme, slots[index].Rect(), func(bounds gfx.Rect) {
+			demo.areaPlots[index] = components.PaintAreaChart(canvas, theme, bounds, chartAreaPlot.At(index), spec(index), &demo.areaCharts[index])
+		})
+	}
 }

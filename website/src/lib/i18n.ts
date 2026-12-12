@@ -280,6 +280,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overview: ['Overview', 'The reduced CPU history curve.'],
     default: ['Largest-triangle reduction', 'Keep the bucket edges and the prominent points.'],
   } },
+  'chart-area': { summary: 'Areas and lines from typed slices, with axes, grid, stacking and hover.', examples: {
+    overview: ['Overview', 'Gradient, line, step, stacked and percent-stacked areas in one window.'],
+    'area-style': ['Custom gradient', 'Fill opacity and gradient endpoints per series.'],
+    default: ['Gradient area', 'One series, a smooth curve fading from its colour.'],
+    linear: ['Line and dots', 'No fill, a dot per point and a grid on both axes.'],
+    step: ['Step curve', 'Each value holds until the next midpoint.'],
+    stacked: ['Stacked', 'Series sum from the bottom up; the axis follows the total.'],
+    expanded: ['Percent stacked', 'Every x normalises to 100%.'],
+    interactive: ['Hover and keyboard', 'Pointer or arrow keys move the hovered point; the tooltip flips at the edges.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
