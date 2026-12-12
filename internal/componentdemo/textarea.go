@@ -32,7 +32,6 @@ var textareaComponent = Component{
 		return editableField{ID: textareaField, Initial: textareaDefaultValue}, exampleID == "default" || exampleID == "overview"
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "默认、随内容增高、选择与状态切换查看。", Height: 360},
 		{ID: "default", Title: "项目说明", Description: "真实多行值、标签与辅助提示；长行按宽度软换行，上下键按视觉行移动并保持列，Home/End 到行首行尾，点击与拖选按视觉行定位。", Snippet: `field := ui.Slot().Height(142)
 components.PaintTextarea(canvas, theme, field.Rect(), components.TextareaSnapshot{
     ID: tree.ID(page, "description"), Label: "Project description", Hint: "Supports multiple lines",
@@ -94,6 +93,7 @@ ui.Row().Gap(12).Children(func() {
     ui.TextArea(&m.generated, "只读说明", "").Height(104).ReadOnly(true)
 })
 ui.TextArea(&m.unavailable, "禁用说明", "当前不可填写").Height(72)`},
+		{ID: "overview", Title: "总览", Description: "默认、随内容增高、选择与状态切换查看。", Height: 360},
 	},
 }
 

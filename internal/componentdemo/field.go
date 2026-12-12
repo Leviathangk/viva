@@ -14,7 +14,6 @@ var fieldComponent = Component{
 		return editableField{ID: fieldInput, Initial: fieldInitial(exampleID)}, true
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "垂直、响应式与错误状态切换查看。", Height: 320},
 		{ID: "default", Title: "垂直字段", Description: "生产 Field 返回控件槽，预览填入生产 Input。", Snippet: `email := tree.ID(page, "email")
 field := components.BeginField(canvas, theme, bounds).For(email)
 control := field.Paint("Work email", "Used only for release notifications.", "")
@@ -76,6 +75,7 @@ if m.field.Invalid {
 ui.FormField(&m.field, "Work email").Children(func() {
     ui.TextField(&m.email, "Work email", "")
 })`},
+		{ID: "overview", Title: "总览", Description: "垂直、响应式与错误状态切换查看。", Height: 320},
 	},
 }
 

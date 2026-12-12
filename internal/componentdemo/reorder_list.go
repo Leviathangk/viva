@@ -94,7 +94,6 @@ var reorderListComponent = Component{
 		})
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "拖动手柄排序的列表。", Height: 340},
 		{ID: "default", Title: "入口排序", Description: "只有左侧手柄启动拖动；方向键也可移动条目，Escape 取消尚未放下的拖动。", Height: 280, Snippet: `list := components.BeginReorderList(canvas, theme, bounds, &dragState)
 for _, item := range items {
     row := list.Row(item.HandleID, item.Name, false)
@@ -128,5 +127,7 @@ ui.List(&m.list, len(m.items), func(row ui.ListRow) {
             Hit(m.handles.At(row.Index), "重新排序 "+m.items[row.Index])
         ui.Text(m.items[row.Index]).Grow(1)
     })
-}).Label("快捷入口")`}},
+}).Label("快捷入口")`},
+		{ID: "overview", Title: "总览", Description: "拖动手柄排序的列表。", Height: 340},
+	},
 }

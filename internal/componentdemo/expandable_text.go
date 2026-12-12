@@ -9,7 +9,6 @@ var expandableTextComponent = Component{
 	ID: "expandable-text", Title: "Expandable Text", Category: "Display", Summary: "裁成几行并可展开、可复制的文字。",
 	Source: "ui/typography/typography.go", paint: (*State).paintExpandableText,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "可展开与复制的长文本。", Height: 360},
 		{ID: "default", Title: "展开与复制", Description: "超过 Rows 行时以省略号结尾，Expandable 加“展开”按钮（Copyable 还会加一个把完整文本放进剪贴板的按钮，这里不演示）；是否被裁剪由上一次绘制的宽度判断。", Snippet: `m.about = typography.New()
 // in the page:
 m.about.View(m.description, typography.Spec{Rows: 3, Expandable: true, Copyable: true}).FillWidth()
@@ -26,6 +25,7 @@ m.about.View(m.description, typography.Spec{Rows: 3, Expandable: true, Copyable:
 if m.about.Copied() {
     // 文本已放进剪贴板
 }`},
+		{ID: "overview", Title: "总览", Description: "可展开与复制的长文本。", Height: 360},
 	},
 }
 

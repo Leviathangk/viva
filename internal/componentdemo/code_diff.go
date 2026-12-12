@@ -64,7 +64,6 @@ var codeDiffComponent = Component{
 		return text.NewEditor(codeDiffRightValue)
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "两栏对齐的差异视图。", Height: 560},
 		{
 			ID: "default", Title: "双栏差异", Description: "绿色表示本地新增，红色表示服务器内容已删除；两栏共享滚动并保留行号对应。",
 			Height: 310,
@@ -118,7 +117,9 @@ m.diff.Snapshot.Hint = "编辑右侧文本，左侧保持为服务器基准版�
 m.diff.Snapshot.VerticalScrollbarID = codeeditor.Shown
 m.diff.Snapshot.HorizontalScrollbarID = codeeditor.Shown
 codeeditor.DiffView("本地编辑版本", &m.diff).Fill()`,
-		}},
+		},
+		{ID: "overview", Title: "总览", Description: "两栏对齐的差异视图。", Height: 560},
+	},
 }
 
 func (state *State) paintCodeDiff(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

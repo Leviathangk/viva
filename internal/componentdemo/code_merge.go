@@ -56,7 +56,6 @@ var codeMergeComponent = Component{
 		return text.NewEditor(codeMergeResult)
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "三栏合并与可编辑结果。", Height: 600},
 		{
 			ID: "default", Title: "三方对齐", Description: "中栏可编辑；接受 Incoming 或改写冲突行后，由调用方把冲突记为已解决。",
 			Height: 310,
@@ -139,7 +138,9 @@ row, _ := m.merge.Code.RowOfOffset(m.caret)
 if index, ok := m.merge.Snapshot.NextConflict(row, true); ok {
     m.merge.Code.RevealRow(m.merge.Snapshot.Conflicts[index].Start)
 }`,
-		}},
+		},
+		{ID: "overview", Title: "总览", Description: "三栏合并与可编辑结果。", Height: 600},
+	},
 }
 
 func (state *State) paintCodeMerge(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

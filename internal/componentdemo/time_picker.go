@@ -10,7 +10,6 @@ var timePickerComponent = Component{
 	ID: "time-picker", Title: "Time Picker", Category: "Forms", Summary: "选择时间：时、分（可加秒）列表，点击或方向键即时生效。",
 	Source: "ui/timepicker/timepicker.go", paint: (*State).paintTimePicker,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "选择时间与带秒在一个窗口里。", Height: 360},
 		{ID: "default", Title: "选择时间", Description: "滚轮滚动列，点击数字选中；上下键改变当前列，左右键换列，回车关闭。", Snippet: `m.start = timepicker.New().Placeholder("Pick a time").MinuteStep(5)
 // in the page:
 m.start.View("Start", &m.startAt).Width(160)
@@ -28,6 +27,7 @@ if m.start.Changed() {
     // m.startAt 是选中的时间
 }`},
 		{ID: "seconds", Title: "带秒", Description: "Seconds 增加一列；SecondStep 限制秒的步长。", Snippet: `m.exact = timepicker.New().Seconds().MinuteStep(5)`, PageSnippet: `m.exact = timepicker.New().Seconds().MinuteStep(5)`, PageSnippetZh: `m.exact = timepicker.New().Seconds().MinuteStep(5)`},
+		{ID: "overview", Title: "总览", Description: "选择时间与带秒在一个窗口里。", Height: 360},
 	},
 }
 

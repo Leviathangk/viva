@@ -9,7 +9,6 @@ var dockComponent = Component{
 	ID: "dock", Title: "Dock", Category: "Layout", Summary: "在内容区域周围布置侧边与底部面板。",
 	paint: (*State).paintDock,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "停靠面板布局。", Height: 360},
 		{
 			ID: "default", Title: "工作区", Description: "侧边栏、属性面板和底部输出区围绕主内容排列。",
 			Snippet: `panels := [...]components.DockPanel{
@@ -65,7 +64,9 @@ canvas.RoundedBorder(content, 6, 1, theme.Border, theme.CardElevated)`,
         })
     })
 })`,
-		}},
+		},
+		{ID: "overview", Title: "总览", Description: "停靠面板布局。", Height: 360},
+	},
 }
 
 func (state *State) paintDock(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

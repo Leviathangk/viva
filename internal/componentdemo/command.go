@@ -25,7 +25,6 @@ var commandComponent = Component{
 		return text.NewEditor(initial)
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "命令搜索、对话框尺寸与空结果切换查看。", Height: 320},
 		{ID: "default", Title: "命令搜索", Description: "生产 Command 组合输入快照与调用方筛选的结果。", Height: 270, Snippet: `results := tree.Sub(page, tree.Name("item"))
 command := components.BeginCommand(canvas, theme, bounds, components.CommandOptions{
     InputID: inputID, Query: query, Placeholder: "Type a command…", Layer: 1,
@@ -127,6 +126,7 @@ m.command.Selected = 0
 m.command.Clear()
 m.command.Empty("没有找到命令")
 command.View("命令", &m.command).FillWidth().Height(112)`},
+		{ID: "overview", Title: "总览", Description: "命令搜索、对话框尺寸与空结果切换查看。", Height: 320},
 	},
 }
 

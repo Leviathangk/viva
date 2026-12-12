@@ -10,7 +10,6 @@ var overflowListComponent = Component{
 	ID: "overflow-list", Title: "Overflow List", Category: "Navigation", Summary: "折叠列表：工具栏放不下时，末尾的操作自动收进「更多」菜单。",
 	Source: "ui/overflowlist/overflowlist.go", paint: (*State).paintOverflowList,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "宽度不足时折叠进更多菜单的操作列表。", Height: 380},
 		{ID: "default", Title: "随宽度折叠", Description: "同一组操作放在三种宽度里：放得下的留在行内，放不下的从末尾起进「更多」菜单，禁用状态保持；Min 保证至少留几个。", Snippet: `m.tools = overflowlist.New()
 m.tools.View("Actions", overflowlist.Spec{Items: m.actions}).FillWidth()
 if i, ok := m.tools.Clicked(); ok {
@@ -24,6 +23,7 @@ m.tools.View("Actions", overflowlist.Spec{Items: m.actions}).FillWidth()
 if i, ok := m.tools.Clicked(); ok {
     m.run(m.actions[i])
 }`},
+		{ID: "overview", Title: "总览", Description: "宽度不足时折叠进更多菜单的操作列表。", Height: 380},
 	},
 }
 

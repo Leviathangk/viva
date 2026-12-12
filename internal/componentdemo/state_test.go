@@ -142,7 +142,7 @@ func TestCatalogAndSelection(t *testing.T) {
 		"checkbox": {"default", "selection", "states", "overview"},
 		"switch":   {"default", "sizes", "states", "types", "overview"},
 		"input":    {"default", "placeholder", "invalid", "states", "custom", "overview"},
-		"dialog":   {"overview", "default", "confirm", "destructive"},
+		"dialog":   {"default", "confirm", "destructive", "overview"},
 	}
 	if len(Catalog()) == 0 || &Catalog()[0] != &Catalog()[0] {
 		t.Fatal("catalog must return one fixed nonempty slice")

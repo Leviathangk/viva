@@ -12,7 +12,6 @@ var editableTabsComponent = Component{
 	ID: "editable-tabs", Title: "Editable Tabs", Category: "Navigation", Summary: "可关闭、可新增、可滚动的标签条，如编辑器或终端的标签。",
 	Source: "ui/editabletabs/editabletabs.go", paint: (*State).paintEditableTabs,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "关闭新增与溢出滚动切换查看。", Height: 260},
 		{ID: "default", Title: "关闭与新增", Description: "标签宽度随标题；点 × 或中键、Delete 关闭，+ 新增。控件只报告，标签由页面持有；固定的标签没有关闭按钮。", Snippet: `m.strip = editabletabs.New()
 // m.tabs is a []editabletabs.Tab kept in the model.
 m.strip.View("Sessions", &m.active, editabletabs.Spec{Tabs: m.tabs, Addable: true}).FillWidth()
@@ -39,6 +38,7 @@ if m.strip.Added() {
     m.openTab()
 }`},
 		{ID: "overflow", Title: "溢出滚动", Description: "标签条比空间长时用滚轮滚动，并保持当前标签可见。", Snippet: `editabletabs.Spec{Tabs: m.tabs} // wheel scrolls; the active tab stays in view`, PageSnippet: `editabletabs.Spec{Tabs: m.tabs} // wheel scrolls; the active tab stays in view`, PageSnippetZh: `editabletabs.Spec{Tabs: m.tabs} // wheel scrolls; the active tab stays in view`},
+		{ID: "overview", Title: "总览", Description: "关闭新增与溢出滚动切换查看。", Height: 260},
 	},
 }
 

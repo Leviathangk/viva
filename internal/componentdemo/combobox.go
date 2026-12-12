@@ -10,7 +10,6 @@ var comboboxComponent = Component{
 	ID: "combobox", Title: "Combobox", Category: "Forms", Summary: "外部持有查询、展开和选择状态的可编辑选择器。",
 	paint: (*State).paintCombobox, initialize: initializeCombobox,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "框架、空结果、无效状态与多选标签切换查看。", Height: 320},
 		{ID: "default", Title: "选择框架", Description: "输入区域、弹层和选项均使用生产 Combobox。", Height: 180, Snippet: `combo := components.BeginCombobox(canvas, theme, inputBounds, components.ComboboxOptions{
     InputID: inputID, ClearID: clearID, Label: "Framework", Value: values[selected],
     Query: query, Open: open, Content: content, Scope: scope, DismissID: dismissID,
@@ -100,6 +99,7 @@ picker.View(multiselect.Spec{
     Label: "框架", Placeholder: "添加框架…",
     Options: m.frameworkOptions, Removes: m.frameworkRemoves,
 }).FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "框架、空结果、无效状态与多选标签切换查看。", Height: 320},
 	},
 }
 

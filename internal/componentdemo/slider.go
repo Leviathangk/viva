@@ -10,7 +10,6 @@ var sliderComponent = Component{
 	ID: "slider", Title: "Slider", Category: "Forms", Summary: "调用方持有数值的单值与范围滑块。",
 	paint: (*State).paintSlider, pointer: (*State).pointerSlider, key: (*State).keySlider, initialize: (*State).initializeSlider,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "单值、区间与方向禁用切换查看。", Height: 360},
 		{ID: "default", Title: "音量", Description: "主指针拖动按十为步长更新，激活仍可循环调用方数值。", Snippet: `components.BeginSlider(canvas, theme, tree.ID(page, "volume"), bounds, float32(volume)).
     Step(10).Paint("Volume")
 if canvas.Clicked(tree.ID(page, "volume")) {
@@ -59,6 +58,7 @@ ui.Row().Gap(40).Children(func() {
         ui.Text("禁用").Muted()
     })
 })`},
+		{ID: "overview", Title: "总览", Description: "单值、区间与方向禁用切换查看。", Height: 360},
 	},
 }
 

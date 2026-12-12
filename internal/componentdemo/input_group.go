@@ -15,7 +15,6 @@ var inputGroupComponent = Component{
 		return editableField{ID: inputGroupField, Initial: inputGroupInitial(exampleID)}, exampleID != "states"
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "域名、块级附加项、按钮与状态切换查看。", Height: 360},
 		{ID: "default", Title: "域名输入", Description: "前缀文本和清除按钮由生产 InputGroup 绘制。", Snippet: `components.PaintInputGroup(canvas, theme, bounds, components.InputGroupSnapshot{
     ID: tree.ID(page, "domain"), Label: "Project domain", Value: value,
     Placeholder: "project-name",
@@ -126,6 +125,7 @@ email.View("Project domain").FillWidth()
 m.locked.Disabled = true
 locked := inputgroup.New(&m.locked)
 locked.View("Project domain").FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "域名、块级附加项、按钮与状态切换查看。", Height: 360},
 	},
 }
 

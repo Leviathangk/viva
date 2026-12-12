@@ -9,7 +9,6 @@ var contextMenuComponent = Component{
 	ID: "context-menu", Title: "Context Menu", Category: "Overlays", Summary: "调用方定位的上下文菜单与多种菜单项语义。",
 	paint: (*State).paintContextMenu,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "文件操作与菜单状态切换查看。", Height: 520},
 		{ID: "default", Title: "文件操作", Description: "动作、快捷键和子菜单由生产 ContextMenu 绘制。", Snippet: `menu := components.BeginContextMenu(canvas, theme, at, components.ContextMenuOptions{Layer: 1})
 menu.AddItem(components.ContextMenuItem{ID: tree.ID(page, "open"), Label: "Open", Shortcut: "⌘O"})
 menu.AddItem(components.ContextMenuItem{
@@ -62,6 +61,7 @@ ui.ContextMenu(area, func(menu *ui.MenuItems) {
     menu.Separator()
     menu.Item("Unavailable action").Disabled(true)
 })`},
+		{ID: "overview", Title: "总览", Description: "文件操作与菜单状态切换查看。", Height: 520},
 	},
 }
 

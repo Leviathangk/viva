@@ -10,7 +10,6 @@ var indicatorComponent = Component{
 	ID: "indicator", Title: "Indicator", Category: "Data Display", Summary: "角标：贴在控件右上角的数字或小圆点，如未读数。",
 	Source: "ui/indicator/indicator.go", paint: (*State).paintIndicator,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "角标与计数。", Height: 460},
 		{ID: "default", Title: "数字与圆点", Description: "Count 超过 Max 显示“Max+”，为 0 时不显示（ShowZero 除外）；Dot 改用小圆点。角标不占位，加上它控件不会移动。", Snippet: `indicator.View("Inbox", indicator.Spec{Count: m.unread, Max: 99}, func() {
     ui.Button("Inbox").Icon(m.inboxIcon).IconOnly().Ghost()
 })`, PageSnippet: `indicator.View("Inbox", indicator.Spec{Count: m.unread, Max: 99}, func() {
@@ -18,6 +17,7 @@ var indicatorComponent = Component{
 })`, PageSnippetZh: `indicator.View("Inbox", indicator.Spec{Count: m.unread, Max: 99}, func() {
     ui.Button("Inbox").Icon(m.inboxIcon).IconOnly().Ghost()
 })`},
+		{ID: "overview", Title: "总览", Description: "角标与计数。", Height: 460},
 	},
 }
 

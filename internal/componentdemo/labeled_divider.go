@@ -10,11 +10,11 @@ var labeledDividerComponent = Component{
 	ID: "labeled-divider", Title: "Labeled Divider", Category: "Layout", Summary: "带一个词的分隔线：居中，或靠近一端。",
 	Source: "ui/divider/divider.go", paint: (*State).paintLabeledDivider,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "带文字的 Divider。", Height: 320},
 		{ID: "default", Title: "带文字的分隔线", Description: "分隔线中间或靠近一端带一个词，如两种登录方式之间的“或”。", Snippet: `divider.View("or", divider.Spec{})
 divider.View("Advanced", divider.Spec{Align: divider.Start})`, PageSnippet: `divider.View("or", divider.Spec{})
 divider.View("Advanced", divider.Spec{Align: divider.Start})`, PageSnippetZh: `divider.View("or", divider.Spec{})
 divider.View("Advanced", divider.Spec{Align: divider.Start})`},
+		{ID: "overview", Title: "总览", Description: "带文字的 Divider。", Height: 320},
 	},
 }
 

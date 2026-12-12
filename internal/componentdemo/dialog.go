@@ -9,7 +9,6 @@ var dialogComponent = Component{
 	ID: "dialog", Title: "Dialog", Category: "Overlays", Summary: "真实开关、确认与取消，以及模态焦点约束。",
 	paint: (*State).paintDialog, initialize: (*State).initDialog,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "打开、确认与危险操作弹窗切换查看。", Height: 360},
 		{ID: "default", Title: "打开弹窗", Description: "从按钮打开；确认、取消、关闭与 Escape 均可结束弹窗。", Snippet: `if open {
     d := ui.Dialog(ui.DialogSpec{
         Title: "Save changes?", Description: "This updates the local example state.",
@@ -161,6 +160,7 @@ if open {
         open = false
     }
 }`},
+		{ID: "overview", Title: "总览", Description: "打开、确认与危险操作弹窗切换查看。", Height: 360},
 	},
 }
 

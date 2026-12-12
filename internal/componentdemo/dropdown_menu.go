@@ -9,7 +9,6 @@ var dropdownMenuComponent = Component{
 	ID: "dropdown-menu", Title: "Dropdown Menu", Category: "Overlays", Summary: "触发器旁定位的操作菜单与受控选择状态。",
 	paint: (*State).paintDropdownMenu,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "账户菜单与选择状态切换查看。", Height: 420},
 		{ID: "default", Title: "账户菜单", Description: "生产 DropdownMenu 绘制动作、快捷键和分隔线。", Snippet: `menu := components.BeginDropdownMenu(canvas, theme, bounds, components.DropdownMenuOptions{Layer: 1})
 menu.AddLabel("skyler@example.com", false)
 menu.AddItem(components.DropdownMenuItem{ID: tree.ID(page, "profile"), Label: "Profile", Shortcut: "⇧⌘P"})
@@ -79,6 +78,7 @@ ui.Menu(trigger, &open, func(menu *ui.MenuItems) {
     })
     menu.Item("Unavailable").Disabled(true)
 })`},
+		{ID: "overview", Title: "总览", Description: "账户菜单与选择状态切换查看。", Height: 420},
 	},
 }
 

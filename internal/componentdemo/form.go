@@ -14,7 +14,6 @@ var formComponent = Component{
 		return editableField{ID: formInput, Initial: formInitial(exampleID)}, true
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "账户字段、帮助消息与验证错误切换查看。", Height: 320},
 		{ID: "default", Title: "账户字段", Description: "生产 FormFieldLayout 与生产 Input 组合。", Snippet: `username := tree.ID(page, "username")
 field := components.PaintFormField(canvas, theme, bounds, components.FormFieldSnapshot{
     Label:       "Username",
@@ -91,6 +90,7 @@ if m.field.Invalid {
 ui.FormField(&m.field, "Username").Children(func() {
     ui.TextField(&m.username, "Username", "")
 })`},
+		{ID: "overview", Title: "总览", Description: "账户字段、帮助消息与验证错误切换查看。", Height: 320},
 	},
 }
 

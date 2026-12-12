@@ -9,7 +9,6 @@ var drawerComponent = Component{
 	ID: "drawer", Title: "Drawer", Category: "Overlays", Summary: "从视口边缘进入的模态表面与显式关闭语义。",
 	paint: (*State).paintDrawer, initialize: (*State).initializeDrawer,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "底部、侧边与禁用抽屉切换查看。", Height: 320},
 		{ID: "default", Title: "底部抽屉", Description: "生产 Drawer 暴露正文和页脚槽。", Snippet: `drawer := components.BeginDrawer(canvas, theme, viewport, components.DrawerOptions{
     Layer: 2, Scope: scope, CloseID: closeID,
     Side: components.DrawerBottom, ContentExtent: min(248, size.Height*0.72),
@@ -116,6 +115,7 @@ ui.Drawer(&open, "工作区设置", ui.DrawerSpec{
 }, func() {
     ui.Button("保存更改").Disabled(true)
 })`},
+		{ID: "overview", Title: "总览", Description: "底部、侧边与禁用抽屉切换查看。", Height: 320},
 	},
 }
 

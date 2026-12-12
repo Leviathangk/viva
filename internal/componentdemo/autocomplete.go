@@ -13,7 +13,6 @@ var autocompleteComponent = Component{
 		return editableField{ID: autocompleteField, Initial: ""}, true
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "输入时提示候选的文本域。", Height: 400},
 		{ID: "default", Title: "候选与自由输入", Description: "上下键移动，回车或 Tab 选中，Esc 关闭；没有高亮候选时回车留给页面，输入候选之外的文字也会保留。与 Combobox 不同，值不限于候选。", Snippet: `m.host = autocomplete.New()
 m.host.View(&m.hostField, "Host", "Hostname", autocomplete.Spec{Options: m.known})
 if option, ok := m.host.Chosen(); ok {
@@ -27,6 +26,7 @@ m.host.View(&m.hostField, "Host", "Hostname", autocomplete.Spec{Options: m.known
 if option, ok := m.host.Chosen(); ok {
     // 输入框里已经是 option
 }`},
+		{ID: "overview", Title: "总览", Description: "输入时提示候选的文本域。", Height: 400},
 	},
 }
 

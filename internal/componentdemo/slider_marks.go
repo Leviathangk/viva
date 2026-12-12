@@ -9,11 +9,11 @@ var sliderMarksComponent = Component{
 	ID: "slider-marks", Title: "Slider Marks", Category: "Forms", Summary: "滑块轨道上的刻度点与文字标记。",
 	Source: "base/slider.go", paint: (*State).paintSliderMarks,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "带刻度标记的滑块。", Height: 380},
 		{ID: "default", Title: "带标记的滑块", Description: "Marks 在轨道上给每个值画一个点，并把文字放在下面；带文字的横向滑块会相应增高。", Snippet: `// m.marks is a []ui.SliderMark kept in the model.
 ui.Slider(&m.quality).Range(0, 100).Step(25).Marks(m.marks)`, PageSnippet: `// m.marks is a []ui.SliderMark kept in the model.
 ui.Slider(&m.quality).Range(0, 100).Step(25).Marks(m.marks)`, PageSnippetZh: `// m.marks 是保存在模型里的 []ui.SliderMark。
 ui.Slider(&m.quality).Range(0, 100).Step(25).Marks(m.marks)`},
+		{ID: "overview", Title: "总览", Description: "带刻度标记的滑块。", Height: 380},
 	},
 }
 

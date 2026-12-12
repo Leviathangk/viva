@@ -9,7 +9,6 @@ var scrollAreaComponent = Component{
 	ID: "scroll-area", Title: "Scroll Area", Category: "Layout", Summary: "调用方提供偏移量的裁剪内容与原生滚动条几何。",
 	paint: (*State).paintScrollArea,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "纵向与双轴滚动切换查看。", Height: 320},
 		{ID: "vertical", Title: "纵向内容", Description: "目标区域滚动更新调用方偏移，点击滚动条仍可循环。", Snippet: `contentSize := gfx.Size{Width: viewport.Width, Height: 420}
 area := components.BeginScrollArea(canvas, theme, viewport, contentSize).
     Offset(0, offset).
@@ -63,6 +62,7 @@ area.EndContent()`, PageSnippet: `ui.Scroll().Height(220).Sideways().Scrollbars(
         })
     }
 })`},
+		{ID: "overview", Title: "总览", Description: "纵向与双轴滚动切换查看。", Height: 320},
 	},
 }
 

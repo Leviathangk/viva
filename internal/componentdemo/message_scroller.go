@@ -12,7 +12,6 @@ var messageScrollerComponent = Component{
 	initialize: (*State).initializeMessageScroller,
 	scroll:     (*State).scrollMessageScroller,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "消息流与接近末尾切换查看。", Height: 360},
 		{ID: "default", Title: "消息流", Description: "点击较早/较晚按钮或滚动滚轮，视图把新偏移交给调用方。", Snippet: `stream := &messagescroller.State{
     Offset: m.offset,
     EarlierLabel: "Earlier messages", LaterLabel: "Later messages",
@@ -127,6 +126,7 @@ stream.OnJump = func(direction messagescroller.Direction, end float32) {
     }
 }
 messagescroller.View("消息流", stream).FillWidth().Height(278)`},
+		{ID: "overview", Title: "总览", Description: "消息流与接近末尾切换查看。", Height: 360},
 	},
 }
 

@@ -92,7 +92,6 @@ var codeEditorComponent = Component{
 	key:     (*State).codeEditorKey,
 	scroll:  func(state *State, event gfx.ScrollEvent) gfx.EventResult { return state.codeEditor.Scroll(event) },
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "编辑、软换行、查找与标记切换查看。", Height: 420},
 		{ID: "default", Title: "编辑代码", Description: "每个字符占一个单元格（CJK 占两格），行号、当前行和括号配对都按单元格计算。Tab 缩进、Shift+Tab 反缩进、Cmd/Ctrl+/ 注释、Alt+↑↓ 移动行、Enter 自动缩进、括号自动闭合都是 text.Editor 的操作。", Snippet: `editor := text.NewEditor(source)
 editor.SetCode(text.CodeOptions{TabWidth: 4, HardTabs: true, AutoIndent: true, AutoClose: true, IndentAfter: "{[(", LineComment: "//"})
 
@@ -116,6 +115,7 @@ layout := components.PaintFindBar(canvas, theme, bar, components.FindBarSnapshot
     Marks: session.Matches(), CurrentMark: current, // []text.Span of the find session
     SelectionStart: 0, SelectionEnd: 20,
 })`, PageSnippet: "// m is the page model; m.editor was made with codeeditor.New.\nsource := `package main\n\nimport \"fmt\"\n\n// greet prints one line for every name it is given.\nfunc greet(names []string) {\n\tfor index, name := range names {\n\t\tif name == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%d: hello, %s\\n\", index+1, name)\n\t}\n}\n\nfunc main() {\n\tgreet([]string{\"Viva\", \"wide\", \"Motty\"})\n}\n`\n\ndocument := text.NewEditor(source)\ndocument.SetCode(text.CodeOptions{TabWidth: 4, HardTabs: true, AutoIndent: true, AutoClose: true,\n    IndentAfter: \"{[(\", LineComment: \"//\"})\nm.editor.Document = document\nm.editor.Snapshot.Language = \"go\"\nm.editor.Snapshot.Highlight = m.highlight\nm.editor.Snapshot.Marks = m.marks\nm.editor.Snapshot.CurrentMark = m.current\ndocument.SetSelection(text.Range{Start: document.RuneIndex(m.selectionStart), End: document.RuneIndex(m.selectionEnd)})\nm.editor.Snapshot.ShowCaret = true\ncodeeditor.View(\"Source\", &m.editor).Fill()", PageSnippetZh: "// m is the page model; m.editor was made with codeeditor.New.\nsource := `package main\n\nimport \"fmt\"\n\n// greet prints one line for every name it is given.\nfunc greet(names []string) {\n\tfor index, name := range names {\n\t\tif name == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%d: hello, %s\\n\", index+1, name)\n\t}\n}\n\nfunc main() {\n\tgreet([]string{\"Viva\", \"中文\", \"Motty\"})\n}\n`\n\ndocument := text.NewEditor(source)\ndocument.SetCode(text.CodeOptions{TabWidth: 4, HardTabs: true, AutoIndent: true, AutoClose: true,\n    IndentAfter: \"{[(\", LineComment: \"//\"})\nm.editor.Document = document\nm.editor.Snapshot.Language = \"go\"\nm.editor.Snapshot.Highlight = m.highlight\nm.editor.Snapshot.Marks = m.marks\nm.editor.Snapshot.CurrentMark = m.current\ndocument.SetSelection(text.Range{Start: document.RuneIndex(m.selectionStart), End: document.RuneIndex(m.selectionEnd)})\nm.editor.Snapshot.ShowCaret = true\ncodeeditor.View(\"源码\", &m.editor).Fill()"},
+		{ID: "overview", Title: "总览", Description: "编辑、软换行、查找与标记切换查看。", Height: 420},
 	},
 }
 

@@ -9,7 +9,6 @@ var resizableComponent = Component{
 	ID: "resizable", Title: "Resizable", Category: "Layout", Summary: "返回精确面板几何的横向与纵向分隔器。",
 	paint: (*State).paintResizable,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "横向、纵向与禁用分隔器切换查看。", Height: 300},
 		{ID: "horizontal", Title: "横向分栏", Description: "捕获主指针拖动分隔器，激活仍可循环调用方持有的分栏比例。", Snippet: `bounds := stage.Rect()
 handle := tree.ID(page, "split")
 resizable := components.BeginResizable(canvas, theme, handle, bounds, fraction).
@@ -85,6 +84,7 @@ ui.Row().Height(200).Children(func() {
         ui.Text("Preview")
     })
 })`},
+		{ID: "overview", Title: "总览", Description: "横向、纵向与禁用分隔器切换查看。", Height: 300},
 	},
 }
 

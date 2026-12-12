@@ -14,7 +14,6 @@ var inputTagComponent = Component{
 		return editableField{ID: inputTagField, Initial: ""}, true
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "输入并添加、移除的标签集合。", Height: 360},
 		{ID: "default", Title: "输入多个值", Description: "控件只报告添加与删除，标签列表由页面持有；重复、空白与超出上限的值被拒绝并让输入框显示无效外观。", Snippet: `m.hosts = inputtag.New()
 m.hosts.View("Allowed hosts", m.allowed, inputtag.Spec{Placeholder: "Add a host"}).FillWidth()
 if value, ok := m.hosts.Added(); ok {
@@ -37,6 +36,7 @@ if value, ok := m.hosts.Added(); ok {
 if i, ok := m.hosts.Removed(); ok {
     m.allowed = slices.Delete(m.allowed, i, i+1)
 }`},
+		{ID: "overview", Title: "总览", Description: "输入并添加、移除的标签集合。", Height: 360},
 	},
 }
 

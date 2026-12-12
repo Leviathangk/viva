@@ -10,7 +10,6 @@ var questionnaireComponent = Component{
 	ID: "questionnaire", Title: "Questionnaire", Category: "Forms", Summary: "由调用方持有答案与导航状态的问卷题目。",
 	paint: (*State).paintQuestionnaire, initialize: (*State).initializeQuestionnaire,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "单选题与多选题切换查看。", Height: 360},
 		{ID: "single-choice", Title: "单选题", Description: "选择一个桌面渲染后端并继续。", Snippet: `choice := tree.Sub(page, tree.Name("choice"))
 q := components.BeginQuestionnaire(canvas, theme, bounds, components.QuestionnaireData{
     Progress: "Question 2 of 5", Title: "What should Viva optimize first?",
@@ -87,6 +86,7 @@ question.View("Questionnaire").FillWidth()`, PageSnippetZh: `question := questio
     Skip(m.skipID, "跳过", m.skip).
     Continue(m.nextID, "继续", m.next)
 question.View("问卷").FillWidth()`},
+		{ID: "overview", Title: "总览", Description: "单选题与多选题切换查看。", Height: 360},
 	},
 }
 

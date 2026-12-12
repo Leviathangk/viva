@@ -10,7 +10,6 @@ var colorSwatchComponent = Component{
 	ID: "color-swatch", Title: "Color Swatch", Category: "Forms", Summary: "带选中环、键盘焦点和禁用状态的颜色选择。",
 	paint: (*State).paintColorSwatch, key: (*State).keyColorSwatch,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "颜色选择与禁用选项。", Height: 280},
 		{ID: "palette", Title: "颜色选择", Description: "选择一种颜色，或恢复默认颜色。最后一个选项展示禁用状态。", Snippet: `swatch := components.BeginColorSwatch(canvas, theme, id, bounds, color).
 	    Label("Blue").Selected(selected == id).TabStop(selected == id)
 if swatch.Paint().Clicked() {
@@ -35,7 +34,9 @@ for index, color := range colors {
     if swatch.Clicked() {
         m.color = color
     }
-}`}},
+}`},
+		{ID: "overview", Title: "总览", Description: "颜色选择与禁用选项。", Height: 280},
+	},
 }
 
 var colorSwatchItems = tree.Sub(tree.Feature("color-swatch"), tree.Name("color"))

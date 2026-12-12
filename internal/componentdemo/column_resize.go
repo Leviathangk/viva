@@ -11,7 +11,6 @@ var columnResizeComponent = Component{
 	Summary: "拖动分隔线调整相邻两列宽度、双击让左列适配内容的列布局。",
 	paint:   (*State).paintColumnResize, pointer: (*State).pointerColumnResize, initialize: (*State).initializeColumnResize,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "可拖动分隔线调整列宽。", Height: 360},
 		{
 			ID: "file-list", Title: "文件列表", Description: "拖动分隔线移动它，或双击让左列适配其内容宽度。",
 			Snippet: `widths := []float32{260, 90, 140}
@@ -28,6 +27,7 @@ columnresize.View("File list", &m.columns).FillWidth().Height(180)
 ui.Text("Drag a divider to resize two columns; double-click it to fit the left one.").Muted()`, PageSnippetZh: `m.columns.Widths = m.columnWidths
 columnresize.View("文件列表", &m.columns).FillWidth().Height(180)
 ui.Text("拖动分隔线调整两列宽度；双击按内容自适应。").Muted()`},
+		{ID: "overview", Title: "总览", Description: "可拖动分隔线调整列宽。", Height: 360},
 	}}
 
 var (

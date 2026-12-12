@@ -12,7 +12,6 @@ var datePickerComponent = Component{
 	ID: "date-picker", Title: "Date Picker", Category: "Forms", Summary: "选择日期：按钮显示日期，点开月历选取，支持范围限制与键盘。",
 	Source: "ui/datepicker/datepicker.go", paint: (*State).paintDatePicker,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "选择日期与限制范围在一个窗口里。", Height: 400},
 		{ID: "default", Title: "选择日期", Description: "月历打开在已选日期（没有时是今天）；方向键移动，PageUp/PageDown 换月，回车选择。", Snippet: `m.due = datepicker.New().Placeholder("Pick a date")
 // in the page:
 m.due.View("Due date", &m.dueDate).Width(220)
@@ -39,6 +38,7 @@ if m.due.Changed() {
     Min(time.Now()).
     Max(time.Now().AddDate(0, 1, 0)).
     FirstWeekday(time.Monday)`},
+		{ID: "overview", Title: "总览", Description: "选择日期与限制范围在一个窗口里。", Height: 400},
 	},
 }
 

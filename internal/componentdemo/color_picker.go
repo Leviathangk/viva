@@ -14,7 +14,6 @@ var colorPickerComponent = Component{
 		s.picker = p
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "颜色选择与透明度切换查看。", Height: 480},
 		{ID: "default", Title: "选择颜色", Description: "拖动色相与饱和度/亮度，或输入 HEX。确认后应用，取消保留原色。", Height: 460, Snippet: `layout := components.BeginColorPicker(canvas, theme, trigger, components.ColorPickerOptions{
     IDs: ids, Value: draft, Hex: inputSnapshot, Open: open,
     Viewport: viewport, Layer: 3, Scope: scope,
@@ -42,7 +41,9 @@ if m.picker.Applied() {
 ui.ColorPicker(&m.picker, &m.color, "自定义颜色").ShowAlpha(true)
 if m.picker.Applied() {
     m.saved = m.color
-}`}},
+}`},
+		{ID: "overview", Title: "总览", Description: "颜色选择与透明度切换查看。", Height: 480},
+	},
 }
 
 // colorPickerDemoState is the page-first picker and the colors it writes.

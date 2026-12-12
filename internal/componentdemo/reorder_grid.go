@@ -38,7 +38,6 @@ var reorderGridComponent = Component{
 	},
 	paint: (*State).paintReorderGrid,
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "拖动排序的卡片网格。", Height: 320},
 		{
 			ID: "default", Title: "卡片排序",
 			Description: "调用方提供每个项目的位置与逻辑顺序；手柄负责拖动，方向键、Home / End 也可排序。",
@@ -73,7 +72,9 @@ grid.Draw = m.drawReorderGrid
 grid.Move = m.applyReorderMove
 grid.View("主机排序").FillWidth().Height(220)
 // Pointer、按键和滚轮回调是可选的观察者；重排输入始终由包装路由到 State。`,
-		}},
+		},
+		{ID: "overview", Title: "总览", Description: "拖动排序的卡片网格。", Height: 320},
+	},
 }
 
 func (state *State) paintReorderGrid(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

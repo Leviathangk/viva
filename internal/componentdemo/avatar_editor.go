@@ -27,7 +27,6 @@ var avatarEditorComponent = Component{
 		}
 	},
 	Examples: []Example{
-		{ID: "overview", Title: "总览", Description: "圆形裁切与自定义宽高比切换查看。", Height: 480},
 		{
 			ID: "avatar", Title: "嵌入圆形裁切表面", Height: 560,
 			Description: "组件只绘制预览与缩放控件；标题、弹窗和确认操作由调用方安排。",
@@ -91,6 +90,7 @@ sourceRegion := editor.Layout().Crop
 m.coverCrop = editor.State
 // sourceRegion 是源图片中被选中的区域。`,
 		},
+		{ID: "overview", Title: "总览", Description: "圆形裁切与自定义宽高比切换查看。", Height: 480},
 	},
 }
 
