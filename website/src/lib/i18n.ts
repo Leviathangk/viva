@@ -412,6 +412,15 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overview: ['Overview', 'The docked panes.'],
     default: ['Dock layout', 'Panels share the frame with explicit widths.'],
   } },
+  'reorder-grid': { summary: 'A card grid the reader reorders by dragging, or with the keyboard.', examples: {
+    overview: ['Overview', 'The draggable card grid.'],
+    default: ['Host order', 'Dragging a card swaps it with its target.'],
+  } },
+  'bubble': { summary: 'Chat messages from either side, with variants and a reaction line.', examples: {
+    overview: ['Overview', 'The conversation and the variant bubbles in one window.'],
+    default: ['Project discussion', 'Messages from both sides with a reaction line.'],
+    variants: ['Variants', 'Secondary, outline and destructive bubbles.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -624,6 +633,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     vertical: ["Vertical, dots and error", "Laid out vertically with dot markers; a current step that failed is shown in the danger color."],
   } },
   popconfirm: { summary: "A light confirmation next to a button: a question, an optional explanation and two answers.", examples: {
+    overview: ['Overview', 'The trigger and the inline confirmation.'],
     default: ["Confirm a delete", "The button opens the question; confirming or canceling closes it, and Esc or a click outside closes it without answering. An irreversible consequence should still use AlertDialog."],
   } },
 };

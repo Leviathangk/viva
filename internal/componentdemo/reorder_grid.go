@@ -37,26 +37,28 @@ var reorderGridComponent = Component{
 		state.reorderGrid = demo
 	},
 	paint: (*State).paintReorderGrid,
-	Examples: []Example{{
-		ID: "default", Title: "卡片排序",
-		Description: "调用方提供每个项目的位置与逻辑顺序；手柄负责拖动，方向键、Home / End 也可排序。",
-		Height:      320,
-		Snippet: "grid := components.BeginReorderGrid(canvas, theme, viewport, &dragState)\n" +
-			"for order, item := range items {\n" +
-			"    grid.Order(item.HandleID, item.Lane, order, item.Disabled)\n" +
-			"}\n" +
-			"for visibleIndex, item := range visibleItems {\n" +
-			"    order := visibleStart + visibleIndex\n" +
-			"    grid.Item(item.HandleID, item.Name, item.Lane, order, item.Bounds, item.Handle, item.Disabled)\n" +
-			"}\n" +
-			"grid.End()\n\n" +
-			"move, result := dragState.Pointer(event)\n" +
-			"if move.Valid() {\n" +
-			"    applyMove(move.From, move.To)\n" +
-			"}\n" +
-			"// Keyboard events use dragState.Key(event) in the same way.\n" +
-			"_ = result",
-		PageSnippet: `// m.reorderGrid is a reordergrid.Grid.
+	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "拖动排序的卡片网格。", Height: 320},
+		{
+			ID: "default", Title: "卡片排序",
+			Description: "调用方提供每个项目的位置与逻辑顺序；手柄负责拖动，方向键、Home / End 也可排序。",
+			Height:      320,
+			Snippet: "grid := components.BeginReorderGrid(canvas, theme, viewport, &dragState)\n" +
+				"for order, item := range items {\n" +
+				"    grid.Order(item.HandleID, item.Lane, order, item.Disabled)\n" +
+				"}\n" +
+				"for visibleIndex, item := range visibleItems {\n" +
+				"    order := visibleStart + visibleIndex\n" +
+				"    grid.Item(item.HandleID, item.Name, item.Lane, order, item.Bounds, item.Handle, item.Disabled)\n" +
+				"}\n" +
+				"grid.End()\n\n" +
+				"move, result := dragState.Pointer(event)\n" +
+				"if move.Valid() {\n" +
+				"    applyMove(move.From, move.To)\n" +
+				"}\n" +
+				"// Keyboard events use dragState.Key(event) in the same way.\n" +
+				"_ = result",
+			PageSnippet: `// m.reorderGrid is a reordergrid.Grid.
 grid := m.reorderGrid
 grid.HandleHitSlop = 8
 grid.Draw = m.drawReorderGrid
@@ -64,14 +66,14 @@ grid.Move = m.applyReorderMove
 grid.View("Host order").FillWidth().Height(220)
 // Pointer, key and wheel callbacks are optional observers; the wrapper routes
 // reorder input to State either way.`,
-		PageSnippetZh: `// m.reorderGrid 是 reordergrid.Grid。
+			PageSnippetZh: `// m.reorderGrid 是 reordergrid.Grid。
 grid := m.reorderGrid
 grid.HandleHitSlop = 8
 grid.Draw = m.drawReorderGrid
 grid.Move = m.applyReorderMove
 grid.View("主机排序").FillWidth().Height(220)
 // Pointer、按键和滚轮回调是可选的观察者；重排输入始终由包装路由到 State。`,
-	}},
+		}},
 }
 
 func (state *State) paintReorderGrid(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

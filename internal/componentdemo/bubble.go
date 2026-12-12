@@ -45,6 +45,7 @@ ui.Bubble("Got it. I will check the narrow window layout first.", ui.BubbleOutli
 ui.Bubble("Release blocked: the signing configuration is missing.", ui.BubbleDestructive).Self(ui.Start)`, PageSnippetZh: `ui.Bubble("构建已完成，可以开始验收。", ui.BubbleSecondary).Self(ui.Start)
 ui.Bubble("收到，我先检查窄窗口布局。", ui.BubbleOutline).Self(ui.End)
 ui.Bubble("发布被阻止：签名配置缺失。", ui.BubbleDestructive).Self(ui.Start)`},
+		{ID: "overview", Title: "总览", Description: "对话与变体气泡在一个窗口里。", Height: 560},
 	},
 }
 
@@ -54,6 +55,10 @@ var (
 )
 
 func (state *State) paintBubble(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintBubbleOverview(canvas, theme, size)
+		return
+	}
 	variants := state.exampleID == "variants"
 	state.drawPage(canvas, theme, size, 560, state.Text("Bubble · 项目讨论", "Bubble · Project discussion"), func() {
 		if variants {
@@ -72,5 +77,31 @@ func (state *State) paintBubble(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 			Hit(bubbleReaction, reaction).Clicked() {
 			state.flags ^= 1
 		}
+	})
+}
+
+// paintBubbleOverview draws the conversation and the variant bubbles in one
+// window.
+func (state *State) paintBubbleOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Bubble · 项目讨论", "Bubble · Project discussion"), func() {
+		section(state.Text("对话", "Conversation"))
+		ui.Bubble(state.Text("预览已更新，能看到新状态吗？", "The preview is updated — can you see the new state?"), ui.BubbleSecondary).Self(ui.Start)
+		ui.Bubble(state.Text("可以，亮暗主题下都很清晰。", "Yes, it reads clearly in light and dark."), ui.BubbleTinted).Self(ui.End)
+		reaction := "👍 4"
+		if state.flags&1 != 0 {
+			reaction = "👍 5"
+		}
+		if ui.Text(reaction).Self(ui.End).FontSize(theme.Metrics.FontSizeS).Muted().
+			Hit(bubbleReaction, reaction).Clicked() {
+			state.flags ^= 1
+		}
+
+		section(state.Text("变体", "Variants"))
+		ui.Bubble(state.Text("构建已完成，可以开始验收。", "The build is done — ready for review."), ui.BubbleSecondary).Self(ui.Start)
+		ui.Bubble(state.Text("收到，我先检查窄窗口布局。", "Got it. I will check the narrow window layout first."), ui.BubbleOutline).Self(ui.End)
+		ui.Bubble(state.Text("发布被阻止：签名配置缺失。", "Release blocked: the signing configuration is missing."), ui.BubbleDestructive).Self(ui.Start)
 	})
 }
