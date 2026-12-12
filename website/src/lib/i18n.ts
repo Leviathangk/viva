@@ -466,6 +466,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     right: ['Right panel', 'Opens from the right with the standard close.'],
     bottom: ['Bottom panel', 'The same API on the bottom edge.'],
   } },
+  'drawer': { summary: 'A modal surface that enters from a viewport edge with explicit close semantics.', examples: {
+    overview: ['Overview', 'Bottom, side and disabled drawers behind one toggle row.'],
+    default: ['Bottom drawer', 'The body and footer slots.'],
+    sides: ['Side drawer', 'The same modal contract on the right edge.'],
+    disabled: ['Disabled drawer', 'Structure stays, interaction is off.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -508,6 +514,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     states: ['Disabled and read-only', 'Fixed examples never expose an editor to the native provider.'],
   } },
   dialog: { summary: 'Open, confirm and dismiss with a real modal focus scope.', examples: {
+    overview: ['Overview', 'Open, confirm and destructive dialogs behind one toggle row.'],
     default: ['Open a dialog', 'Open from the trigger; confirm, cancel, close or press Escape to dismiss.'],
     confirm: ['Confirmation', 'Starts open. Tab remains in the dialog; reopen it after closing.'],
     destructive: ['Destructive action', 'Only updates local demo state. No files or other data are deleted.'],

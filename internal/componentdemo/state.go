@@ -136,6 +136,8 @@ type State struct {
 	avatarEditor *avatarEditorDemoState
 	buttonGroup  *buttongroup.Group
 	dialog       dialogState
+	dialogMode   string
+	drawerMode   string
 	slider       sliderDemoState
 	picker       *colorPickerDemoState
 	// chart keeps the hover and label caches of the chart examples.

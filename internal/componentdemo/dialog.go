@@ -9,6 +9,7 @@ var dialogComponent = Component{
 	ID: "dialog", Title: "Dialog", Category: "Overlays", Summary: "真实开关、确认与取消，以及模态焦点约束。",
 	paint: (*State).paintDialog, initialize: (*State).initDialog,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "打开、确认与危险操作弹窗切换查看。", Height: 360},
 		{ID: "default", Title: "打开弹窗", Description: "从按钮打开；确认、取消、关闭与 Escape 均可结束弹窗。", Snippet: `if open {
     d := ui.Dialog(ui.DialogSpec{
         Title: "Save changes?", Description: "This updates the local example state.",
@@ -178,7 +179,39 @@ type dialogState struct {
 }
 
 func (state *State) initDialog() {
+	state.dialogMode = state.exampleID
 	state.dialog.open = state.exampleID != "default"
+}
+
+var dialogMode = tree.Sub(tree.Feature("dialog"), tree.Name("mode"))
+
+var dialogModes = [3]string{"default", "confirm", "destructive"}
+
+func dialogModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(dialogModes) {
+		return dialogModes[0]
+	}
+	return dialogModes[index]
+}
+
+func (state *State) paintDialogControls() {
+	labels := [3][2]string{{"打开", "Open"}, {"确认", "Confirm"}, {"危险", "Destructive"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range dialogModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(dialogMode.At(index), label)
+			if dialogModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+				state.dialogMode = mode
+			}
+		}
+	})
 }
 
 func (state *State) closeDialog(result string) {
@@ -187,11 +220,19 @@ func (state *State) closeDialog(result string) {
 }
 
 func (state *State) paintDialog(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	if overview {
+		state.dialogMode = dialogModeAt(state.values[1])
+	}
 	result := state.dialog.result
 	if result == "" {
 		result = state.Text("等待操作 · Confirm / Cancel", "Awaiting action · Confirm / Cancel")
 	}
 	state.drawPage(canvas, theme, size, 480, state.Text("Dialog · 模态操作", "Dialog · Modal actions"), func() {
+		if overview {
+			state.paintDialogControls()
+			state.dialogMode = dialogModeAt(state.values[1])
+		}
 		if ui.Button("Open dialog").Hit(dialogOpen, "Open dialog").Outline().Self(ui.Start).Clicked() {
 			state.dialog.open = true
 		}
@@ -200,7 +241,7 @@ func (state *State) paintDialog(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 			return
 		}
 		title, description := state.Text("保存更改？", "Save changes?"), state.Text("确认后更新本地示例状态。", "Confirm to update the local example state.")
-		if state.exampleID == "destructive" {
+		if state.dialogMode == "destructive" {
 			title, description = state.Text("移除草稿？", "Remove draft?"), state.Text("仅作演示，不会删除数据。", "Demo only; no data is deleted.")
 		}
 		// No DismissID: a press on the scrim does nothing, so the empty margin of
@@ -234,7 +275,7 @@ func (state *State) declareDialogFooter() {
 		state.closeDialog(state.Text("已取消 · 未应用更改", "Canceled · No changes applied"))
 	}
 	confirm := ui.Button("Confirm").Hit(dialogConfirm, "Confirm")
-	if state.exampleID == "destructive" {
+	if state.dialogMode == "destructive" {
 		confirm.Danger()
 	}
 	if confirm.Clicked() {

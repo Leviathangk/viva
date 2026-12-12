@@ -9,6 +9,7 @@ var drawerComponent = Component{
 	ID: "drawer", Title: "Drawer", Category: "Overlays", Summary: "从视口边缘进入的模态表面与显式关闭语义。",
 	paint: (*State).paintDrawer, initialize: (*State).initializeDrawer,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "底部、侧边与禁用抽屉切换查看。", Height: 320},
 		{ID: "default", Title: "底部抽屉", Description: "生产 Drawer 暴露正文和页脚槽。", Snippet: `drawer := components.BeginDrawer(canvas, theme, viewport, components.DrawerOptions{
     Layer: 2, Scope: scope, CloseID: closeID,
     Side: components.DrawerBottom, ContentExtent: min(248, size.Height*0.72),
@@ -126,8 +127,49 @@ var (
 
 func (state *State) initializeDrawer() { state.flags |= 1 }
 
+var drawerMode = tree.Sub(tree.Feature("drawer"), tree.Name("mode"))
+
+var drawerModes = [3]string{"default", "sides", "disabled"}
+
+func drawerModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(drawerModes) {
+		return drawerModes[0]
+	}
+	return drawerModes[index]
+}
+
+func (state *State) paintDrawerControls() {
+	labels := [3][2]string{{"底部", "Bottom"}, {"侧边", "Sides"}, {"禁用", "Disabled"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range drawerModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(drawerMode.At(index), label)
+			if drawerModeAt(state.values[1]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[1] = int32(index)
+				state.drawerMode = mode
+			}
+		}
+	})
+}
+
 func (state *State) paintDrawer(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	if overview {
+		state.drawerMode = drawerModeAt(state.values[1])
+	} else {
+		state.drawerMode = state.exampleID
+	}
 	state.drawPage(canvas, theme, size, 480, state.Text("Drawer · 边缘模态", "Drawer · Edge modal"), func() {
+		if overview {
+			state.paintDrawerControls()
+			state.drawerMode = drawerModeAt(state.values[1])
+		}
 		// The drawer's open state lives on the page; the demo's flag mirrors it so
 		// the surrounding state stays inspectable.
 		open := ui.State[bool]("open")
@@ -138,7 +180,7 @@ func (state *State) paintDrawer(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 		}
 		if !*open {
 			label := state.Text("打开抽屉", "Open drawer")
-			if state.exampleID == "disabled" {
+			if state.drawerMode == "disabled" {
 				ui.Button(label).Self(ui.Start).Hit(drawerOpen, label).Disabled(true)
 			} else if ui.Button(label).Self(ui.Start).Hit(drawerOpen, label).Clicked() {
 				*open = true
@@ -149,7 +191,7 @@ func (state *State) paintDrawer(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 			Description: state.Text("立即生效。", "Applies immediately."),
 		}
 		title := state.Text("工作区设置", "Workspace settings")
-		switch state.exampleID {
+		switch state.drawerMode {
 		case "default":
 			spec.Swipe = true
 		case "sides":
@@ -182,7 +224,7 @@ func (state *State) declareDrawerBody() {
 func (state *State) declareDrawerFooter(open *bool) func() {
 	save := func() {
 		label := state.Text("保存更改", "Save changes")
-		if state.exampleID == "disabled" {
+		if state.drawerMode == "disabled" {
 			ui.Button(label).Hit(drawerSave, label).Disabled(true)
 			return
 		}
