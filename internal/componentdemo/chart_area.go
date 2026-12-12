@@ -424,6 +424,7 @@ m.bars.Chart = chart.BarChart{
     Label: "堆叠月访问量", Version: 1,
 }
 chart.Bar("堆叠月访问量", &m.bars).Height(280)`},
+		{ID: "overview", Title: "总览", Description: "分组与堆叠柱状图在一个窗口里。", Height: 700},
 	},
 }
 
@@ -491,12 +492,14 @@ m.cpu.Chart = chart.AreaChart{
     Label: "CPU 采样", Version: 1,
 }
 chart.View("CPU 采样", &m.cpu).Height(280)`},
+		{ID: "overview", Title: "总览", Description: "十万点降采样后的曲线。", Height: 380},
 	},
 }
 
 var (
-	chartDemoUI   = tree.Feature("chart-demo")
-	chartDemoPlot = tree.ID(chartDemoUI, "plot")
+	chartDemoUI    = tree.Feature("chart-demo")
+	chartDemoPlot  = tree.ID(chartDemoUI, "plot")
+	chartDemoPlot2 = tree.ID(chartDemoUI, "plot-2")
 )
 
 // The months and visitor counts of shadcn's area chart examples.
@@ -523,6 +526,8 @@ type chartDemoState struct {
 	series [2]components.ChartSeries
 	values [2][]float32
 	// The generic Chart example's container and its caller-owned geometry.
+	chart2     components.ChartState
+	plot2      components.ChartPlot
 	container  chart.Container
 	container2 chart.Container
 	tooltip    chart.Tooltip
@@ -665,6 +670,10 @@ func (state *State) paintChartArea(canvas *gfx.Canvas, theme gfx.Theme, size gfx
 
 func (state *State) paintChartBar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := state.chart
+	if state.exampleID == "overview" {
+		state.paintChartBarOverview(canvas, theme, size, demo)
+		return
+	}
 	demo.fill(theme, state.english)
 	bars := components.BarChart{
 		Series: demo.series[:], Values: demo.values[:],
@@ -703,13 +712,17 @@ func (state *State) pointerChart(event gfx.PointerEvent) gfx.EventResult {
 	if demo == nil || (event.Kind != gfx.PointerMove && event.Kind != gfx.PointerExit) {
 		return gfx.EventResult{}
 	}
-	previous, wasActive := demo.chart.Index()
-	if event.Kind == gfx.PointerExit || event.Target != chartDemoPlot {
+	plot, chart := &demo.plot, &demo.chart
+	if event.Target == chartDemoPlot2 {
+		plot, chart = &demo.plot2, &demo.chart2
+	}
+	previous, wasActive := chart.Index()
+	if event.Kind == gfx.PointerExit || (event.Target != chartDemoPlot && event.Target != chartDemoPlot2) {
 		demo.chart.Clear()
 		return gfx.EventResult{Handled: wasActive, Repaint: wasActive}
 	}
-	index := demo.plot.IndexAt(event.X)
-	demo.chart.Hover(index)
+	index := plot.IndexAt(event.X)
+	chart.Hover(index)
 	changed := !wasActive || previous != index
 	return gfx.EventResult{Handled: true, Repaint: changed}
 }
@@ -729,4 +742,45 @@ func (state *State) keyChart(event gfx.KeyEvent) gfx.EventResult {
 	}
 	demo.chart.Hover(next)
 	return gfx.EventResult{Handled: true, Repaint: next != index}
+}
+
+// paintChartBarOverview draws the grouped and the stacked bar chart in one
+// window; each card keeps its own chart and plot state.
+func (state *State) paintChartBarOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *chartDemoState) {
+	demo.fill(theme, state.english)
+	build := func(stack bool) components.BarChart {
+		bars := components.BarChart{
+			Series: demo.series[:], Values: demo.values[:],
+			XAxis: components.ChartAxis{Format: state.chartMonthFormat()}, Grid: components.ChartGridHorizontal,
+			Legend: components.ChartLegendBottom, Label: state.Text("月访问量柱状图", "Monthly visitors bar chart"),
+			Version: 1,
+		}
+		if stack {
+			bars.Stack = components.ChartStackStacked
+		}
+		return bars
+	}
+	grouped, stacked := build(false), build(true)
+	var first, second ui.Box
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 640, state.Text("柱状图 · 月访问量", "Bar chart · Monthly visitors"), func() {
+		section(state.Text("分组", "Grouped"))
+		first = ui.Slot().FillWidth().Height(280)
+		section(state.Text("堆叠", "Stacked"))
+		second = ui.Slot().FillWidth().Height(280)
+	})
+	paintChartCard(canvas, theme, first.Rect(), func(bounds gfx.Rect) {
+		demo.plot = components.PaintBarChart(canvas, theme, bounds, chartDemoPlot, grouped, &demo.chart)
+	})
+	paintChartCard(canvas, theme, second.Rect(), func(bounds gfx.Rect) {
+		demo.plot2 = components.PaintBarChart(canvas, theme, bounds, chartDemoPlot2, stacked, &demo.chart2)
+	})
+}
+
+// paintChartCard paints the card surface a chart sits on and the plot inside it.
+func paintChartCard(canvas *gfx.Canvas, theme gfx.Theme, bounds gfx.Rect, paint func(bounds gfx.Rect)) {
+	components.PaintCard(canvas, theme, bounds, components.CardOptions{Size: components.CardSizeSmall})
+	paint(gfx.Rect{X: bounds.X + 16, Y: bounds.Y + 14, Width: bounds.Width - 32, Height: bounds.Height - 28})
 }

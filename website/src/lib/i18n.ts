@@ -271,6 +271,15 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Single metric', 'The value, the trend, the period and the icon.'],
     trends: ['Trend comparison', 'An improving trend beside a regressing one.'],
   } },
+  'chart-bar': { summary: 'Grouped and stacked bars that share the area chart’s axes and hover model.', examples: {
+    overview: ['Overview', 'Grouped and stacked bars in one window.'],
+    default: ['Grouped bars', 'One bar per series, side by side.'],
+    stacked: ['Stacked bars', 'The series sum into one column per category.'],
+  } },
+  'chart-downsample': { summary: 'Reduce a hundred thousand points to the pixel budget before drawing.', examples: {
+    overview: ['Overview', 'The reduced CPU history curve.'],
+    default: ['Largest-triangle reduction', 'Keep the bucket edges and the prominent points.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
