@@ -249,6 +249,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     disabled: ['Disabled', 'A disabled button keeps its label and accessibility semantics, is skipped by Tab and cannot activate.'],
   } },
   badge: { summary: 'Status labels that size naturally to their content.', examples: {
+    overview: ['Overview', 'Content width, every variant and the long labels in one window.'],
     default: ['Content-sized', 'Short labels measure their own width instead of filling a column.'],
     variants: ['Six variants', 'Default, secondary, destructive, outline, ghost and link presentations.'],
     'long-text': ['Long labels', 'Mixed Chinese and English labels wrap to the next row when needed.'],
@@ -298,6 +299,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     bordered: ["Bordered", "A table look with tinted label cells; Vertical puts each label above its value."],
   } },
   tag: { summary: "Short labels with status colors, an outline, three sizes, a close button and a toggle form.", examples: {
+    overview: ['Overview', 'Status, closable, checkable and the three sizes in one window.'],
     default: ["Status and outline", "Default, success, warning and danger share ui.Status; Outlined draws only the border."],
     interactive: ["Closable and checkable", "The close button removes a tag; a checkable tag is a switch whose state the page keeps."],
     sizes: ["Sizes", "Small, Default and Large; the icon and the close button scale with them."],

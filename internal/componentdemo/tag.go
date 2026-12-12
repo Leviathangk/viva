@@ -58,6 +58,7 @@ if result.Toggled {
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`, PageSnippet: `tag.View("small", tag.Spec{Size: tag.Small, Closable: true})
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`, PageSnippetZh: `tag.View("small", tag.Spec{Size: tag.Small, Closable: true})
 tag.View("large", tag.Spec{Size: tag.Large, Closable: true})`},
+		{ID: "overview", Title: "总览", Description: "状态、可关闭、可勾选与三种尺寸在一个窗口里。", Height: 640},
 	},
 }
 
@@ -79,6 +80,10 @@ func tagDemoFor(state *State) *tagDemo {
 
 func (state *State) paintTag(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	demo := tagDemoFor(state)
+	if state.exampleID == "overview" {
+		state.paintTagOverview(canvas, theme, size, demo)
+		return
+	}
 	state.drawPage(canvas, theme, size, 560, state.Text("Tag · 标签", "Tag"), func() {
 		remove := state.Text("移除", "Remove")
 		row := func(children func()) { ui.Row().Gap(8).Items(ui.Center).Children(children) }
@@ -129,5 +134,64 @@ func (state *State) paintTag(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size)
 				tag.View(state.Text("成功描边", "success"), tag.Spec{Outlined: true, Status: ui.StatusSuccess})
 			})
 		}
+	})
+}
+
+// paintTagOverview draws every Tag section in one window: the status colours,
+// the closable and checkable tags, and the three sizes.
+func (state *State) paintTagOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size, demo *tagDemo) {
+	remove := state.Text("移除", "Remove")
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	row := func(children func()) { ui.Row().Gap(8).Items(ui.Center).Children(children) }
+	state.drawPage(canvas, theme, size, 560, state.Text("Tag · 标签", "Tag"), func() {
+		section(state.Text("状态与描边", "Status and outline"))
+		row(func() {
+			ui.KeyInt(0)
+			tag.View(state.Text("默认", "default"), tag.Spec{})
+			ui.KeyInt(1)
+			tag.View(state.Text("成功", "success"), tag.Spec{Status: ui.StatusSuccess})
+			ui.KeyInt(2)
+			tag.View(state.Text("警告", "warning"), tag.Spec{Status: ui.StatusWarning})
+			ui.KeyInt(3)
+			tag.View(state.Text("危险", "danger"), tag.Spec{Status: ui.StatusDanger})
+		})
+		row(func() {
+			ui.KeyInt(4)
+			tag.View(state.Text("描边", "outlined"), tag.Spec{Outlined: true})
+			ui.KeyInt(5)
+			tag.View(state.Text("成功描边", "success"), tag.Spec{Outlined: true, Status: ui.StatusSuccess})
+		})
+
+		section(state.Text("可关闭与可勾选", "Closable and checkable"))
+		row(func() {
+			for i := 0; i < len(demo.names); i++ {
+				ui.Key(demo.names[i])
+				if tag.View(demo.names[i], tag.Spec{Closable: true, CloseLabel: remove}).Closed {
+					demo.names = append(demo.names[:i], demo.names[i+1:]...)
+					i--
+				}
+			}
+			if len(demo.names) == 0 {
+				ui.Text(state.Text("标签已全部移除", "Every tag was removed")).Muted()
+			}
+		})
+		row(func() {
+			ui.KeyInt(100)
+			if tag.View(state.Text("生产环境", "production"), tag.Spec{Checkable: true, Checked: demo.production}).Toggled {
+				demo.production = !demo.production
+			}
+		})
+
+		section(state.Text("尺寸", "Sizes"))
+		row(func() {
+			ui.KeyInt(200)
+			tag.View("small", tag.Spec{Size: tag.Small, Closable: true, CloseLabel: remove})
+			ui.KeyInt(201)
+			tag.View("default", tag.Spec{Closable: true, CloseLabel: remove})
+			ui.KeyInt(202)
+			tag.View("large", tag.Spec{Size: tag.Large, Closable: true, CloseLabel: remove})
+		})
 	})
 }

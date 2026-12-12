@@ -103,10 +103,15 @@ for index, label := range labels {
     ui.Badge("这是一条长中文状态标签").Outline()
     ui.Badge("Viva 原生组件 · 已发布")
 })`},
+		{ID: "overview", Title: "总览", Description: "自然宽度、全部变体与长标签在一个窗口里。", Height: 420},
 	},
 }
 
 func (state *State) paintBadge(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintBadgeOverview(canvas, theme, size)
+		return
+	}
 	labels := []string{"New", "99+", state.Text("已发布", "Published")}
 	variants := []components.BadgeVariant{components.BadgeDefault, components.BadgeSecondary, components.BadgeOutline}
 	switch state.exampleID {
@@ -146,5 +151,40 @@ func (state *State) paintBadge(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Siz
 			ui.Text(state.Text("仅展示状态，不声明点击区域。", "Display only; no click target is declared.")).
 				FontSize(theme.Metrics.FontSizeS).Muted()
 		}
+	})
+}
+
+// paintBadgeOverview draws the badge's three treatments in one window: the
+// content-sized row, every variant, and the long mixed-language labels.
+func (state *State) paintBadgeOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Badge · 内容决定宽度", "Badge · Width follows content"), func() {
+		section(state.Text("自然宽度", "Content width"))
+		ui.Flow().Gap(12).Children(func() {
+			ui.Badge("New")
+			ui.Badge("99+").Secondary()
+			ui.Badge(state.Text("已发布", "Published")).Outline()
+		})
+
+		section(state.Text("变体", "Variants"))
+		ui.Flow().Gap(12).Children(func() {
+			ui.Badge("Default")
+			ui.Badge("Secondary").Secondary()
+			ui.Badge("Danger").Danger()
+			ui.Badge("Outline").Outline()
+			ui.Badge("Ghost").Ghost()
+			ui.Badge("Link").Link()
+		})
+
+		section(state.Text("长标签", "Long labels"))
+		ui.Flow().Gap(12).Children(func() {
+			ui.Badge(state.Text("审核中", "In review")).Secondary()
+			ui.Badge(state.Text("这是一条长中文状态标签", "This is a long status label")).Outline()
+			ui.Badge(state.Text("Viva 原生组件 · 已发布", "Viva native component · Published"))
+		})
+		ui.Text(state.Text("仅展示状态，不声明点击区域。", "Display only; no click target is declared.")).
+			FontSize(theme.Metrics.FontSizeS).Muted()
 	})
 }
