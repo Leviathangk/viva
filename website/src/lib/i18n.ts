@@ -374,6 +374,12 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     'panel-icon-right': ['Icon right', 'The triangle sits at the end of the header row.'],
     'panel-no-icon': ['No icon', 'A header without its triangle.'],
   } },
+  tooltip: { summary: 'A synchronous overlay whose open policy and delay the caller owns.', examples: {
+    overview: ['Overview', 'The hover tip, the four sides and the clamped trigger in one window.'],
+    default: ['Hover tip','Hovering or clicking the trigger opens the tip above it.'],
+    sides: ['Four sides','Top, right, bottom and left in one window.'],
+    clamped: ['Viewport clamping','An edge trigger keeps its tip inside the window.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
