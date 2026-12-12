@@ -291,6 +291,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     expanded: ['Percent stacked', 'Every x normalises to 100%.'],
     interactive: ['Hover and keyboard', 'Pointer or arrow keys move the hovered point; the tooltip flips at the edges.'],
   } },
+  'carousel': { summary: 'A clipped viewport whose index and offset the application owns.', examples: {
+    overview: ['Overview', 'The horizontal and vertical carousels in one window.'],
+    horizontal: ['Horizontal carousel', 'Previous and next change the caller index.'],
+    vertical: ['Vertical carousel', 'The same geometry on a vertical axis.'],
+  } },
+  'calendar': { summary: 'A seven-column month grid whose snapshot and selection the app owns.', examples: {
+    overview: ['Overview', 'The single-day and the range calendar in one window.'],
+    month: ['Single day', 'Month navigation, today, outside days and the selected day.'],
+    range: ['Date range', 'Start, middle and end of a three-day range.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

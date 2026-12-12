@@ -123,13 +123,16 @@ cal := &calendar.State{Options: calendar.Options{
     PreviousLabel: "上个月", NextLabel: "下个月",
 }}
 calendar.View("日历", cal).FillWidth().MaxWidth(360)`},
+		{ID: "overview", Title: "总览", Description: "单日选择与日期范围在一个窗口里。", Height: 840},
 	},
 }
 
 var (
-	calendarUI       = tree.Feature("calendar")
-	calendarPrevious = tree.ID(calendarUI, "previous")
-	calendarNext     = tree.ID(calendarUI, "next")
+	calendarUI        = tree.Feature("calendar")
+	calendarPrevious  = tree.ID(calendarUI, "previous")
+	calendarPrevious2 = tree.ID(calendarUI, "previous-2")
+	calendarNext      = tree.ID(calendarUI, "next")
+	calendarNext2     = tree.ID(calendarUI, "next-2")
 	// calendarDay's item i is the i-th cell of the month grid.
 	calendarDay = tree.Sub(calendarUI, tree.Name("day"))
 )
@@ -193,7 +196,8 @@ func newCalendarRangeDays(month [35]components.CalendarDay) [35]components.Calen
 // are made once and point at this value, so it is kept beside the State rather
 // than rebuilt in each paint.
 type calendarDemo struct {
-	view calendar.State
+	view  calendar.State
+	view2 calendar.State
 }
 
 // calendarDemos is keyed by State because the constrained demo model has no
@@ -214,6 +218,10 @@ func calendarDemoFor(state *State) *calendarDemo {
 }
 
 func (state *State) paintCalendar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintCalendarOverview(canvas, theme, size)
+		return
+	}
 	monthTitle := state.Text("2026 年 10 月", "October 2026")
 	if state.values[0] < 0 {
 		monthTitle = state.Text("2026 年 9 月", "September 2026")
@@ -250,6 +258,58 @@ func (state *State) paintCalendar(canvas *gfx.Canvas, theme gfx.Theme, size gfx.
 	if demo.view.Clicked(calendarPrevious) {
 		state.values[0] = -1
 	} else if demo.view.Clicked(calendarNext) {
+		state.values[0] = 1
+	}
+}
+
+// paintCalendarOverview draws the single-day and the range calendar in one
+// window; each keeps its own view and its own previous/next ids.
+func (state *State) paintCalendarOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	monthTitle := state.Text("2026 年 10 月", "October 2026")
+	if state.values[0] < 0 {
+		monthTitle = state.Text("2026 年 9 月", "September 2026")
+	} else if state.values[0] > 0 {
+		monthTitle = state.Text("2026 年 11 月", "November 2026")
+	}
+	var weekdays [7]string
+	for index, label := range calendarWeekdays {
+		weekdays[index] = state.Text(label, calendarWeekdaysEnglish[index])
+	}
+	demo := calendarDemoFor(state)
+	monthDays := calendarMonthDays[:]
+	rangeDays := calendarRangeDays[:]
+	if state.english {
+		monthDays = calendarEnglishMonthDays[:]
+		rangeDays = calendarEnglishRangeDays[:]
+	}
+	options := calendar.Options{
+		MonthTitle: monthTitle, Weekdays: weekdays, Days: monthDays,
+		NextLabel: state.Text("下个月", "Next month"),
+	}
+	demo.view.Options = options
+	demo.view.Options.PreviousID, demo.view.Options.NextID = calendarPrevious, calendarNext
+	demo.view.Options.PreviousLabel = state.Text("上个月", "Previous month")
+	rangeOptions := options
+	rangeOptions.Days = rangeDays
+	rangeOptions.PreviousID, rangeOptions.NextID = calendarPrevious2, calendarNext2
+	rangeOptions.PreviousLabel = options.PreviousLabel
+	demo.view2.Options = rangeOptions
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawStage(canvas, theme, size, func() {
+		ui.Column().Fill().Pad(18).Items(ui.Center).Children(func() {
+			section(state.Text("单日选择", "Single day"))
+			calendar.View(state.Text("日历", "Calendar"), &demo.view).
+				FillWidth().MaxWidth(360).Height(300)
+			section(state.Text("日期范围", "Date range"))
+			calendar.View(state.Text("日历 · 范围", "Calendar · range"), &demo.view2).
+				FillWidth().MaxWidth(360).Height(300)
+		})
+	})
+	if demo.view.Clicked(calendarPrevious) || demo.view2.Clicked(calendarPrevious2) {
+		state.values[0] = -1
+	} else if demo.view.Clicked(calendarNext) || demo.view2.Clicked(calendarNext2) {
 		state.values[0] = 1
 	}
 }
