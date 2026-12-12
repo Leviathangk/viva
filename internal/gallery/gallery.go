@@ -110,6 +110,18 @@ type liveExample struct {
 }
 
 // New returns a gallery in its default desktop-light appearance.
+// Open opens the component page with that id, for a host that deep links into
+// the gallery. It reports whether the catalog has such a component.
+func (state *State) Open(componentID string) bool {
+	for index, component := range catalog {
+		if component.ID == componentID {
+			state.openPage(index + 1)
+			return true
+		}
+	}
+	return false
+}
+
 func New() *State {
 	return &State{lightMode: true}
 }
