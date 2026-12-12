@@ -679,6 +679,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     failure: ["Failure and warning", "Danger and warning follow the same ui.Status."],
   } },
   'date-picker': { summary: "Choose a date: a button shows it and opens a calendar, with a range limit and keyboard support.", examples: {
+    overview: ['Overview', 'A free date and the limited range in one window.'],
     default: ["Choose a date", "The calendar opens on the chosen date, or today; arrow keys move, PageUp and PageDown change the month, Enter chooses."],
     range: ["Limited range", "Dates outside Min and Max are dimmed and cannot be chosen; FirstWeekday sets the first day of the week."],
   } },
@@ -701,6 +702,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ["Slider with marks", "Marks draws a dot on the track for each value and puts its text below; a horizontal slider with text grows taller to make room."],
   } },
   'time-picker': { summary: "Choose a time: hour and minute columns, optionally seconds, taking effect at once on click or arrow keys.", examples: {
+    overview: ['Overview', 'Time and the seconds form in one window.'],
     default: ["Choose a time", "The wheel scrolls a column and a click chooses a number; Up and Down change the current column, Left and Right switch columns, Enter closes."],
     seconds: ["With seconds", "Seconds adds a column; SecondStep limits the step of the seconds."],
   } },
