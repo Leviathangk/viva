@@ -223,6 +223,9 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
   'button-group': { summary: 'Related actions that share one border, horizontally or vertically.', examples: {
     overview: ['Overview', 'Horizontal, vertical, disabled and mixed-variant groups in one window.'],
   } },
+  'radio-group': { summary: 'A single choice the caller keeps, laid out vertically or horizontally.', examples: {
+    overview: ['Overview', 'Vertical, horizontal, invalid and disabled groups in one window.'],
+  } },
   'toggle-group': { summary: 'Stable groups with single or multiple selection.', examples: {
     overview: ['Overview', 'Single, multiple and vertical disabled groups in one window.'],
   } },
