@@ -47,6 +47,10 @@ type TreeState struct {
 	// SelectedColor paints the selected row's background instead of the theme's
 	// Accent. Zero keeps the theme's.
 	SelectedColor gfx.Color
+	// SelectedForeground inks the selected row's disclosure instead of the theme's
+	// MutedForeground, for a SelectedColor too light to read that ink on. Zero keeps
+	// the theme's; rows that are not selected keep it either way.
+	SelectedForeground gfx.Color
 	// RowBackground optionally supplies a full-width wash painted behind row i
 	// (underneath indentation, disclosure arrow, hover and selection highlight)
 	// so consecutive rows with the same tint form a continuous band. Zero paints

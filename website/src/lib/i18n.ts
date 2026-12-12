@@ -271,6 +271,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Single metric', 'The value, the trend, the period and the icon.'],
     trends: ['Trend comparison', 'An improving trend beside a regressing one.'],
   } },
+  chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
+    overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
+    bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
+    tooltip: ['Tooltip', 'The same series metadata feeds a production tooltip.'],
+  } },
   kbd: { summary: 'Keycaps and shortcut combinations that measure their own content.', examples: {
     overview: ['Overview', 'The shortcut and the common keys in one window.'],
     default: ['Shortcut', 'A production KbdGroup joins the keys of one platform shortcut.'],

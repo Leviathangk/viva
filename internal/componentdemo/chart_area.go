@@ -523,10 +523,12 @@ type chartDemoState struct {
 	series [2]components.ChartSeries
 	values [2][]float32
 	// The generic Chart example's container and its caller-owned geometry.
-	container chart.Container
-	tooltip   chart.Tooltip
-	rows      [2]chart.TooltipRow
-	heights   [8]float32
+	container  chart.Container
+	container2 chart.Container
+	tooltip    chart.Tooltip
+	tooltip2   chart.Tooltip
+	rows       [2]chart.TooltipRow
+	heights    [8]float32
 }
 
 func (state *State) initializeChart() {
@@ -540,6 +542,9 @@ func (state *State) initializeChart() {
 		// The draw function is made once, with the model, so a warm paint does
 		// not allocate it again.
 		demo.container.Draw = demo.drawChartBars
+		demo.container2.Options = chart.ContainerOptions{Legend: chart.LegendBottom}
+		demo.container2.Draw = demo.drawChartBars
+		demo.tooltip2.Rows = demo.rows[:]
 	case "chart-downsample":
 		const count = 100_000
 		demo.samples = make([]float32, count)
