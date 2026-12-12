@@ -15,7 +15,11 @@ if m.selected {
     trailing = "已选中"
 }
 row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(ui.ID(), "发布说明")
+if m.selected {
+    row = row.Background(ui.PageTheme().Hover)
+}
 row.Children(func() {
+    ui.Row().Size(24, 24).Radius(6).Background(ui.PageTheme().Muted)
     ui.Column().Grow(1).Gap(2).Children(func() {
         ui.Text("发布说明").Bold()
         ui.Text("最新的运行时改动。").Muted()

@@ -7,7 +7,7 @@ An item is one row in a list: a leading mark, a title with a line of detail, and
 
 ## Selectable row
 
-Bind the row's hit and keep the selected flag in the caller. The trailing text says what happened without a second control.
+Bind the row's hit and keep the selected flag in the caller. The row tints its surface while it is selected and the trailing text says what happened. The leading mark is a neutral media placeholder, not the selection indicator.
 
 ```go
 trailing := "Open"
@@ -15,7 +15,11 @@ if m.selected {
     trailing = "Selected"
 }
 row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(ui.ID(), "Release notes")
+if m.selected {
+    row = row.Background(ui.PageTheme().Hover)
+}
 row.Children(func() {
+    ui.Row().Size(24, 24).Radius(6).Background(ui.PageTheme().Muted)
     ui.Column().Grow(1).Gap(2).Children(func() {
         ui.Text("Release notes").Bold()
         ui.Text("Latest runtime changes.").Muted()

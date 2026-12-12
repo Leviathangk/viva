@@ -17,7 +17,7 @@ if selected {
 layout := components.BeginItem(canvas, theme, id, bounds).
     Variant(components.ItemOutline).LeadingSpace(28).
     Paint("Release notes", "Latest runtime changes.", trailing)
-canvas.Rounded(layout.Media, 6, theme.Primary)
+canvas.Rounded(layout.Media, 6, theme.Muted)
 if canvas.Clicked(id) {
     selected = !selected
 }`, PageSnippet: `look := ui.PageTheme()
@@ -26,8 +26,11 @@ if m.selected {
     trailing = "Selected"
 }
 row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(ui.ID(), "Release notes")
+if m.selected {
+    row = row.Background(look.Hover)
+}
 row.Children(func() {
-    ui.Row().Size(24, 24).Radius(6).Background(look.Primary)
+    ui.Row().Size(24, 24).Radius(6).Background(look.Muted)
     ui.Column().Grow(1).Gap(2).Children(func() {
         ui.Text("Release notes").Bold()
         ui.Text("Latest runtime changes.").Muted()
@@ -42,8 +45,11 @@ if m.selected {
     trailing = "Selected"
 }
 row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(ui.ID(), "Release notes")
+if m.selected {
+    row = row.Background(look.Hover)
+}
 row.Children(func() {
-    ui.Row().Size(24, 24).Radius(6).Background(look.Primary)
+    ui.Row().Size(24, 24).Radius(6).Background(look.Muted)
     ui.Column().Grow(1).Gap(2).Children(func() {
         ui.Text("Release notes").Bold()
         ui.Text("Latest runtime changes.").Muted()
@@ -122,8 +128,11 @@ func (state *State) paintItem(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size
 	state.drawPage(canvas, theme, size, 560, state.Text("Item · 生产列表行", "Item · Production list rows"), func() {
 		if state.exampleID == "default" {
 			row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(itemRow.At(0), "Release notes")
+			if selected {
+				row = row.Background(theme.Hover)
+			}
 			row.Children(func() {
-				ui.Row().Size(24, 24).Radius(6).Background(theme.Primary)
+				ui.Row().Size(24, 24).Radius(6).Background(theme.Muted)
 				ui.Column().Grow(1).Gap(2).Children(func() {
 					ui.Text("Release notes").Bold()
 					ui.Text("Latest runtime changes.").Muted()
@@ -173,8 +182,11 @@ func (state *State) paintItemOverview(canvas *gfx.Canvas, theme gfx.Theme, size 
 
 		section(state.Text("可选择行", "Selectable row"))
 		row := ui.Row().FillWidth().Pad(12).Gap(12).Items(ui.Center).Hit(itemRow.At(0), "Release notes")
+		if selected {
+			row = row.Background(theme.Hover)
+		}
 		row.Children(func() {
-			ui.Row().Size(24, 24).Radius(6).Background(theme.Primary)
+			ui.Row().Size(24, 24).Radius(6).Background(theme.Muted)
 			ui.Column().Grow(1).Gap(2).Children(func() {
 				ui.Text("Release notes").Bold()
 				ui.Text(state.Text("最新的运行时改动。", "Latest runtime changes.")).Muted()
