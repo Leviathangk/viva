@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/avatareditor"
 )
 
@@ -26,6 +27,7 @@ var avatarEditorComponent = Component{
 		}
 	},
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "圆形裁切与自定义宽高比切换查看。", Height: 480},
 		{
 			ID: "avatar", Title: "嵌入圆形裁切表面", Height: 560,
 			Description: "组件只绘制预览与缩放控件；标题、弹窗和确认操作由调用方安排。",
@@ -106,11 +108,46 @@ type avatarEditorDemoState struct {
 	view   avatareditor.Editor
 }
 
+var avatarEditorMode = tree.Sub(tree.Feature("avatar-editor"), tree.Name("mode"))
+
+var avatarEditorModes = [2]string{"avatar", "cover"}
+
+func avatarEditorModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(avatarEditorModes) {
+		return avatarEditorModes[0]
+	}
+	return avatarEditorModes[index]
+}
+
+func (state *State) paintAvatarEditorControls() {
+	labels := [2][2]string{{"圆形裁切", "Circle"}, {"宽高比", "Aspect"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range avatarEditorModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(avatarEditorMode.At(index), label)
+			if avatarEditorModeAt(state.values[0]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[0] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintAvatarEditor(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = avatarEditorModeAt(state.values[0])
+	}
 	demo := state.avatarEditor
 	aspect := float32(1)
 	circular := true
-	if state.exampleID == "cover" {
+	if mode == "cover" {
 		aspect, circular = 16.0/9.0, false
 	}
 	stageSize := min(float32(320), max(float32(1), size.Width-48))
@@ -130,6 +167,15 @@ func (state *State) paintAvatarEditor(canvas *gfx.Canvas, theme gfx.Theme, size 
 		Unavailable: state.Text("无法读取这张图片", "This image could not be displayed."),
 	}
 	state.drawPage(canvas, theme, size, 440, state.Text("头像裁切 · 圆形预览", "Avatar editor · Circular crop"), func() {
+		if overview {
+			state.paintAvatarEditorControls()
+			mode = avatarEditorModeAt(state.values[0])
+			aspect, circular = 1, true
+			if mode == "cover" {
+				aspect, circular = 16.0/9.0, false
+			}
+			demo.view.AspectRatio, demo.view.Circular = aspect, circular
+		}
 		avatareditor.View(state.Text("头像裁切区域", "Image crop"), &demo.view).
 			FillWidth().MaxWidth(440).Height(height)
 	})

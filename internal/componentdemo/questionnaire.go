@@ -2,6 +2,7 @@ package componentdemo
 
 import (
 	"github.com/vivaui/viva/gfx"
+	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/questionnaire"
 )
 
@@ -9,6 +10,7 @@ var questionnaireComponent = Component{
 	ID: "questionnaire", Title: "Questionnaire", Category: "Forms", Summary: "由调用方持有答案与导航状态的问卷题目。",
 	paint: (*State).paintQuestionnaire, initialize: (*State).initializeQuestionnaire,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "单选题与多选题切换查看。", Height: 360},
 		{ID: "single-choice", Title: "单选题", Description: "选择一个桌面渲染后端并继续。", Snippet: `choice := tree.Sub(page, tree.Name("choice"))
 q := components.BeginQuestionnaire(canvas, theme, bounds, components.QuestionnaireData{
     Progress: "Question 2 of 5", Title: "What should Viva optimize first?",
@@ -146,8 +148,43 @@ func questionnaireDemoFor(state *State) *questionnaireDemo {
 	return demo
 }
 
+var questionnaireMode = tree.Sub(tree.Feature("questionnaire"), tree.Name("mode"))
+
+var questionnaireModes = [2]string{"single-choice", "multiple-choice"}
+
+func questionnaireModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(questionnaireModes) {
+		return questionnaireModes[0]
+	}
+	return questionnaireModes[index]
+}
+
+func (state *State) paintQuestionnaireControls() {
+	labels := [2][2]string{{"单选题", "Single"}, {"多选题", "Multiple"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range questionnaireModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(questionnaireMode.At(index), label)
+			if questionnaireModeAt(state.values[2]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[2] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintQuestionnaire(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	multiple := state.exampleID == "multiple-choice"
+	overview := state.exampleID == "overview"
+	mode := state.exampleID
+	if overview {
+		mode = questionnaireModeAt(state.values[2])
+	}
+	multiple := mode == "multiple-choice"
 	demo := questionnaireDemoFor(state)
 	height := max(size.Height-48-36, 0)
 	title := "What should Viva optimize first?"
@@ -166,6 +203,23 @@ func (state *State) paintQuestionnaire(canvas *gfx.Canvas, theme gfx.Theme, size
 		count = 2
 	}
 	state.drawPage(canvas, theme, size, 560, "Questionnaire", func() {
+		if overview {
+			state.paintQuestionnaireControls()
+			mode = questionnaireModeAt(state.values[2])
+			multiple = mode == "multiple-choice"
+			title = "What should Viva optimize first?"
+			description = "Answers stay in application state."
+			if multiple {
+				title = "Which performance goals matter?"
+			}
+			if height < 280 {
+				description = ""
+			}
+			count = len(labels)
+			if min(size.Width-2*theme.Metrics.PadSurface, 560) < 360 {
+				count = 2
+			}
+		}
 		question := &demo.view
 		question.Reset().
 			Progress("Question 2 of 5").

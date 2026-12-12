@@ -565,6 +565,16 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Choose a color', 'Drag the hue and saturation/brightness, or type HEX.'],
     alpha: ['Alpha', 'An opacity bar and #RRGGBBAA input on a checkerboard.'],
   } },
+  'avatar-editor': { summary: 'A circular or free-ratio crop surface with drag, zoom and a source rectangle.', examples: {
+    overview: ['Overview', 'The circular avatar crop and the custom aspect ratio behind one toggle row.'],
+    avatar: ['Circular crop', 'Drag to reposition; the wheel and buttons zoom.'],
+    cover: ['Custom aspect ratio', 'The same API at 16:9.'],
+  } },
+  'questionnaire': { summary: 'A question card whose answers and navigation the caller keeps.', examples: {
+    overview: ['Overview', 'The single and multiple choice questions behind one toggle row.'],
+    'single-choice': ['Single choice', 'Pick one rendering backend and continue.'],
+    'multiple-choice': ['Multiple choice', 'Toggles that never hide the answer state.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
