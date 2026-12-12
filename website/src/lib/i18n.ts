@@ -215,6 +215,7 @@ export function componentLabel(locale: Locale, id: string, fallback: string): st
 
 const englishComponents: Record<string, { summary: string; examples: Record<string, [string, string]> }> = {
   list: { summary: 'A virtualized page list with multi-selection, pinned section headings, drag-to-reorder rows and sideways scrolling.', examples: {
+    overview: ['Overview', 'The file list with selection, pinned groups and reordering.'],
     selection: ['File list', 'Icons, names, sizes and dates lie side by side; the heading of the section at the top stays there, and the list itself handles the selection and the drag.'],
   } },
   'tree-navigation': { summary: 'Keyboard navigation for a tree whose visible rows and expansion state are owned by the application.', examples: {
