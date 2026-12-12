@@ -248,11 +248,13 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     'long-text': ['Long labels', 'Mixed Chinese and English labels wrap to the next row when needed.'],
   } },
   checkbox: { summary: 'Controlled selections, grouping and disabled states.', examples: {
+    overview: ['Overview', 'Single, multiple, validation and disabled boxes in one window.'],
     default: ['Controlled checkbox', 'Click or press Space to change the application-owned selection.'],
     selection: ['Multiple selections', 'Each checkbox has a stable identity and an independent selected value.'],
     states: ['Validation and disabled states', 'The required selection shows validation feedback alongside disabled unchecked and checked controls.'],
   } },
   switch: { summary: 'Controlled settings with explicit state transitions.', examples: {
+    overview: ['Overview', 'Controlled, sizes, states and shapes in one window.'],
     default: ['Controlled switch', 'Toggle a setting without hidden component-owned state.'],
     sizes: ['Two sizes', 'Compare the default and compact switch geometry.'],
     states: ['Disabled states', 'Disabled switches stay visible but do not change state.'],

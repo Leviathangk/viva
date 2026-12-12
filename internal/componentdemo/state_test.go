@@ -139,8 +139,8 @@ func TestCatalogAndSelection(t *testing.T) {
 	coreExamples := map[string][]string{
 		"button":   {"default", "variants", "modifiers", "sizes", "icons", "loading", "disabled", "overview"},
 		"badge":    {"default", "variants", "long-text"},
-		"checkbox": {"default", "selection", "states"},
-		"switch":   {"default", "sizes", "states", "types"},
+		"checkbox": {"default", "selection", "states", "overview"},
+		"switch":   {"default", "sizes", "states", "types", "overview"},
 		"input":    {"default", "placeholder", "invalid", "states", "custom"},
 		"dialog":   {"default", "confirm", "destructive"},
 	}

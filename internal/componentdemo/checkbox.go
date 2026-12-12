@@ -42,6 +42,7 @@ m.on = true
 ui.Checkbox(&m.required, "必选：接受使用条款").Invalid(!m.required)
 ui.Checkbox(&m.off, "禁用 · 未选择").Disabled(true)
 ui.Checkbox(&m.on, "禁用 · 已选择").Disabled(true)`},
+		{ID: "overview", Title: "总览", Description: "单项、多项与校验禁用状态在一个窗口里。", Height: 560},
 	},
 }
 
@@ -55,10 +56,16 @@ type checkboxState struct {
 	selected uint8
 	// boxes are the values a Page Checkbox binds, one per example row: a stable
 	// address keeps the page's bound names from allocating in every paint.
-	boxes [3]bool
+	// Seven slots: the single, multiple and validation sections of the
+	// overview each keep their own boxes.
+	boxes [7]bool
 }
 
 func (state *State) paintCheckbox(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintCheckboxOverview(canvas, theme, size)
+		return
+	}
 	if state.exampleID == "states" {
 		state.paintCheckboxStates(canvas, theme, size)
 		return
@@ -118,5 +125,58 @@ func (state *State) paintCheckboxStates(canvas *gfx.Canvas, theme gfx.Theme, siz
 		}
 		ui.Text(state.Text("点击方框，或用 Tab / Space 切换。", "Click the box, or press Tab / Space to toggle.")).
 			FontSize(theme.Metrics.FontSizeS).Muted()
+	})
+}
+
+// paintCheckboxOverview draws every Checkbox section in one window: one box,
+// three independent preferences, and the validation rows.
+func (state *State) paintCheckboxOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 480, state.Text("Checkbox · 显式选择", "Checkbox · Explicit selection"), func() {
+		section(state.Text("单项", "Single"))
+		label := state.Text("接受使用条款", "Accept terms of use")
+		ui.Row().Gap(12).Items(ui.Center).Children(func() {
+			if ui.Checkbox(&state.checkbox.boxes[0], "").Hit(checkboxBox.At(0), label).Clicked() {
+				state.checkbox.selected ^= 1 << 0
+			}
+			ui.Text(label).FontSize(theme.Metrics.FontSizeM)
+		})
+
+		section(state.Text("多项", "Multiple"))
+		preferences := [3]string{
+			state.Text("显示行号", "Show line numbers"),
+			state.Text("保存时格式化", "Format on save"),
+			state.Text("恢复上次窗口", "Restore last window"),
+		}
+		for index, preference := range preferences {
+			slot := 1 + index
+			ui.Row().Gap(12).Items(ui.Center).Children(func() {
+				if ui.Checkbox(&state.checkbox.boxes[slot], "").Hit(checkboxBox.At(slot), preference).Clicked() {
+					state.checkbox.selected ^= 1 << slot
+				}
+				ui.Text(preference).FontSize(theme.Metrics.FontSizeM)
+			})
+		}
+
+		section(state.Text("校验与禁用", "Validation and disabled"))
+		required := state.Text("必选：接受使用条款", "Required: accept terms of use")
+		ui.Row().Gap(12).Items(ui.Center).Children(func() {
+			if ui.Checkbox(&state.checkbox.boxes[4], "").Hit(checkboxBox.At(4), required).
+				Invalid(!state.checkbox.boxes[4]).Clicked() {
+				state.checkbox.selected ^= 1 << 4
+			}
+			ui.Text(required).FontSize(theme.Metrics.FontSizeM)
+		})
+		disabledLabels := [2]string{state.Text("禁用 · 未选择", "Disabled · Unchecked"), state.Text("禁用 · 已选择", "Disabled · Checked")}
+		for index, label := range disabledLabels {
+			slot := 5 + index
+			state.checkbox.boxes[slot] = index == 1
+			ui.Row().Gap(12).Items(ui.Center).Children(func() {
+				ui.Checkbox(&state.checkbox.boxes[slot], "").Hit(checkboxBox.At(slot), label).Disabled(true)
+				ui.Text(label).FontSize(theme.Metrics.FontSizeM).Color(theme.Foreground.WithAlpha(0.5))
+			})
+		}
 	})
 }

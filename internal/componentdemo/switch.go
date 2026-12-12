@@ -46,6 +46,7 @@ ui.Switch(&m.icons, "Icons").SwitchIcons(m.checkIcon, m.crossIcon)`, PageSnippet
 ui.Switch(&m.line, "Line").SwitchType(ui.SwitchTypeLine)
 ui.Switch(&m.text, "Text").SwitchText("ON", "OFF")
 ui.Switch(&m.icons, "Icons").SwitchIcons(m.checkIcon, m.crossIcon)`},
+		{ID: "overview", Title: "总览", Description: "受控开关、尺寸、状态与三种形状在一个窗口里。", Height: 700},
 	},
 }
 
@@ -94,11 +95,17 @@ func (state *State) paintSwitchShapes(canvas *gfx.Canvas, theme gfx.Theme, size 
 }
 
 func (state *State) paintSwitchSample(theme gfx.Theme, index int) {
-	sample := switchSamples[index]
-	checked := state.switches.checked&(1<<index) != 0
+	state.paintSwitchSampleAt(theme, index, index)
+}
+
+// paintSwitchSampleAt paints one shapes-example switch into a caller-chosen
+// slot, so the overview can keep its sections' state apart.
+func (state *State) paintSwitchSampleAt(theme gfx.Theme, sampleIndex, slot int) {
+	sample := switchSamples[sampleIndex]
+	checked := state.switches.checked&(1<<slot) != 0
 	ui.Row().Gap(12).Items(ui.Center).PadX(12).Children(func() {
-		state.switches.toggles[index] = checked
-		control := ui.Switch(&state.switches.toggles[index], "").Hit(switchToggle.At(index), state.Text(sample.label[0], sample.label[1]))
+		state.switches.toggles[slot] = checked
+		control := ui.Switch(&state.switches.toggles[slot], "").Hit(switchToggle.At(slot), state.Text(sample.label[0], sample.label[1]))
 		switch {
 		case sample.round:
 			control = control.SwitchType(ui.SwitchTypeRound)
@@ -115,7 +122,7 @@ func (state *State) paintSwitchSample(theme gfx.Theme, index int) {
 			control = control.Small()
 		}
 		if control.Clicked() {
-			state.switches.checked ^= 1 << index
+			state.switches.checked ^= 1 << slot
 		}
 		ui.Text(state.Text(sample.label[0], sample.label[1])).FontSize(theme.Metrics.FontSizeM)
 	})
@@ -132,6 +139,10 @@ var (
 )
 
 func (state *State) paintSwitch(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintSwitchOverview(canvas, theme, size)
+		return
+	}
 	if state.exampleID == "types" {
 		state.paintSwitchShapes(canvas, theme, size)
 		return
@@ -175,5 +186,77 @@ func (state *State) paintSwitch(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 			caption = state.Text("首项状态：开启", "First switch: on")
 		}
 		ui.Text(caption).FontSize(theme.Metrics.FontSizeS).Muted()
+	})
+}
+
+// paintSwitchOverview draws every Switch section in one window: the controlled
+// switch, the two sizes, the enabled and disabled states, and the shapes.
+func (state *State) paintSwitchOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 560, state.Text("Switch · 调用方持有状态", "Switch · Caller-owned state"), func() {
+		section(state.Text("受控开关", "Controlled"))
+		label := state.Text("桌面通知", "Desktop notifications")
+		ui.Row().Gap(12).Items(ui.Center).Children(func() {
+			state.switches.toggles[0] = state.switches.checked&1 != 0
+			if ui.Switch(&state.switches.toggles[0], "").Hit(switchToggle.At(0), label).Clicked() {
+				state.switches.checked ^= 1
+			}
+			ui.Text(label).FontSize(theme.Metrics.FontSizeM)
+		})
+
+		section(state.Text("两种尺寸", "Sizes"))
+		ui.Row().Gap(24).Items(ui.Center).Children(func() {
+			for index, label := range [2]string{state.Text("默认尺寸", "Default size"), state.Text("紧凑尺寸", "Compact size")} {
+				slot := 1 + index
+				state.switches.toggles[slot] = state.switches.checked&(1<<slot) != 0
+				control := ui.Switch(&state.switches.toggles[slot], "").Hit(switchToggle.At(slot), label)
+				if index == 1 {
+					control.Small()
+				}
+				if control.Clicked() {
+					state.switches.checked ^= 1 << slot
+				}
+				ui.Text(label).FontSize(theme.Metrics.FontSizeM)
+			}
+		})
+
+		section(state.Text("启用与禁用", "Enabled and disabled"))
+		ui.Row().Gap(24).Items(ui.Center).Children(func() {
+			states := [3]struct {
+				label    string
+				disabled bool
+				on       bool
+			}{
+				{state.Text("桌面通知", "Desktop notifications"), false, false},
+				{state.Text("禁用 · 关闭", "Disabled · Off"), true, false},
+				{state.Text("禁用 · 开启", "Disabled · On"), true, true},
+			}
+			for index, row := range states {
+				slot := 3 + index
+				on := row.on
+				if !row.disabled {
+					on = state.switches.checked&(1<<slot) != 0
+				}
+				state.switches.toggles[slot] = on
+				control := ui.Switch(&state.switches.toggles[slot], "").Hit(switchToggle.At(slot), row.label).Disabled(row.disabled)
+				if control.Clicked() && !row.disabled {
+					state.switches.checked ^= 1 << slot
+				}
+				ui.Text(row.label).FontSize(theme.Metrics.FontSizeM)
+			}
+		})
+
+		section(state.Text("形状、文字与图标", "Shapes, text and icons"))
+		ui.Row().Gap(32).Children(func() {
+			for column := range 2 {
+				ui.Column().Gap(10).Children(func() {
+					for index := column * 4; index < min(column*4+4, len(switchSamples)); index++ {
+						state.paintSwitchSampleAt(theme, index, 6+index)
+					}
+				})
+			}
+		})
 	})
 }
