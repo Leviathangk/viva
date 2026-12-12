@@ -20,7 +20,11 @@ const page = localizePage(original, locale);
 const zhName = locale === 'zh' ? componentName(locale, page.ID, page.Title) : '';
 // A hand-written page, when one exists, replaces the generated sections: the
 // prose and the code belong to the page, the preview stays the one window.
-const docEntry = (await getCollection('docs')).find(entry => entry.id === `${locale}/${page.ID}`);
+// A release build has no hand-written pages (see content.config.ts), so it
+// does not ask for them: an empty collection would warn on every page.
+const docEntry = process.env.VIVA_RELEASE_DOCS === '1'
+  ? undefined
+  : (await getCollection('docs')).find(entry => entry.id === `${locale}/${page.ID}`);
 const doc = docEntry ? await render(docEntry) : null;
 const text = messages[locale];
 const apiText = siteText(locale);
