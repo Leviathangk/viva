@@ -31,7 +31,10 @@
   let sizeMenu: HTMLDetailsElement;
   let activeFrame: HTMLIFrameElement | null = null;
   let timeout: ReturnType<typeof setTimeout> | undefined;
-  const path = $derived(previewPath(componentID, example.ID, theme, revision, locale, example.ID === 'overview'
+  // Only a story that applies the knobs gets the controls; another overview
+  // would show switches that change nothing.
+  const knobs = $derived(componentID === 'button' && example.ID === 'overview');
+  const path = $derived(previewPath(componentID, example.ID, theme, revision, locale, knobs
     ? { size: previewSize, disabled: previewDisabled, loading: previewLoading }
     : null));
 
@@ -133,7 +136,7 @@
     <div class="window-dots" aria-hidden="true"><span class="window-dot window-dot-close"></span><span class="window-dot window-dot-min"></span><span class="window-dot window-dot-max"></span></div>
     <span class="window-title">{example.ID === 'overview' ? title : example.Title}</span>
     <div class="window-actions">
-      {#if example.ID === 'overview'}
+      {#if knobs}
         <div class="preview-options">
           <details class="preview-size-menu" bind:this={sizeMenu}>
             <summary aria-label={text.previewSize}>{text.previewSize}: {sizeName(previewSize)}</summary>
