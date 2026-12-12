@@ -554,6 +554,17 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     floating: ['Floating variant', 'The official floating surface and outlined items.'],
     collapsed: ['Icon collapse', 'The page keeps the collapsed flag.'],
   } },
+  'slider': { summary: 'Single-value and range sliders whose values the caller keeps.', examples: {
+    overview: ['Overview', 'Volume, price range and direction/disabled behind one toggle row.'],
+    default: ['Volume', 'Dragging steps by ten; activating cycles the value.'],
+    range: ['Price range', 'Two stable thumb ids constrain low and high.'],
+    states: ['Direction and disabled', 'A vertical slider and a disabled one.'],
+  } },
+  'color-picker': { summary: 'An HSV color draft the application owns, with drag, arrow keys, HEX input and apply/cancel.', examples: {
+    overview: ['Overview', 'The colour picker and the alpha form behind one toggle row.'],
+    default: ['Choose a color', 'Drag the hue and saturation/brightness, or type HEX.'],
+    alpha: ['Alpha', 'An opacity bar and #RRGGBBAA input on a checkerboard.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],

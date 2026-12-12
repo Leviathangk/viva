@@ -10,6 +10,7 @@ var sliderComponent = Component{
 	ID: "slider", Title: "Slider", Category: "Forms", Summary: "调用方持有数值的单值与范围滑块。",
 	paint: (*State).paintSlider, pointer: (*State).pointerSlider, key: (*State).keySlider, initialize: (*State).initializeSlider,
 	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "单值、区间与方向禁用切换查看。", Height: 360},
 		{ID: "default", Title: "音量", Description: "主指针拖动按十为步长更新，激活仍可循环调用方数值。", Snippet: `components.BeginSlider(canvas, theme, tree.ID(page, "volume"), bounds, float32(volume)).
     Step(10).Paint("Volume")
 if canvas.Clicked(tree.ID(page, "volume")) {
@@ -195,17 +196,60 @@ func (state *State) sliderForExample() components.Slider {
 	return slider
 }
 
+var sliderMode = tree.Sub(tree.Feature("slider"), tree.Name("mode"))
+
+var sliderModes = [3]string{"default", "range", "states"}
+
+func sliderModeAt(value int32) string {
+	index := int(value)
+	if index < 0 || index >= len(sliderModes) {
+		return sliderModes[0]
+	}
+	return sliderModes[index]
+}
+
+// sliderThemeMode is the mode the slider page is showing.
+func (state *State) sliderThemeMode() string {
+	if state.exampleID == "overview" {
+		return sliderModeAt(state.values[2])
+	}
+	return state.exampleID
+}
+
+func (state *State) paintSliderControls() {
+	labels := [3][2]string{{"音量", "Volume"}, {"价格区间", "Price range"}, {"方向与禁用", "Direction"}}
+	ui.Flow().Gap(6).Children(func() {
+		for index, mode := range sliderModes {
+			label := state.Text(labels[index][0], labels[index][1])
+			button := ui.Button(label).Small().Hit(sliderMode.At(index), label)
+			if sliderModeAt(state.values[2]) == mode {
+				button = button.Secondary()
+			} else {
+				button = button.Ghost()
+			}
+			if button.Clicked() {
+				state.values[2] = int32(index)
+			}
+		}
+	})
+}
+
 func (state *State) paintSlider(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
-	if state.exampleID == "range" {
+	mode := state.sliderThemeMode()
+	if mode == "range" {
 		state.paintSliderRange(canvas, theme, size)
 		return
 	}
 	var track, live ui.Box
 	var volume *ui.SliderState
 	state.drawPage(canvas, theme, size, 520, state.Text("Slider · 显式数值", "Slider · Explicit values"), func() {
+		if state.exampleID == "overview" {
+			state.paintSliderControls()
+			mode = state.sliderThemeMode()
+		}
 		volume = ui.State[ui.SliderState]("volume")
 		volume.Value = float32(state.values[0])
-		if state.exampleID == "states" {
+		if mode == "states" {
 			ui.Row().Gap(40).Children(func() {
 				ui.Column().Gap(10).Items(ui.Center).Children(func() {
 					live = ui.Slider(volume).Range(0, 100).Step(10).Vertical().Height(160).Label(state.Text("音量", "Volume")).Hit(sliderPrimary, state.Text("音量", "Volume"))
@@ -223,7 +267,7 @@ func (state *State) paintSlider(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 		track = ui.Slider(volume).Range(0, 100).Step(10).Label(state.Text("音量", "Volume")).Hit(sliderPrimary, state.Text("音量", "Volume"))
 		caption(state.Text("拖动滑块按十为步长更新；激活仍可循环。", "Dragging steps by ten; activating cycles the caller's value."))
 	})
-	if state.exampleID == "states" {
+	if mode == "states" {
 		state.values[0] = int32(volume.Value + 0.5)
 		state.bag().placed = live.Rect()
 	} else {
@@ -242,6 +286,9 @@ func (state *State) paintSlider(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Si
 func (state *State) paintSliderRange(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
 	var price *ui.RangeSliderState
 	state.drawPage(canvas, theme, size, 520, state.Text("Slider · 显式数值", "Slider · Explicit values"), func() {
+		if state.exampleID == "overview" {
+			state.paintSliderControls()
+		}
 		price = ui.State[ui.RangeSliderState]("price")
 		// State gives a zero RangeSliderState; the example's range is 0..100.
 		price.Min, price.Max, price.Step = 0, 100, 5
