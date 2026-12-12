@@ -63,16 +63,18 @@ var codeDiffComponent = Component{
 	editor: func(*State) *text.Editor {
 		return text.NewEditor(codeDiffRightValue)
 	},
-	Examples: []Example{{
-		ID: "default", Title: "双栏差异", Description: "绿色表示本地新增，红色表示服务器内容已删除；两栏共享滚动并保留行号对应。",
-		Height: 310,
-		Snippet: `diff.Paint(canvas, theme, bounds, components.CodeDiffSnapshot{
+	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "两栏对齐的差异视图。", Height: 560},
+		{
+			ID: "default", Title: "双栏差异", Description: "绿色表示本地新增，红色表示服务器内容已删除；两栏共享滚动并保留行号对应。",
+			Height: 310,
+			Snippet: `diff.Paint(canvas, theme, bounds, components.CodeDiffSnapshot{
     Result: components.DiffCodeLines(serverValue, localValue),
     ID: field, Value: localValue,
     VerticalScrollbarID: vertical,
     HorizontalScrollbarID: horizontal,
 })`,
-		PageSnippet: `server := "server: production\n" +
+			PageSnippet: `server := "server: production\n" +
     "replicas: 2\n" +
     "logLevel: info\n" +
     "timeout: 20s\n" +
@@ -94,7 +96,7 @@ m.diff.Snapshot.Hint = "Edit the right pane; the left pane remains the server ba
 m.diff.Snapshot.VerticalScrollbarID = codeeditor.Shown
 m.diff.Snapshot.HorizontalScrollbarID = codeeditor.Shown
 codeeditor.DiffView("Local edited version", &m.diff).Fill()`,
-		PageSnippetZh: `server := "server: production\n" +
+			PageSnippetZh: `server := "server: production\n" +
     "replicas: 2\n" +
     "logLevel: info\n" +
     "timeout: 20s\n" +
@@ -116,7 +118,7 @@ m.diff.Snapshot.Hint = "编辑右侧文本，左侧保持为服务器基准版�
 m.diff.Snapshot.VerticalScrollbarID = codeeditor.Shown
 m.diff.Snapshot.HorizontalScrollbarID = codeeditor.Shown
 codeeditor.DiffView("本地编辑版本", &m.diff).Fill()`,
-	}},
+		}},
 }
 
 func (state *State) paintCodeDiff(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

@@ -55,17 +55,19 @@ var codeMergeComponent = Component{
 	editor: func(*State) *text.Editor {
 		return text.NewEditor(codeMergeResult)
 	},
-	Examples: []Example{{
-		ID: "default", Title: "三方对齐", Description: "中栏可编辑；接受 Incoming 或改写冲突行后，由调用方把冲突记为已解决。",
-		Height: 310,
-		Snippet: `merge.Paint(canvas, theme, bounds, components.CodeMergeSnapshot{
+	Examples: []Example{
+		{ID: "overview", Title: "总览", Description: "三栏合并与可编辑结果。", Height: 600},
+		{
+			ID: "default", Title: "三方对齐", Description: "中栏可编辑；接受 Incoming 或改写冲突行后，由调用方把冲突记为已解决。",
+			Height: 310,
+			Snippet: `merge.Paint(canvas, theme, bounds, components.CodeMergeSnapshot{
     Current: currentLines, Incoming: incomingLines,
     Rows: alignedRows,
     Conflicts: []components.CodeMergeConflict{{Start: 1, End: 2, Resolved: accepted}},
     Editor: components.CodeDiffSnapshot{ID: resultID, Value: result},
     Actions: []components.CodeMergeAction{{Row: 1, Incoming: true, ID: acceptID, Label: "Accept"}},
 })`,
-		PageSnippet: `current := []string{"head", "local", "tail"}
+			PageSnippet: `current := []string{"head", "local", "tail"}
 incoming := []string{"head", "remote", "tail"}
 result := "head\nlocal\ntail"
 type mergeRow struct {
@@ -101,7 +103,7 @@ row, _ := m.merge.Code.RowOfOffset(m.caret)
 if index, ok := m.merge.Snapshot.NextConflict(row, true); ok {
     m.merge.Code.RevealRow(m.merge.Snapshot.Conflicts[index].Start)
 }`,
-		PageSnippetZh: `current := []string{"head", "local", "tail"}
+			PageSnippetZh: `current := []string{"head", "local", "tail"}
 incoming := []string{"head", "remote", "tail"}
 result := "head\nlocal\ntail"
 type mergeRow struct {
@@ -137,7 +139,7 @@ row, _ := m.merge.Code.RowOfOffset(m.caret)
 if index, ok := m.merge.Snapshot.NextConflict(row, true); ok {
     m.merge.Code.RevealRow(m.merge.Snapshot.Conflicts[index].Start)
 }`,
-	}},
+		}},
 }
 
 func (state *State) paintCodeMerge(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {

@@ -408,6 +408,10 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     overview: ['Overview', 'The reorderable list.'],
     default: ['Reorder entries', 'The handle starts the drag; arrows move it too.'],
   } },
+  'dock': { summary: 'A docked layout: side panel, main area and bottom strip in one frame.', examples: {
+    overview: ['Overview', 'The docked panes.'],
+    default: ['Dock layout', 'Panels share the frame with explicit widths.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -455,9 +459,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     destructive: ['Destructive action', 'Only updates local demo state. No files or other data are deleted.'],
   } },
   'code-diff': { summary: 'An aligned two-pane comparison with native editing on the right.', examples: {
+    overview: ['Overview', 'The two aligned panes.'],
     default: ['Two-pane diff', 'Green marks local additions and red marks removed server content while both panes keep aligned line numbers.'],
   } },
   'code-merge': { summary: 'A three-pane comparison with an editable result and caller-owned merge actions.', examples: {
+    overview: ['Overview', 'The three panes and the editable result.'],
     default: ['Three-way alignment', 'Edit the center result; the source action reports a click without automatically merging file contents.'],
   } },
   'split-button': { summary: 'Independent primary and menu actions in one joined control.', examples: {
@@ -465,6 +471,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     default: ['Save and more actions', 'The left target performs the primary action; the right target toggles the caller-owned menu state.'],
   } },
   'column-resize': { summary: 'A row of columns whose dividers drag to resize a neighbouring pair and double-click to fit the left column.', examples: {
+    overview: ['Overview', 'The resizable column row.'],
     'file-list': ['File list', 'Drag a divider to move it, or double-click it to fit the column to its content.'],
   } },
   comment: { summary: "One comment of a discussion: avatar, author and time, text, action buttons and nested replies.", examples: {
