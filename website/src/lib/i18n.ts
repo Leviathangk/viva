@@ -380,6 +380,11 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     sides: ['Four sides','Top, right, bottom and left in one window.'],
     clamped: ['Viewport clamping','An edge trigger keeps its tip inside the window.'],
   } },
+  'segmented-control': { summary: 'A compact switch with stable option order and a caller-owned single choice.', examples: {
+    overview: ['Overview', 'The plain control, the disabled option and the disabled control in one window.'],
+    default: ['View mode', 'Switch between list, board and timeline.'],
+    states: ['Disabled options', 'An unavailable option and a fully disabled control.'],
+  } },
   chart: { summary: 'A chart container, legend and tooltip around geometry the caller owns.', examples: {
     overview: ['Overview', 'The bare bars and the same chart with its tooltip in one window.'],
     bars: ['Commits', 'The container lays out the plot; the caller paints the bars.'],
@@ -496,6 +501,7 @@ const englishComponents: Record<string, { summary: string; examples: Record<stri
     decimals: ["Decimals and read only", "The decimals follow the step; ReadOnly only shows the number."],
   } },
   rate: { summary: "A star rating: click to choose, half stars and clearing are optional, and a read-only one only shows the score.", examples: {
+    overview: ['Overview', 'The plain rating, the half-star rating and the read-only average in one window.'],
     default: ["Star rating", "Click to choose and click the chosen star to clear it; hovering previews and the arrow keys adjust."],
     half: ["Half stars and read only", "AllowHalf takes half stars; ReadOnly only shows the score."],
   } },

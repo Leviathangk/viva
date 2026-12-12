@@ -34,6 +34,7 @@ ui.Choice(&m.lockedView, views, nil).Disabled(true)`, PageSnippetZh: `// m.view 
 views := []string{"List", "Board", "Timeline"}
 ui.Choice(&m.view, views, nil).DisabledOptions([]bool{false, false, true})
 ui.Choice(&m.lockedView, views, nil).Disabled(true)`},
+		{ID: "overview", Title: "总览", Description: "普通切换、局部禁用与整体禁用在一个窗口里。", Height: 480},
 	},
 }
 
@@ -81,12 +82,17 @@ func (state *State) keySegmentedControl(event gfx.KeyEvent) gfx.EventResult {
 // control, the view of the locked one, and whether the demo has seeded them from
 // State.values.
 type segmentedPageState struct {
+	plain      string
 	view       string
 	lockedView string
 	init       bool
 }
 
 func (state *State) paintSegmentedControl(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	if state.exampleID == "overview" {
+		state.paintSegmentedControlOverview(canvas, theme, size)
+		return
+	}
 	if state.exampleID == "states" {
 		state.paintSegmentedControlStates(canvas, theme, size)
 		return
@@ -118,6 +124,31 @@ func (state *State) paintSegmentedControlStates(canvas *gfx.Canvas, theme gfx.Th
 		if index := radioPlanIndex(views[:], page.view); index >= 0 {
 			state.values[0] = int32(index)
 		}
+		ui.Choice(&page.lockedView, views[:], nil).Disabled(true)
+		caption(state.Text("方向键会跳过不可用选项，禁用控件完全惰性。", "Arrow keys skip unavailable options; a disabled control is inert."))
+	})
+}
+
+// paintSegmentedControlOverview draws the plain control, the one with a
+// disabled option and the fully disabled control in one window.
+func (state *State) paintSegmentedControlOverview(canvas *gfx.Canvas, theme gfx.Theme, size gfx.Size) {
+	views := [...]string{"List", "Board", "Timeline"}
+	section := func(title string) {
+		ui.Text(title).FontSize(theme.Metrics.FontSizeS).Weight(gfx.WeightSemibold).Muted()
+	}
+	state.drawPage(canvas, theme, size, 520, "View", func() {
+		page := ui.State[segmentedPageState]("view")
+		if !page.init {
+			page.plain, page.view, page.lockedView, page.init = views[0], views[state.values[0]%3], views[1], true
+		}
+		section(state.Text("视图模式", "View mode"))
+		ui.Choice(&page.plain, views[:], nil)
+		section(state.Text("局部禁用", "Disabled option"))
+		ui.Choice(&page.view, views[:], nil).DisabledOptions(segmentedControlDisabled[:])
+		if index := radioPlanIndex(views[:], page.view); index >= 0 {
+			state.values[0] = int32(index)
+		}
+		section(state.Text("整体禁用", "Disabled control"))
 		ui.Choice(&page.lockedView, views[:], nil).Disabled(true)
 		caption(state.Text("方向键会跳过不可用选项，禁用控件完全惰性。", "Arrow keys skip unavailable options; a disabled control is inert."))
 	})
